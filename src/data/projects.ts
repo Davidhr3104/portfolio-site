@@ -85,8 +85,140 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "confidence-extraction",
+    slug: "helix-for-legal",
     index: "02",
+    title: {
+      en: "Helix for Legal",
+      es: "Helix for Legal",
+    },
+    description: {
+      en: "Helix for Legal reads incoming RFPs and legal opportunities the way a partner would — matching them against the firm's actual practice areas, flagging compliance gaps and incumbent risk, and scoring fit instead of leaving associates to skim every solicitation by hand.",
+      es: "Helix for Legal lee las RFP y oportunidades legales entrantes como lo haría un socio — comparándolas contra las áreas de práctica reales de la firma, marcando vacíos de cumplimiento y riesgo de incumbente, y calificando el ajuste en vez de dejar que los asociados revisen cada solicitud a mano.",
+    },
+    image: "helix-for-legal.png",
+    imageAlt: {
+      en: "Helix for Legal dashboard showing hot/warm/cold RFP share, matched opportunities with compliance gap flags, and a client qualification profile",
+      es: "Dashboard de Helix for Legal mostrando el reparto de RFP calientes/tibias/frías, oportunidades emparejadas con marcas de vacíos de cumplimiento, y un perfil de calificación de cliente",
+    },
+    tags: ["Claude API", "Next.js", "Document Analysis"],
+    problemTypes: ["Knowledge & Search", "Data Extraction"],
+    caseStudy: {
+      problem: {
+        en: "Associates were manually reading every incoming RFP end-to-end just to find out whether it matched the firm's practice areas — expensive attorney time spent on documents that were often a poor fit from the first page.",
+        es: "Los asociados leían manualmente cada RFP entrante de principio a fin solo para averiguar si encajaba con las áreas de práctica de la firma — tiempo costoso de abogados gastado en documentos que a menudo eran un mal ajuste desde la primera página.",
+      },
+      approach: {
+        en: "Every RFP is extracted and scored against the firm's stated practice areas and qualification rules, with compliance gaps and incumbent-vendor risk surfaced as explicit flags rather than buried in a document nobody re-reads. A win/loss model breaks down modeled performance by method (BEAR, SPI, other) so partners can see where the desk is actually winning.",
+        es: "Cada RFP se extrae y se califica contra las áreas de práctica declaradas de la firma y sus reglas de calificación, con los vacíos de cumplimiento y el riesgo de proveedor incumbente mostrados como marcas explícitas en vez de enterrados en un documento que nadie vuelve a leer. Un modelo de ganancia/pérdida desglosa el desempeño modelado por método (BEAR, SPI, otro) para que los socios vean dónde realmente está ganando el equipo.",
+      },
+      result: {
+        en: "Partners triage opportunities from a single match score instead of a stack of PDFs, and every RFP that reaches the review queue already carries its compliance gaps and win-likelihood attached.",
+        es: "Los socios priorizan oportunidades desde un único score de coincidencia en vez de una pila de PDFs, y cada RFP que llega a la cola de revisión ya trae consigo sus vacíos de cumplimiento y probabilidad de ganar.",
+      },
+    },
+    demoHref: "https://helix-for-legal.vercel.app",
+    gallery: [
+      {
+        type: "video",
+        src: "helix-for-legal.mp4",
+        alt: {
+          en: "Walkthrough of Helix for Legal: matching an incoming RFP against practice areas, flagging compliance gaps, and the client qualification profile",
+          es: "Recorrido de Helix for Legal: emparejando una RFP entrante contra las áreas de práctica, marcando vacíos de cumplimiento, y el perfil de calificación de cliente",
+        },
+      },
+    ],
+  },
+  {
+    slug: "helix-for-inbox",
+    index: "03",
+    title: {
+      en: "Helix for Inbox",
+      es: "Helix for Inbox",
+    },
+    description: {
+      en: "An executive assistant's inbox is a triage problem, not a to-do list. Helix for Inbox ranks incoming threads by urgency, drafts a response for the routine ones, and blocks anything that looks like spam — with a human-review queue for anything the model isn't confident about.",
+      es: "El inbox de un asistente ejecutivo es un problema de triaje, no una lista de pendientes. Helix for Inbox ordena los hilos entrantes por urgencia, redacta una respuesta para los casos rutinarios y bloquea lo que parece spam — con una cola de revisión humana para todo lo que el modelo no tiene claro.",
+    },
+    image: "helix-for-inbox.png",
+    imageAlt: {
+      en: "Helix for Inbox triage dashboard showing open, needs-review, urgent, and blocked thread counts, a ranked queue, and an AI-drafted reply panel",
+      es: "Dashboard de triaje de Helix for Inbox mostrando conteos de hilos abiertos, en revisión, urgentes y bloqueados, una cola priorizada y un panel de respuesta redactada por IA",
+    },
+    tags: ["Claude API", "Next.js", "Multi-Agent"],
+    problemTypes: ["Ops & Sync", "Lead & Sales"],
+    caseStudy: {
+      problem: {
+        en: "An executive assistant was spending the first hour of every day just sorting a shared inbox by hand — urgent client threads sat next to spam with no way to tell them apart at a glance.",
+        es: "Una asistente ejecutiva pasaba la primera hora de cada día simplemente ordenando a mano un inbox compartido — hilos urgentes de clientes quedaban junto a spam sin forma de distinguirlos de un vistazo.",
+      },
+      approach: {
+        en: "Every incoming thread is scored for urgency and intent, then routed into open, needs-review, urgent, or blocked — never silently dropped. Routine threads get an AI-drafted reply the assistant can approve in seconds; anything ambiguous lands in the HITL queue instead of being auto-sent.",
+        es: "Cada hilo entrante se califica por urgencia e intención, y luego se enruta a abierto, en revisión, urgente o bloqueado — nunca se descarta en silencio. Los hilos rutinarios reciben una respuesta redactada por IA que la asistente puede aprobar en segundos; todo lo ambiguo cae en la cola HITL en vez de enviarse automáticamente.",
+      },
+      result: {
+        en: "The assistant opens a ranked queue instead of a raw inbox, spam is pre-filtered before it's ever seen, and every AI-drafted reply is a starting point to approve or edit — never sent without a human in the loop.",
+        es: "La asistente abre una cola priorizada en vez de un inbox crudo, el spam se filtra antes de siquiera verse, y cada respuesta redactada por IA es un punto de partida para aprobar o editar — nunca se envía sin un humano en el proceso.",
+      },
+    },
+    demoHref: "https://helix-for-inbox.vercel.app",
+    gallery: [
+      {
+        type: "video",
+        src: "helix-for-inbox.mp4",
+        alt: {
+          en: "Walkthrough of Helix for Inbox: triaging threads by urgency, an AI-drafted reply, and the human-review queue for anything ambiguous",
+          es: "Recorrido de Helix for Inbox: priorizando hilos por urgencia, una respuesta redactada por IA, y la cola de revisión humana para lo ambiguo",
+        },
+      },
+    ],
+  },
+  {
+    slug: "helix-for-commerce",
+    index: "04",
+    title: {
+      en: "Helix for Commerce",
+      es: "Helix for Commerce",
+    },
+    description: {
+      en: "A commerce operations dashboard that scores every order for fraud risk with a cited reason, predicts stockouts before they happen, and keeps the humans in charge: no order gets auto-approved or auto-cancelled without a person clicking the button.",
+      es: "Un dashboard de operaciones de comercio que califica cada orden por riesgo de fraude con una razón citada, predice quiebres de stock antes de que ocurran, y mantiene a los humanos al mando: ninguna orden se aprueba o cancela automáticamente sin que una persona presione el botón.",
+    },
+    image: "helix-for-commerce.png",
+    imageAlt: {
+      en: "Helix for Commerce dashboard showing a live orders stream with AI risk scores, an order fraud-review panel with cited reasoning, and inventory alerts",
+      es: "Dashboard de Helix for Commerce mostrando un flujo de órdenes en vivo con scores de riesgo de IA, un panel de revisión de fraude con razonamiento citado, y alertas de inventario",
+    },
+    tags: ["Claude API", "Next.js", "Shopify"],
+    problemTypes: ["Ops & Sync", "Data Extraction"],
+    caseStudy: {
+      problem: {
+        en: "A growing store had no systematic way to catch fraudulent orders before fulfillment, and stockouts were discovered only after a customer complained — both problems that get more expensive the later they're caught.",
+        es: "Una tienda en crecimiento no tenía una forma sistemática de detectar órdenes fraudulentas antes del cumplimiento, y los quiebres de stock se descubrían solo después de que un cliente se quejaba — ambos problemas se vuelven más caros cuanto más tarde se detectan.",
+      },
+      approach: {
+        en: "Every order is scored on ingest using deterministic risk signals (first-time buyer plus high value, billing/shipping name mismatch, incomplete address, pending payment) with an optional Claude pass for nuance — never the reverse. High and critical-risk orders route to a human review panel with the exact reasoning shown, and inventory is predicted against sales velocity so restocks happen before a stockout, not after.",
+        es: "Cada orden se califica al ingresar usando señales de riesgo determinísticas (comprador primerizo más alto valor, discrepancia entre nombre de facturación/envío, dirección incompleta, pago pendiente) con un paso opcional de Claude para matices — nunca al revés. Las órdenes de riesgo alto y crítico se enrutan a un panel de revisión humana con el razonamiento exacto mostrado, y el inventario se predice contra la velocidad de ventas para que los reabastecimientos ocurran antes de un quiebre de stock, no después.",
+      },
+      result: {
+        en: "No order above the risk threshold ships without a human decision, every flagged order shows the specific signals that triggered it instead of an opaque score, and the reorder queue surfaces stockouts with enough lead time to act.",
+        es: "Ninguna orden por encima del umbral de riesgo se despacha sin una decisión humana, cada orden marcada muestra las señales específicas que la activaron en vez de un score opaco, y la cola de reabastecimiento muestra los quiebres de stock con suficiente tiempo de anticipación para actuar.",
+      },
+    },
+    demoHref: "https://helix-for-commerce.vercel.app",
+    gallery: [
+      {
+        type: "video",
+        src: "helix-for-commerce.mp4",
+        alt: {
+          en: "Walkthrough of Helix for Commerce: a fraud-flagged order routed to human review with cited reasoning, and the inventory reorder queue",
+          es: "Recorrido de Helix for Commerce: una orden marcada por fraude enrutada a revisión humana con razonamiento citado, y la cola de reabastecimiento de inventario",
+        },
+      },
+    ],
+  },
+  {
+    slug: "confidence-extraction",
+    index: "05",
     title: {
       en: "Confidence-Scored Extraction Agent",
       es: "Agente de Extracción con Nivel de Confianza",
@@ -120,7 +252,7 @@ export const projects: Project[] = [
   },
   {
     slug: "lead-scoring",
-    index: "03",
+    index: "06",
     title: {
       en: "AI Lead Scoring System: 90% Less Qualification Time",
       es: "Sistema de Lead Scoring con IA: 90% Menos Tiempo de Calificación",
@@ -153,7 +285,7 @@ export const projects: Project[] = [
   },
   {
     slug: "rag-assistant",
-    index: "04",
+    index: "07",
     title: {
       en: "Internal Knowledge Assistant",
       es: "Asistente de Conocimiento Interno",
@@ -187,7 +319,7 @@ export const projects: Project[] = [
   },
   {
     slug: "sync-dashboard",
-    index: "05",
+    index: "08",
     title: {
       en: "Multi-System Sync Dashboard",
       es: "Dashboard de Sincronización Multi-Sistema",
@@ -221,7 +353,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ceo-inbox",
-    index: "06",
+    index: "09",
     title: {
       en: "CEO Inbox Automation: $800/mo Recovered",
       es: "Automatización de Inbox para CEO: $800/mes Recuperados",
@@ -254,7 +386,7 @@ export const projects: Project[] = [
   },
   {
     slug: "langgraph-rag",
-    index: "07",
+    index: "10",
     title: {
       en: "LangGraph RAG",
       es: "LangGraph RAG",
@@ -288,7 +420,7 @@ export const projects: Project[] = [
   },
   {
     slug: "multi-agent-research",
-    index: "08",
+    index: "11",
     title: {
       en: "Multi-Agent Research System",
       es: "Multi-Agent Research System",
@@ -322,7 +454,7 @@ export const projects: Project[] = [
   },
   {
     slug: "hermes-mini",
-    index: "09",
+    index: "12",
     title: {
       en: "Hermes Mini — Weekly Executive Report Agent",
       es: "Hermes Mini — Agente de Reporte Ejecutivo Semanal",
@@ -356,7 +488,7 @@ export const projects: Project[] = [
   },
   {
     slug: "helix-orchestrator",
-    index: "10",
+    index: "13",
     title: {
       en: "Helix Orchestrator — Multi-Agent Content System",
       es: "Helix Orchestrator — Sistema de Contenido Multi-Agente",
@@ -390,7 +522,7 @@ export const projects: Project[] = [
   },
   {
     slug: "lead-scoring-demo",
-    index: "11",
+    index: "14",
     title: {
       en: "Lead Scoring — Auditable AI Triage",
       es: "Lead Scoring — Triaje de IA Auditable",
