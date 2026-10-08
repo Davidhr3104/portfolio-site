@@ -4,16 +4,14 @@ import { useState } from "react";
 import Link from "next/link";
 import { SpotlightNavLinks } from "@/components/SpotlightNavLinks";
 import { useSchedule } from "@/components/ScheduleProvider";
-import { useTheme } from "@/components/ThemeProvider";
 import { useLocale } from "@/components/LocaleProvider";
 
 const linkClass =
-  "text-sm uppercase tracking-[0.12em] text-muted transition-colors hover:text-accent outline-hidden focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
+  "text-sm text-muted transition-colors hover:text-accent outline-hidden focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
 
 export function Nav() {
   const [open, setOpen] = useState(false);
   const openSchedule = useSchedule();
-  const { theme, toggleTheme } = useTheme();
   const { locale, toggleLocale, t } = useLocale();
 
   const links = [
@@ -24,12 +22,13 @@ export function Nav() {
   ];
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 border-b border-border bg-background/85 backdrop-blur-sm">
-      <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+    <header className="fixed top-4 inset-x-0 z-50 px-4">
+      <div className="pill-nav mx-auto max-w-5xl rounded-2xl">
+      <nav className="flex items-center justify-between px-5 py-3">
         <Link
           href="/"
           onClick={() => setOpen(false)}
-          className="shrink-0 whitespace-nowrap font-serif text-base tracking-tight text-foreground transition-colors duration-200 hover:text-accent outline-hidden focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="shrink-0 whitespace-nowrap font-sans text-base font-semibold tracking-tight text-foreground transition-colors duration-200 hover:text-accent outline-hidden focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
           David Herrera
         </Link>
@@ -40,20 +39,10 @@ export function Nav() {
           <button
             type="button"
             onClick={openSchedule}
-            className="fill-expand-btn hidden text-xs uppercase tracking-[0.12em] sm:inline-block"
+            className="btn-primary hidden sm:inline-flex"
           >
             {t.nav.schedule}
           </button>
-
-          <label className="theme-switch">
-            <input
-              type="checkbox"
-              checked={theme === "dark"}
-              onChange={toggleTheme}
-              aria-label={theme === "dark" ? t.nav.toLightMode : t.nav.toDarkMode}
-            />
-            <span className="theme-switch-slider" aria-hidden="true" />
-          </label>
 
           <button
             type="button"
@@ -112,6 +101,7 @@ export function Nav() {
           </li>
         </ul>
       ) : null}
+      </div>
     </header>
   );
 }

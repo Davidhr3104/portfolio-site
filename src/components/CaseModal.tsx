@@ -10,7 +10,7 @@ import {
   CaretLeft,
   CaretRight,
 } from "@phosphor-icons/react";
-import type { Item } from "@/components/ProjectsCarousel";
+import type { Item } from "@/components/ProjectsGrid";
 import type { LocalizedText, MediaItem } from "@/data/projects";
 import { useFocusTrap } from "@/lib/useFocusTrap";
 import { useLocale } from "@/components/LocaleProvider";

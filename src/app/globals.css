@@ -2,13 +2,14 @@
 
 @theme inline {
   --font-sans: var(--font-body);
-  --font-serif: var(--font-display);
+  --font-serif: var(--font-body);
   --font-stat-accent: var(--font-stat);
 
   --color-background: var(--theme-background);
   --color-foreground: var(--theme-foreground);
   --color-accent: var(--theme-accent);
   --color-gold: var(--theme-gold);
+  --color-violet: var(--theme-violet);
   --color-muted: var(--theme-muted);
   --color-border: var(--theme-border);
   --color-surface: var(--theme-surface);
@@ -19,51 +20,25 @@
 
 :root,
 :root[data-theme="dark"] {
-  --theme-background: #14171c;
-  --theme-foreground: #eeece6;
-  --theme-accent: #7fa8d6;
-  --theme-gold: #cda866;
-  --theme-muted: #8b95a0;
-  --theme-border: #262b32;
-  --theme-surface: #1b1f25;
-  --theme-wash: #171b21;
-  --theme-danger: #e0776d;
-  --theme-success: #5f9c76;
+  --theme-background: #05060b;
+  --theme-foreground: #eef0f6;
+  --theme-accent: #6b97ff;
+  --theme-gold: #ff9d5c;
+  --theme-violet: #a78bfa;
+  --theme-muted: #959db2;
+  --theme-border: #1d2232;
+  --theme-surface: #0b0e17;
+  --theme-wash: #080a12;
+  --theme-danger: #f0877d;
+  --theme-success: #5fcf9a;
 
-  --accent-rgb: 127, 168, 214;
-  --surface-rgb: 27, 31, 37;
-}
-
-/* Light mode is the same editorial palette inverted -- warm paper
-   background instead of near-black, deep ink instead of cream, and the
-   accent/gold hues darkened enough to hold contrast on a light surface
-   (the accent value matches what print styles already use for the same
-   reason). Dark is the default on every load; this only applies once
-   the theme toggle sets data-theme="light" client-side. */
-:root[data-theme="light"] {
-  --theme-background: #f6f3ec;
-  --theme-foreground: #1c1f24;
-  --theme-accent: #3d6693;
-  --theme-gold: #96703a;
-  --theme-muted: #5a6472;
-  --theme-border: #e2ddd0;
-  --theme-surface: #efe9dd;
-  --theme-wash: #f1ece0;
-  /* Both darkened from the dark-mode hue for WCAG AA: the dark-mode values
-     read as 4.5:1+/3:1+ on the near-black background but wash out badly on
-     this paper-light one -- same reasoning as the --theme-muted tuning
-     above. Danger targets 4.5:1 (used as body text); success targets 3:1
-     (a non-text status indicator per WCAG 1.4.11). */
-  --theme-danger: #864741;
-  --theme-success: #4c7d5e;
-
-  --accent-rgb: 61, 102, 147;
-  --surface-rgb: 239, 233, 221;
+  --accent-rgb: 107, 151, 255;
+  --surface-rgb: 11, 14, 23;
 }
 
 :root {
-  --accent-rgb: 127, 168, 214;
-  --surface-rgb: 27, 31, 37;
+  --accent-rgb: 107, 151, 255;
+  --surface-rgb: 11, 14, 23;
 }
 
 html {
@@ -234,27 +209,27 @@ body {
 }
 @property --glow-cta-color-1 {
   syntax: "<color>";
-  initial-value: #10141a;
+  initial-value: #05060b;
   inherits: false;
 }
 @property --glow-cta-color-2 {
   syntax: "<color>";
-  initial-value: #3d6693;
+  initial-value: #3b5bdb;
   inherits: false;
 }
 @property --glow-cta-color-3 {
   syntax: "<color>";
-  initial-value: #96703a;
+  initial-value: #ff9d5c;
   inherits: false;
 }
 @property --glow-cta-color-4 {
   syntax: "<color>";
-  initial-value: #f4e9cf;
+  initial-value: #ffe3cc;
   inherits: false;
 }
 @property --glow-cta-color-5 {
   syntax: "<color>";
-  initial-value: #10141a;
+  initial-value: #05060b;
   inherits: false;
 }
 @property --glow-cta-border-angle {
@@ -354,10 +329,10 @@ body {
   --glow-cta-pos-y: 120%;
   --glow-cta-spread-x: 110.24%;
   --glow-cta-spread-y: 110.2%;
-  --glow-cta-color-1: #10141a;
-  --glow-cta-color-2: #f4e9cf;
-  --glow-cta-color-3: #96703a;
-  --glow-cta-color-4: #3d6693;
+  --glow-cta-color-1: #05060b;
+  --glow-cta-color-2: #ffe3cc;
+  --glow-cta-color-3: #ff9d5c;
+  --glow-cta-color-4: #3b5bdb;
   --glow-cta-stop-1: 0%;
   --glow-cta-stop-2: 10%;
   --glow-cta-stop-3: 35.44%;
@@ -1027,12 +1002,12 @@ body {
 }
 
 .theme-switch input:checked + .theme-switch-slider {
-  background-color: #303136;
+  background-color: #2a2f45;
 }
 
 .theme-switch input:checked + .theme-switch-slider::before {
   left: calc(100% - (1.3em + 0.25em));
-  background: #303136;
+  background: #2a2f45;
   box-shadow:
     inset -3px -2px 5px -2px color-mix(in srgb, var(--color-accent) 100%, black 15%),
     inset -10px -4px 0 0 color-mix(in srgb, var(--color-accent) 100%, white 25%);
@@ -1041,4 +1016,95 @@ body {
 .theme-switch input:focus-visible + .theme-switch-slider {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
+}
+
+
+/* Layered so Tailwind utilities (hidden, sm:inline-flex...) can override them. */
+@layer components {
+/* ---- Dark-aurora system (NexaCore-inspired) ---- */
+.pill-nav {
+  background: rgba(var(--surface-rgb), 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 10px 40px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #5b86ff, #3558e8);
+  padding: 0.55rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #fff;
+  box-shadow: 0 8px 24px -8px rgba(59, 91, 219, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px -8px rgba(59, 91, 219, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.text-aurora {
+  background: linear-gradient(90deg, #6b97ff 0%, #a78bfa 50%, #ff9d5c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glow-card {
+  position: relative;
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  background: linear-gradient(180deg, rgba(var(--surface-rgb), 0.9), rgba(var(--surface-rgb), 0.55));
+  transition: border-color 250ms ease-out, transform 250ms ease-out, box-shadow 250ms ease-out;
+  overflow: hidden;
+}
+.glow-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(420px circle at 50% -10%, rgba(var(--accent-rgb), 0.18), transparent 60%);
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+  pointer-events: none;
+}
+.glow-card:hover,
+.glow-card:focus-visible {
+  border-color: rgba(var(--accent-rgb), 0.45);
+  transform: translateY(-3px);
+  box-shadow: 0 24px 60px -24px rgba(var(--accent-rgb), 0.4);
+}
+.glow-card:hover::before,
+.glow-card:focus-visible::before {
+  opacity: 1;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+}
+
+@keyframes aurora-drift {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg); }
+}
+.aurora-fan { animation: aurora-drift 18s ease-in-out infinite; transform-origin: 50% 100%; }
+
+/* Unlayered .glossy-pill sets display:inline-flex, which beats Tailwind's
+   layered `hidden`/`md:flex` utilities -- so the desktop link pill leaked
+   onto mobile and pushed the menu button off-screen. */
+.spotlight-nav-links {
+  display: none;
+}
+@media (min-width: 768px) {
+  .spotlight-nav-links {
+    display: flex;
+  }
 }

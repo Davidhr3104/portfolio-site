@@ -16,9 +16,9 @@ export function Impact() {
       id="impact"
       className="relative overflow-hidden border-t border-border bg-wash/55 backdrop-blur-[1px]"
     >
-      <div className="relative mx-auto max-w-5xl px-6 py-32 sm:py-40 lg:py-48">
+      <div className="relative mx-auto max-w-5xl px-6 py-24 sm:py-32">
         <Reveal>
-          <h2 className="font-serif text-3xl leading-tight text-foreground sm:text-4xl">
+          <h2 className="text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl">
             {t.impact.label}
           </h2>
         </Reveal>

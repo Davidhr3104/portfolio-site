@@ -91,7 +91,7 @@ export function HowIWork() {
 
         <div className="grid grid-cols-1 gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:gap-10 lg:gap-16">
           <Reveal delay={60}>
-            <p className="font-serif text-3xl leading-tight text-foreground sm:text-4xl">
+            <p className="text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl">
               {t.howIWork.heading}
             </p>
             <p className="mt-5 max-w-sm font-sans text-base leading-relaxed text-muted">

@@ -10,8 +10,12 @@ export type Dictionary = {
     toDarkMode: string;
   };
   hero: {
+    headlineStart: string;
+    headlineAccent: string;
+    headlineEnd: string;
     role: string;
     pitch: string;
+    subhead: string;
     audience: string;
     pillHiring: string;
     pillPartnership: string;
@@ -41,6 +45,7 @@ export type Dictionary = {
   };
   projects: {
     label: string;
+    headline: string;
     filterAll: string;
     problemTypeLabels: Record<string, string>;
     prevAria: string;
@@ -132,7 +137,12 @@ export const en: Dictionary = {
     toDarkMode: "Switch to dark mode",
   },
   hero: {
+    headlineStart: "I build AI agents you can actually",
+    headlineAccent: "audit",
+    headlineEnd: ".",
     role: "AI Systems Architect",
+    subhead:
+      "Evidence-backed extraction, automated systems, and full-stack products engineered for trust, not demos.",
     pitch:
       "I build AI agents you can actually audit: evidence-backed extraction, automated systems, and full-stack products engineered for trust, not demos.",
     audience:
@@ -208,6 +218,7 @@ export const en: Dictionary = {
   },
   projects: {
     label: "Selected Work",
+    headline: "AI agents, built to be trusted.",
     filterAll: "All",
     problemTypeLabels: {
       "Data Extraction": "Data Extraction",
@@ -374,7 +385,12 @@ export const es: Dictionary = {
     toDarkMode: "Cambiar a modo oscuro",
   },
   hero: {
+    headlineStart: "Construyo agentes de IA que realmente puedes",
+    headlineAccent: "auditar",
+    headlineEnd: ".",
     role: "Arquitecto de Sistemas de IA",
+    subhead:
+      "Extracción respaldada por evidencia, sistemas automatizados y productos full-stack diseñados para generar confianza, no solo demos.",
     pitch:
       "Construyo agentes de IA que realmente puedes auditar: extracción respaldada por evidencia, sistemas automatizados y productos full-stack diseñados para generar confianza, no solo demos.",
     audience:
@@ -450,6 +466,7 @@ export const es: Dictionary = {
   },
   projects: {
     label: "Trabajo Seleccionado",
+    headline: "Agentes de IA, hechos para confiar en ellos.",
     filterAll: "Todos",
     problemTypeLabels: {
       "Data Extraction": "Extracción de Datos",

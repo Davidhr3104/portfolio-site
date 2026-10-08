@@ -1,23 +1,17 @@
+import Image from "next/image";
 import type { IconBaseProps } from "react-icons";
 
-// Google Antigravity's arch mark, redrawn as a single-color stroke
-// (no icon exists for it anywhere yet -- it's too new). Traces the
-// same silhouette as the official logo David provided, adapted to the
-// monochrome line style used for every other icon on this page.
-export function Antigravity({ size = 14, className, ...props }: IconBaseProps) {
+// Antigravity's own gradient mark, not a redrawn silhouette -- a single-fill
+// SVG can't reproduce its rainbow-to-blue gradient, so this renders the real logo.
+export function Antigravity({ size = 14, className }: IconBaseProps) {
+  const px = typeof size === "string" ? parseInt(size, 10) : size;
   return (
-    <svg
-      viewBox="0 0 24 24"
-      width={size}
-      height={size}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2.6}
-      strokeLinecap="round"
+    <Image
+      src="/icons/antigravity.png"
+      alt=""
+      width={px}
+      height={px}
       className={className}
-      {...props}
-    >
-      <path d="M4.5 19C4.5 10.5 7.8 4.5 12 4.5S19.5 10.5 19.5 19" />
-    </svg>
+    />
   );
 }

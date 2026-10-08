@@ -23,7 +23,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="relative overflow-hidden border-t border-border">
-      <div className="relative mx-auto max-w-5xl px-6 py-32 sm:py-40 lg:py-48">
+      <div className="relative mx-auto max-w-5xl px-6 py-24 sm:py-32">
         <Reveal>
           <SectionLabel>{t.contact.label}</SectionLabel>
         </Reveal>

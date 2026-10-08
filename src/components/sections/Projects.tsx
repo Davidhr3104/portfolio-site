@@ -1,8 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { projects } from "@/data/projects";
-import { Reveal } from "@/components/Reveal";
-import { ProjectsCarousel } from "@/components/ProjectsCarousel";
+import { ProjectsGrid } from "@/components/ProjectsGrid";
 
 function projectImageExists(filename: string) {
   return fs.existsSync(
@@ -24,10 +23,10 @@ export function Projects() {
       id="projects"
       className="relative overflow-hidden border-t border-border"
     >
-      <div className="relative mx-auto max-w-5xl px-6 py-32 sm:py-40 lg:py-48">
-        <Reveal>
-          <ProjectsCarousel projects={items} />
-        </Reveal>
+      <div className="relative mx-auto max-w-6xl px-6 py-24 sm:py-32">
+        {/* No <Reveal> here: its 15% intersection threshold can never be met by a
+            grid this tall on mobile, which would leave it invisible. */}
+        <ProjectsGrid projects={items} />
       </div>
     </section>
   );

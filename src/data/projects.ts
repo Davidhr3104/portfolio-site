@@ -53,8 +53,8 @@ export const projects: Project[] = [
     },
     image: "helix-for-leads.png",
     imageAlt: {
-      en: "Helix for Leads dashboard showing inbox health, lead quality score, review queue, and a breakdown of hot leads by source",
-      es: "Dashboard de Helix for Leads mostrando la salud del inbox, el puntaje de calidad de leads, la cola de revisión y un desglose de leads calientes por fuente",
+      en: "Helix for Leads autonomous triage overview showing ingested leads, high-intent share, median score, HITL pending count, and a live classification stream",
+      es: "Vista general de triaje autónomo de Helix for Leads mostrando leads ingeridos, porcentaje de alta intención, score mediano, conteo pendiente de HITL, y un flujo de clasificación en vivo",
     },
     tags: ["Claude API", "Next.js", "GoHighLevel"],
     problemTypes: ["Lead & Sales"],
@@ -85,8 +85,52 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "helix-for-legal",
+    slug: "helix-for-marketing",
     index: "02",
+    title: {
+      en: "Helix for Marketing",
+      es: "Helix for Marketing",
+    },
+    description: {
+      en: "Ad spend dashboards show cost-per-lead. They don't show how much of that spend went to leads that were never going to buy. Helix for Marketing joins live Meta Ads spend against Helix's own lead-quality scores to surface the real hero metric: dollars burned on spam, not just clicks.",
+      es: "Los dashboards de gasto publicitario muestran costo por lead. No muestran cuánto de ese gasto fue a leads que nunca iban a comprar. Helix for Marketing cruza el gasto en vivo de Meta Ads contra los propios scores de calidad de lead de Helix para mostrar la métrica hero real: dólares quemados en spam, no solo clics.",
+    },
+    image: "helix-for-marketing.png",
+    imageAlt: {
+      en: "Helix for Marketing dashboard showing dollars blocked from spam spend, disposable/bot lead count, click-farm velocity, and current waste ratio against goal",
+      es: "Dashboard de Helix for Marketing mostrando dólares bloqueados de gasto en spam, conteo de leads desechables/bot, velocidad de granjas de clics, y el ratio de desperdicio actual contra la meta",
+    },
+    tags: ["Claude API", "Next.js", "Meta Ads API"],
+    problemTypes: ["Lead & Sales", "Ops & Sync"],
+    caseStudy: {
+      problem: {
+        en: "An agency was optimizing campaigns against cost-per-lead alone, a metric that looks great even when most of those leads are bots, disposable emails, or click-farm traffic that was never going to convert.",
+        es: "Una agencia optimizaba campañas solo contra el costo por lead, una métrica que se ve excelente incluso cuando la mayoría de esos leads son bots, correos desechables, o tráfico de granjas de clics que nunca iba a convertir.",
+      },
+      approach: {
+        en: "Meta Ads spend syncs automatically and joins against Helix's own lead classification, so every campaign carries a real spend-on-spam figure alongside cost-per-hot-lead — not just CPL. Pause and scale decisions write back to Ads Manager, but only after a human confirms the recommendation in the HITL review queue.",
+        es: "El gasto de Meta Ads se sincroniza automáticamente y se cruza contra la propia clasificación de leads de Helix, así cada campaña lleva una cifra real de gasto en spam junto al costo por lead caliente — no solo CPL. Las decisiones de pausar y escalar se escriben de vuelta a Ads Manager, pero solo después de que un humano confirma la recomendación en la cola de revisión HITL.",
+      },
+      result: {
+        en: "The team stopped scaling campaigns that looked cheap on CPL but were quietly burning budget on spam traffic, and every pause/scale write-back to Ads Manager carries a human sign-off instead of running unattended.",
+        es: "El equipo dejó de escalar campañas que se veían baratas por CPL pero quemaban presupuesto en tráfico de spam en silencio, y cada escritura de pausar/escalar a Ads Manager lleva la firma de un humano en vez de ejecutarse sin supervisión.",
+      },
+    },
+    demoHref: "https://helix-for-marketing.vercel.app",
+    gallery: [
+      {
+        type: "video",
+        src: "helix-for-marketing.mp4",
+        alt: {
+          en: "Walkthrough of Helix for Marketing: the $ on Spam & Ad Waste monitor, threat vector radar, and campaign telemetry with HITL pause/scale review",
+          es: "Recorrido de Helix for Marketing: el monitor de $ en Spam y Desperdicio Publicitario, el radar de vectores de amenaza, y la telemetría de campañas con revisión HITL de pausar/escalar",
+        },
+      },
+    ],
+  },
+  {
+    slug: "helix-for-legal",
+    index: "03",
     title: {
       en: "Helix for Legal",
       es: "Helix for Legal",
@@ -130,7 +174,7 @@ export const projects: Project[] = [
   },
   {
     slug: "helix-for-inbox",
-    index: "03",
+    index: "04",
     title: {
       en: "Helix for Inbox",
       es: "Helix for Inbox",
@@ -174,7 +218,7 @@ export const projects: Project[] = [
   },
   {
     slug: "helix-for-commerce",
-    index: "04",
+    index: "05",
     title: {
       en: "Helix for Commerce",
       es: "Helix for Commerce",
@@ -218,7 +262,7 @@ export const projects: Project[] = [
   },
   {
     slug: "confidence-extraction",
-    index: "05",
+    index: "06",
     title: {
       en: "Confidence-Scored Extraction Agent",
       es: "Agente de Extracción con Nivel de Confianza",
@@ -249,39 +293,6 @@ export const projects: Project[] = [
       },
     },
     demoHref: "https://portfolio-confidence-extraction.vercel.app",
-  },
-  {
-    slug: "lead-scoring",
-    index: "06",
-    title: {
-      en: "AI Lead Scoring System: 90% Less Qualification Time",
-      es: "Sistema de Lead Scoring con IA: 90% Menos Tiempo de Calificación",
-    },
-    description: {
-      en: "A sales team was losing hours a week manually reviewing every inbound lead against criteria that lived in a spreadsheet. This scores and filters leads in real time against the firm's own rules, attaching the reasoning behind each call, cutting qualification time by 90%.",
-      es: "Un equipo de ventas perdía horas a la semana revisando manualmente cada lead entrante contra criterios que vivían en una hoja de cálculo. Esto califica y filtra leads en tiempo real contra las propias reglas de la firma, adjuntando el razonamiento detrás de cada llamada, reduciendo el tiempo de calificación en un 90%.",
-    },
-    image: "lead-scoring.png",
-    imageAlt: {
-      en: "AI Lead Qualifier automation workflow showing lead scoring, a Google Sheets logging step, and a conditional branch into AI-drafted follow-up emails",
-      es: "Flujo de automatización del calificador de leads con IA mostrando el scoring de leads, un paso de registro en Google Sheets y una rama condicional hacia correos de seguimiento redactados por IA",
-    },
-    tags: ["n8n", "Google Gemini", "Google Sheets"],
-    problemTypes: ["Lead & Sales"],
-    caseStudy: {
-      problem: {
-        en: "Sales reps were spending hours a week manually triaging inbound leads against qualification criteria that lived in a spreadsheet, with no consistency between reps.",
-        es: "Los representantes de ventas pasaban horas a la semana clasificando manualmente leads entrantes contra criterios de calificación que vivían en una hoja de cálculo, sin consistencia entre representantes.",
-      },
-      approach: {
-        en: "Codified the firm's own qualification rules as structured criteria, then used Claude to score each lead against them in real time and generate a plain-language rationale: not just a number, but the reasoning a rep would need to trust or challenge it.",
-        es: "Se codificaron las propias reglas de calificación de la firma como criterios estructurados, y luego se usó Claude para calificar cada lead contra ellos en tiempo real y generar una justificación en lenguaje claro: no solo un número, sino el razonamiento que un representante necesitaría para confiar en él o cuestionarlo.",
-      },
-      result: {
-        en: "Qualification time dropped 90%, and because every score ships with its rationale, reps can spot-check the AI's judgment instead of taking it on faith.",
-        es: "El tiempo de calificación cayó un 90%, y como cada score viene con su justificación, los representantes pueden verificar puntualmente el juicio de la IA en vez de tomarlo como un acto de fe.",
-      },
-    },
   },
   {
     slug: "rag-assistant",
@@ -519,39 +530,5 @@ export const projects: Project[] = [
       },
     },
     demoHref: "https://multi-agent-orchestrator-mu.vercel.app",
-  },
-  {
-    slug: "lead-scoring-demo",
-    index: "14",
-    title: {
-      en: "Lead Scoring — Auditable AI Triage",
-      es: "Lead Scoring — Triaje de IA Auditable",
-    },
-    description: {
-      en: "Most \"AI scores your leads\" tools produce a number nobody can later verify. This one scores every inbound lead with Claude, but each score ships with evidence checked against the lead's own words, a declared confidence level, and a human-review flag the model can never clear itself.",
-      es: "La mayoría de las herramientas de \"IA que califica tus leads\" producen un número que nadie puede verificar después. Esta califica cada lead entrante con Claude, pero cada score viene con evidencia verificada contra las propias palabras del lead, un nivel de confianza declarado, y una marca de revisión humana que el modelo nunca puede levantar por sí mismo.",
-    },
-    image: "lead-scoring-demo.png",
-    imageAlt: {
-      en: "Lead Scoring dashboard showing a lead's score, cited evidence from the original message, a confidence level, and a human-review flag",
-      es: "Dashboard de Lead Scoring mostrando el score de un lead, evidencia citada del mensaje original, un nivel de confianza y una marca de revisión humana",
-    },
-    tags: ["Claude API", "Next.js", "TypeScript"],
-    problemTypes: ["Lead & Sales", "Data Extraction"],
-    caseStudy: {
-      problem: {
-        en: "A model that outputs a lead score with no evidence trail creates a number that gets trusted by default, with no way to tell afterward whether it meant anything or how a reviewer would spot-check it.",
-        es: "Un modelo que produce un score de lead sin rastro de evidencia crea un número que se confía por defecto, sin forma de saber después si significaba algo o cómo un revisor podría verificarlo puntualmente.",
-      },
-      approach: {
-        en: "Every score Claude produces is checked against the lead's own submitted text before it's trusted: the evidence cited has to actually be present in the source, the model declares its own confidence, and any lead below a threshold gets a human-review flag that only a person — never the model — can clear.",
-        es: "Cada score que produce Claude se verifica contra el texto original enviado por el lead antes de confiar en él: la evidencia citada tiene que estar realmente presente en la fuente, el modelo declara su propia confianza, y cualquier lead por debajo de un umbral recibe una marca de revisión humana que solo una persona — nunca el modelo — puede levantar.",
-      },
-      result: {
-        en: "Sales reps can audit any score in seconds by reading the exact cited evidence next to the lead's original message, and the human-review flag means a low-confidence or unverifiable score is never quietly treated as final.",
-        es: "Los representantes de ventas pueden auditar cualquier score en segundos leyendo la evidencia citada exacta junto al mensaje original del lead, y la marca de revisión humana asegura que un score de baja confianza o no verificable nunca se trate en silencio como definitivo.",
-      },
-    },
-    demoHref: "https://lead-scoring-demo.vercel.app",
   },
 ];
