@@ -10,17 +10,27 @@ import { PROJECT_IMAGE_BLUR_DATA_URL } from "@/lib/image-placeholder";
 
 export type Item = Project & { hasImage: boolean };
 
+type Filter = ProblemType | "helix";
+
 const filterPillClass = (active: boolean) =>
   `glossy-pill px-3.5 py-1.5 text-xs outline-hidden ${active ? "glossy-pill--active" : ""}`;
 
 export function ProjectsGrid({ projects }: { projects: Item[] }) {
   const { locale, t } = useLocale();
-  const [activeFilter, setActiveFilter] = useState<ProblemType | null>(null);
+  const [activeFilter, setActiveFilter] = useState<Filter | null>(null);
   const [openSlug, setOpenSlug] = useState<string | null>(null);
 
-  const visible = activeFilter
-    ? projects.filter((p) => p.problemTypes.includes(activeFilter))
-    : projects;
+  // The Helix family is the 8 desks plus the Orchestrator engine they share.
+  const isHelix = (p: Item) => p.slug.startsWith("helix-");
+  const visible = !activeFilter
+    ? projects
+    : activeFilter === "helix"
+      ? projects.filter(isHelix)
+      : projects.filter((p) => p.problemTypes.includes(activeFilter));
+  // With no filter, the Helix desks lead as one flagship block and the grid below holds the rest.
+  const isDesk = (p: Item) => p.slug.startsWith("helix-for-");
+  const desks = activeFilter ? [] : projects.filter(isDesk);
+  const listed = activeFilter ? visible : projects.filter((p) => !isDesk(p));
   const openProject = projects.find((p) => p.slug === openSlug) ?? null;
 
   return (
@@ -41,6 +51,14 @@ export function ProjectsGrid({ projects }: { projects: Item[] }) {
         >
           {t.projects.filterAll}
         </button>
+        <button
+          type="button"
+          onClick={() => setActiveFilter("helix")}
+          aria-pressed={activeFilter === "helix"}
+          className={filterPillClass(activeFilter === "helix")}
+        >
+          {t.projects.helixFilter}
+        </button>
         {PROBLEM_TYPES.map((type) => (
           <button
             key={type}
@@ -54,8 +72,51 @@ export function ProjectsGrid({ projects }: { projects: Item[] }) {
         ))}
       </div>
 
-      <ul className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {visible.map((project) => (
+      {desks.length > 0 && (
+        <section aria-labelledby="helix-flagship" className="glow-card mt-12 p-6 sm:p-8">
+          <span className="section-eyebrow text-aurora">{t.projects.helixLabel}</span>
+          <h3 id="helix-flagship" className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            {t.projects.helixTitle}
+          </h3>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted sm:text-base">{t.projects.helixBody}</p>
+          <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {desks.map((desk) => (
+              <li key={desk.slug}>
+                <button
+                  type="button"
+                  onClick={() => setOpenSlug(desk.slug)}
+                  aria-label={t.projects.openCaseAria(desk.title[locale])}
+                  className="group block w-full cursor-pointer overflow-hidden rounded-lg border border-border bg-surface text-left outline-hidden transition-colors hover:border-accent focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  <div className="relative aspect-16/10 w-full border-b border-border bg-wash">
+                    {desk.hasImage && (
+                      <Image
+                        src={`/projects/${desk.image}`}
+                        alt={desk.imageAlt[locale]}
+                        fill
+                        sizes="(min-width: 640px) 22vw, 45vw"
+                        placeholder="blur"
+                        blurDataURL={PROJECT_IMAGE_BLUR_DATA_URL}
+                        className="object-cover object-top"
+                      />
+                    )}
+                  </div>
+                  <p className="px-3 py-2 text-xs font-medium text-foreground group-hover:text-accent sm:text-sm">
+                    {desk.title[locale]}
+                  </p>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {desks.length > 0 && (
+        <h3 className="mt-12 text-center text-sm uppercase tracking-[0.15em] text-muted">{t.projects.moreProjects}</h3>
+      )}
+
+      <ul className={`${desks.length > 0 ? "mt-6" : "mt-12"} grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3`}>
+        {listed.map((project) => (
           <li key={project.slug}>
             <button
               type="button"

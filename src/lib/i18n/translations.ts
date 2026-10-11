@@ -63,6 +63,11 @@ export type Dictionary = {
     goToMediaAria: (position: number) => string;
     sections: { problem: string; approach: string; result: string };
     carouselAria: string;
+    helixLabel: string;
+    helixFilter: string;
+    helixTitle: string;
+    helixBody: string;
+    moreProjects: string;
     positionAnnouncement: (title: string, index: number, total: number) => string;
   };
   impact: {
@@ -241,6 +246,11 @@ export const en: Dictionary = {
     goToMediaAria: (position) => `Go to media ${position}`,
     sections: { problem: "Problem", approach: "Approach", result: "Result" },
     carouselAria: "Selected work carousel",
+    helixLabel: "Flagship",
+    helixFilter: "Helix AI Agents",
+    helixTitle: "Helix: one engine, eight desks",
+    helixBody: "A family of AI agent desks built on the same pipeline: extract with evidence, cite or mark unverified, score, and hand risky calls to a person. Each desk is a live demo.",
+    moreProjects: "More projects",
     positionAnnouncement: (title, index, total) => `${title}, project ${index} of ${total}`,
   },
   impact: {
@@ -489,6 +499,11 @@ export const es: Dictionary = {
     goToMediaAria: (position) => `Ir al contenido ${position}`,
     sections: { problem: "Problema", approach: "Enfoque", result: "Resultado" },
     carouselAria: "Carrusel de trabajo seleccionado",
+    helixLabel: "Proyecto estrella",
+    helixFilter: "Agentes de IA Helix",
+    helixTitle: "Helix: un motor, ocho escritorios",
+    helixBody: "Una familia de escritorios de agentes de IA sobre el mismo pipeline: extraer con evidencia, citar o marcar como no verificado, puntuar y pasar las decisiones de riesgo a una persona. Cada escritorio es una demo en vivo.",
+    moreProjects: "Más proyectos",
     positionAnnouncement: (title, index, total) => `${title}, proyecto ${index} de ${total}`,
   },
   impact: {

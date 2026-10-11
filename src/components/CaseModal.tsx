@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowUpRight,
   X,
@@ -257,6 +258,13 @@ export function CaseModal({
             <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         )}
+        <Link
+          href={`/projects/${project.slug}`}
+          className="mt-4 inline-flex items-center gap-2 font-sans text-sm text-muted outline-hidden transition-colors hover:text-accent focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:ml-6"
+        >
+          {t.projects.viewFullCase}
+          <ArrowUpRight size={15} aria-hidden="true" />
+        </Link>
       </div>
 
       {zoomOpen && activeMedia?.type === "image" && (

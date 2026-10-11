@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Reveal } from "@/components/Reveal";
 import { AuroraRays } from "@/components/AuroraRays";
+import { EvidenceDemo } from "@/components/EvidenceDemo";
 import { useLocale } from "@/components/LocaleProvider";
 import { stackCategories } from "@/data/stack";
 
@@ -80,6 +81,12 @@ export function Hero() {
               <span className="text-sm text-muted">{t.hero.availability}</span>
             </div>
           </div>
+        </Reveal>
+      </div>
+
+      <div className="relative mx-auto max-w-4xl px-6 pb-20">
+        <Reveal delay={500}>
+          <EvidenceDemo />
         </Reveal>
       </div>
 
