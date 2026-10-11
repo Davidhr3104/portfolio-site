@@ -51,7 +51,7 @@ export const projects: Project[] = [
       en: "Helix for Leads is an AI assistant for sales teams. It doesn't just store names in a CRM — it looks at each new lead and decides if it's a real opportunity or a waste of time, scores it hot/warm/noise with a plain-language reason, and routes the best ones to the right rep automatically.",
       es: "Helix for Leads es un asistente de IA para equipos de ventas. No solo guarda nombres en un CRM — evalúa cada lead nuevo y decide si es una oportunidad real o una pérdida de tiempo, lo califica como caliente/tibio/ruido con una razón en lenguaje claro, y enruta los mejores automáticamente al vendedor correcto.",
     },
-    image: "helix-for-leads.png",
+    image: "helix-for-leads-v2.png",
     imageAlt: {
       en: "Helix for Leads autonomous triage overview showing ingested leads, high-intent share, median score, HITL pending count, and a live classification stream",
       es: "Vista general de triaje autónomo de Helix for Leads mostrando leads ingeridos, porcentaje de alta intención, score mediano, conteo pendiente de HITL, y un flujo de clasificación en vivo",
@@ -95,7 +95,7 @@ export const projects: Project[] = [
       en: "Ad spend dashboards show cost-per-lead. They don't show how much of that spend went to leads that were never going to buy. Helix for Marketing joins live Meta Ads spend against Helix's own lead-quality scores to surface the real hero metric: dollars burned on spam, not just clicks.",
       es: "Los dashboards de gasto publicitario muestran costo por lead. No muestran cuánto de ese gasto fue a leads que nunca iban a comprar. Helix for Marketing cruza el gasto en vivo de Meta Ads contra los propios scores de calidad de lead de Helix para mostrar la métrica hero real: dólares quemados en spam, no solo clics.",
     },
-    image: "helix-for-marketing.png",
+    image: "helix-for-marketing-v2.png",
     imageAlt: {
       en: "Helix for Marketing dashboard showing dollars blocked from spam spend, disposable/bot lead count, click-farm velocity, and current waste ratio against goal",
       es: "Dashboard de Helix for Marketing mostrando dólares bloqueados de gasto en spam, conteo de leads desechables/bot, velocidad de granjas de clics, y el ratio de desperdicio actual contra la meta",
@@ -139,7 +139,7 @@ export const projects: Project[] = [
       en: "Helix for Legal reads incoming RFPs and legal opportunities the way a partner would — matching them against the firm's actual practice areas, flagging compliance gaps and incumbent risk, and scoring fit instead of leaving associates to skim every solicitation by hand.",
       es: "Helix for Legal lee las RFP y oportunidades legales entrantes como lo haría un socio — comparándolas contra las áreas de práctica reales de la firma, marcando vacíos de cumplimiento y riesgo de incumbente, y calificando el ajuste en vez de dejar que los asociados revisen cada solicitud a mano.",
     },
-    image: "helix-for-legal.png",
+    image: "helix-for-legal-v2.png",
     imageAlt: {
       en: "Helix for Legal dashboard showing hot/warm/cold RFP share, matched opportunities with compliance gap flags, and a client qualification profile",
       es: "Dashboard de Helix for Legal mostrando el reparto de RFP calientes/tibias/frías, oportunidades emparejadas con marcas de vacíos de cumplimiento, y un perfil de calificación de cliente",
@@ -183,7 +183,7 @@ export const projects: Project[] = [
       en: "An executive assistant's inbox is a triage problem, not a to-do list. Helix for Inbox ranks incoming threads by urgency, drafts a response for the routine ones, and blocks anything that looks like spam — with a human-review queue for anything the model isn't confident about.",
       es: "El inbox de un asistente ejecutivo es un problema de triaje, no una lista de pendientes. Helix for Inbox ordena los hilos entrantes por urgencia, redacta una respuesta para los casos rutinarios y bloquea lo que parece spam — con una cola de revisión humana para todo lo que el modelo no tiene claro.",
     },
-    image: "helix-for-inbox.png",
+    image: "helix-for-inbox-v2.png",
     imageAlt: {
       en: "Helix for Inbox triage dashboard showing open, needs-review, urgent, and blocked thread counts, a ranked queue, and an AI-drafted reply panel",
       es: "Dashboard de triaje de Helix for Inbox mostrando conteos de hilos abiertos, en revisión, urgentes y bloqueados, una cola priorizada y un panel de respuesta redactada por IA",
@@ -227,7 +227,7 @@ export const projects: Project[] = [
       en: "A commerce operations dashboard that scores every order for fraud risk with a cited reason, predicts stockouts before they happen, and keeps the humans in charge: no order gets auto-approved or auto-cancelled without a person clicking the button.",
       es: "Un dashboard de operaciones de comercio que califica cada orden por riesgo de fraude con una razón citada, predice quiebres de stock antes de que ocurran, y mantiene a los humanos al mando: ninguna orden se aprueba o cancela automáticamente sin que una persona presione el botón.",
     },
-    image: "helix-for-commerce.png",
+    image: "helix-for-commerce-v2.png",
     imageAlt: {
       en: "Helix for Commerce dashboard showing a live orders stream with AI risk scores, an order fraud-review panel with cited reasoning, and inventory alerts",
       es: "Dashboard de Helix for Commerce mostrando un flujo de órdenes en vivo con scores de riesgo de IA, un panel de revisión de fraude con razonamiento citado, y alertas de inventario",
@@ -261,8 +261,110 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "confidence-extraction",
+    slug: "helix-for-real-estate",
     index: "06",
+    title: {
+      en: "Helix for Real Estate",
+      es: "Helix for Real Estate",
+    },
+    description: {
+      en: "An agent deal desk that matches every buyer to the right listing with a transparent score, flags the buyers who went cold, and drafts the follow-up. Helix proposes, the agent approves: nothing is published or sent without a click.",
+      es: "Un escritorio de operaciones para agentes inmobiliarios que empareja cada comprador con la propiedad correcta con un score transparente, marca a los compradores que se enfriaron y redacta el seguimiento. Helix propone, el agente aprueba: nada se publica ni se envía sin un clic.",
+    },
+    image: "helix-for-real-estate-v3.png",
+    imageAlt: {
+      en: "Helix for Real Estate dashboard showing active listing value, hot buyer share, buyers with no recent visit, and the Ask Helix assistant with a matching engine panel",
+      es: "Dashboard de Helix for Real Estate mostrando valor de listados activos, porcentaje de compradores calientes, compradores sin visita reciente, y el asistente Ask Helix con un panel del motor de emparejamiento",
+    },
+    tags: ["Claude API","Next.js","Rules-based Scoring"],
+    problemTypes: ["Lead & Sales","Ops & Sync"],
+    caseStudy: {
+      problem: {
+        en: "An agent juggling dozens of listings and buyers loses track of who fits what, which buyers have gone quiet, and which showings ended without feedback — so good matches are missed and follow-ups slip.",
+        es: "Un agente que maneja decenas de propiedades y compradores pierde el hilo de quién encaja con qué, qué compradores se quedaron en silencio y qué visitas terminaron sin retroalimentación — así que se pierden buenos emparejamientos y los seguimientos se atrasan.",
+      },
+      approach: {
+        en: "Buyer-to-listing matching runs on a deterministic, rules-based score, so the number is explainable and repeatable. Claude is optional and only drafts language on top: answers to questions like which buyers fit a listing, and outreach drafts for cold buyers. Anything that changes data becomes a proposal that waits for the agent's click, and the desk never guesses a commission rate.",
+        es: "El emparejamiento comprador-propiedad corre sobre un score determinístico basado en reglas, así el número es explicable y repetible. Claude es opcional y solo redacta lenguaje encima: respuestas a preguntas como qué compradores encajan con una propiedad, y borradores de contacto para compradores fríos. Todo lo que cambia datos se convierte en una propuesta que espera el clic del agente, y el escritorio nunca adivina una tasa de comisión.",
+      },
+      result: {
+        en: "The desk surfaces hot buyers, buyers with no visit in 15 or more days, and visits waiting for feedback in one view, with every answer linked to the records behind it. The demo runs on 10 sample listings and 20 sample buyers and says so on screen.",
+        es: "El escritorio muestra en una sola vista los compradores calientes, los compradores sin visita en 15 días o más, y las visitas pendientes de retroalimentación, con cada respuesta enlazada a los registros que la respaldan. La demo corre con 10 propiedades y 20 compradores de ejemplo y lo dice en pantalla.",
+      },
+    },
+    demoHref: "https://helix-for-real-estate.vercel.app",
+  },
+  {
+    slug: "helix-for-social-media",
+    index: "07",
+    title: {
+      en: "Helix for Social Media",
+      es: "Helix for Social Media",
+    },
+    description: {
+      en: "A content desk that plans a calendar across channels, drafts posts in a saved brand voice, and scores each draft on form before a person signs off. Approving a post records the sign-off — it never publishes on its own.",
+      es: "Un escritorio de contenido que planifica un calendario entre canales, redacta publicaciones con una voz de marca guardada y califica cada borrador por su forma antes de que una persona lo apruebe. Aprobar una publicación registra la aprobación — nunca publica por su cuenta.",
+    },
+    image: "helix-for-social-media-v2.png",
+    imageAlt: {
+      en: "Helix for Social Media content desk showing posts in review, ready to approve, an approval funnel, a readiness score, and the mix of posts by channel and content pillar",
+      es: "Escritorio de contenido de Helix for Social Media mostrando publicaciones en revisión, listas para aprobar, un embudo de aprobación, un score de preparación, y la mezcla de publicaciones por canal y pilar de contenido",
+    },
+    tags: ["Claude API","Next.js","Human-in-the-loop"],
+    problemTypes: ["Ops & Sync"],
+    caseStudy: {
+      problem: {
+        en: "Small teams plan content in scattered docs, draft in whatever tone comes to mind, and approve posts by gut feel — so quality varies and nobody can say which posts are actually ready.",
+        es: "Los equipos pequeños planifican contenido en documentos dispersos, redactan con el tono que se les ocurre y aprueban publicaciones por intuición — así la calidad varía y nadie puede decir qué publicaciones están realmente listas.",
+      },
+      approach: {
+        en: "Each draft gets a readiness score from visible checks (length, hashtags, call to action, brand voice, visual brief), and the score says it measures form, not reach or revenue. Posts move through a drafted, in review, approved funnel, and a person signs off on each one. The desk states plainly that no network is connected, so approving publishes nothing.",
+        es: "Cada borrador recibe un score de preparación a partir de revisiones visibles (longitud, hashtags, llamado a la acción, voz de marca, brief visual), y el score aclara que mide forma, no alcance ni ingresos. Las publicaciones avanzan por un embudo de borrador, en revisión y aprobado, y una persona aprueba cada una. El escritorio dice con claridad que no hay ninguna red conectada, así que aprobar no publica nada.",
+      },
+      result: {
+        en: "One view shows what is in review, what is ready to approve, and the planned mix by channel and pillar, with every number sourced to the desk's own post data. The demo runs on a sample workspace and labels it as sample data.",
+        es: "Una sola vista muestra qué está en revisión, qué está listo para aprobar y la mezcla planificada por canal y pilar, con cada número respaldado por los datos de publicaciones del propio escritorio. La demo corre sobre un espacio de trabajo de ejemplo y lo etiqueta como datos de ejemplo.",
+      },
+    },
+    demoHref: "https://helix-for-social-media.vercel.app",
+  },
+  {
+    slug: "helix-for-data",
+    index: "08",
+    title: {
+      en: "Helix for Data",
+      es: "Helix for Data",
+    },
+    description: {
+      en: "A data-cleaning desk for messy files. Safe rules fix what is unambiguous, and ambiguous cells wait in a human review queue — Helix never guesses a date like 03/04 or invents an email. Every export is a new file; the original is never overwritten.",
+      es: "Un escritorio de limpieza de datos para archivos desordenados. Reglas seguras corrigen lo que no es ambiguo, y las celdas ambiguas esperan en una cola de revisión humana — Helix nunca adivina una fecha como 03/04 ni inventa un correo. Cada exportación es un archivo nuevo; el original nunca se sobrescribe.",
+    },
+    image: "helix-for-data-v2.png",
+    imageAlt: {
+      en: "Helix for Data dashboard showing dataset count, cells waiting for human review, auto-approved cells, and a chart splitting auto-approved from human-review cells",
+      es: "Dashboard de Helix for Data mostrando la cantidad de datasets, celdas esperando revisión humana, celdas aprobadas automáticamente, y un gráfico que separa las celdas aprobadas automáticamente de las de revisión humana",
+    },
+    tags: ["Next.js","TypeScript","Human-in-the-loop"],
+    problemTypes: ["Data Extraction"],
+    caseStudy: {
+      problem: {
+        en: "Cleaning a dirty CSV by script or by hand either overwrites the original or silently guesses at ambiguous values, and nobody can later tell which cells were changed or why.",
+        es: "Limpiar un CSV sucio con un script o a mano sobrescribe el original o adivina en silencio valores ambiguos, y después nadie puede saber qué celdas cambiaron ni por qué.",
+      },
+      approach: {
+        en: "The pipeline reads, profiles, maps, verifies, builds a cell-level diff, waits for a person to approve, and only then exports. Each upload keeps an immutable original and cleaning writes a copy. Deterministic rules auto-approve the safe cells; anything ambiguous goes to the human queue. The demo runs in a limited mode that calls no model and answers questions by citing cells on the desk.",
+        es: "El pipeline lee, perfila, mapea, verifica, construye un diff a nivel de celda, espera la aprobación de una persona y solo entonces exporta. Cada carga conserva un original inmutable y la limpieza escribe una copia. Reglas determinísticas aprueban automáticamente las celdas seguras; todo lo ambiguo va a la cola humana. La demo corre en un modo limitado que no llama a ningún modelo y responde preguntas citando celdas del escritorio.",
+      },
+      result: {
+        en: "On the sample file, 23 cells are auto-approved and 4 wait for a human, and the desk shows why each one waits. The original file is never touched, so every change can be traced and undone by going back to it.",
+        es: "En el archivo de ejemplo, 23 celdas se aprueban automáticamente y 4 esperan a un humano, y el escritorio muestra por qué espera cada una. El archivo original nunca se toca, así que cada cambio se puede rastrear y deshacer volviendo a él.",
+      },
+    },
+    demoHref: "https://helix-for-data.vercel.app",
+  },
+  {
+    slug: "confidence-extraction",
+    index: "09",
     title: {
       en: "Confidence-Scored Extraction Agent",
       es: "Agente de Extracción con Nivel de Confianza",
@@ -296,7 +398,7 @@ export const projects: Project[] = [
   },
   {
     slug: "rag-assistant",
-    index: "07",
+    index: "10",
     title: {
       en: "Internal Knowledge Assistant",
       es: "Asistente de Conocimiento Interno",
@@ -330,7 +432,7 @@ export const projects: Project[] = [
   },
   {
     slug: "sync-dashboard",
-    index: "08",
+    index: "11",
     title: {
       en: "Multi-System Sync Dashboard",
       es: "Dashboard de Sincronización Multi-Sistema",
@@ -364,7 +466,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ceo-inbox",
-    index: "09",
+    index: "12",
     title: {
       en: "CEO Inbox Automation: $800/mo Recovered",
       es: "Automatización de Inbox para CEO: $800/mes Recuperados",
@@ -397,7 +499,7 @@ export const projects: Project[] = [
   },
   {
     slug: "langgraph-rag",
-    index: "10",
+    index: "13",
     title: {
       en: "LangGraph RAG",
       es: "LangGraph RAG",
@@ -431,7 +533,7 @@ export const projects: Project[] = [
   },
   {
     slug: "multi-agent-research",
-    index: "11",
+    index: "14",
     title: {
       en: "Multi-Agent Research System",
       es: "Multi-Agent Research System",
@@ -465,7 +567,7 @@ export const projects: Project[] = [
   },
   {
     slug: "hermes-mini",
-    index: "12",
+    index: "15",
     title: {
       en: "Hermes Mini — Weekly Executive Report Agent",
       es: "Hermes Mini — Agente de Reporte Ejecutivo Semanal",
@@ -499,7 +601,7 @@ export const projects: Project[] = [
   },
   {
     slug: "helix-orchestrator",
-    index: "13",
+    index: "16",
     title: {
       en: "Helix Orchestrator — Multi-Agent Content System",
       es: "Helix Orchestrator — Sistema de Contenido Multi-Agente",
