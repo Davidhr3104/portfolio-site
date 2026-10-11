@@ -45,6 +45,12 @@ html {
   scroll-behavior: smooth;
 }
 
+/* The 2D aurora is only the fallback: hide it while the 3D world is running. */
+html[data-world="full"] .world-fallback-only,
+html[data-world="lite"] .world-fallback-only {
+  display: none;
+}
+
 body {
   background: var(--color-background);
   color: var(--color-foreground);

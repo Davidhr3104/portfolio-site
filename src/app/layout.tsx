@@ -7,6 +7,7 @@ import { ScheduleProvider } from "@/components/ScheduleProvider";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { LocaleProvider } from "@/components/LocaleProvider";
 import { BackToTop } from "@/components/BackToTop";
+import { World3D } from "@/components/world/World3D";
 import { StructuredData } from "@/components/StructuredData";
 import { SITE_URL } from "@/lib/site-config";
 import "./globals.css";
@@ -80,8 +81,9 @@ export default function RootLayout({
         <ThemeProvider>
           <LocaleProvider>
             <ScheduleProvider>
+              <World3D />
               <Nav />
-              <main className="flex-1">{children}</main>
+              <main className="relative z-10 flex-1">{children}</main>
               <Footer />
               <BackToTop />
             </ScheduleProvider>

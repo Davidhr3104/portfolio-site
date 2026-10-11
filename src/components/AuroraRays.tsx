@@ -3,7 +3,7 @@
 // prefers-reduced-motion by the global reduced-motion rule.
 export function AuroraRays() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+    <div aria-hidden="true" className="world-fallback-only pointer-events-none absolute inset-0 overflow-hidden">
       <div
         className="absolute inset-x-0 bottom-0 h-[90%]"
         style={{
