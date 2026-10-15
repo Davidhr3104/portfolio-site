@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { SpotlightNavLinks } from "@/components/SpotlightNavLinks";
 import { useSchedule } from "@/components/ScheduleProvider";
 import { useLocale } from "@/components/LocaleProvider";
@@ -28,8 +29,10 @@ export function Nav() {
         <Link
           href="/"
           onClick={() => setOpen(false)}
-          className="shrink-0 whitespace-nowrap font-sans text-base font-semibold tracking-tight text-foreground transition-colors duration-200 hover:text-accent outline-hidden focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="flex shrink-0 items-center gap-2.5 whitespace-nowrap font-sans text-base font-semibold tracking-tight text-foreground transition-colors duration-200 hover:text-accent outline-hidden focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
+          {/* Decorative: the name next to it is the accessible label. */}
+          <Image src="/brand/dh-mark.png" alt="" width={53} height={32} priority className="h-8 w-auto" />
           David Herrera
         </Link>
 
