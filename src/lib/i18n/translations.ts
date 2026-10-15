@@ -70,6 +70,11 @@ export type Dictionary = {
     moreProjects: string;
     positionAnnouncement: (title: string, index: number, total: number) => string;
   };
+  automations: {
+    label: string;
+    headline: string;
+    description: string;
+  };
   impact: {
     label: string;
     metrics: { label: string }[];
@@ -252,6 +257,11 @@ export const en: Dictionary = {
     helixBody: "A family of AI agent desks built on the same pipeline: extract with evidence, cite or mark unverified, score, and hand risky calls to a person. Each desk is a live demo.",
     moreProjects: "More projects",
     positionAnnouncement: (title, index, total) => `${title}, project ${index} of ${total}`,
+  },
+  automations: {
+    label: "Automations",
+    headline: "Workflows that show their work.",
+    description: "My automations follow the same rule as my agents: code decides, AI advises, a person approves the risky step, and every run leaves a record.",
   },
   impact: {
     label: "Impact",
@@ -505,6 +515,11 @@ export const es: Dictionary = {
     helixBody: "Una familia de escritorios de agentes de IA sobre el mismo pipeline: extraer con evidencia, citar o marcar como no verificado, puntuar y pasar las decisiones de riesgo a una persona. Cada escritorio es una demo en vivo.",
     moreProjects: "Más proyectos",
     positionAnnouncement: (title, index, total) => `${title}, proyecto ${index} de ${total}`,
+  },
+  automations: {
+    label: "Automatizaciones",
+    headline: "Flujos que muestran su trabajo.",
+    description: "Mis automatizaciones siguen la misma regla que mis agentes: el código decide, la IA aconseja, una persona aprueba el paso riesgoso y cada ejecución deja un registro.",
   },
   impact: {
     label: "Impacto",

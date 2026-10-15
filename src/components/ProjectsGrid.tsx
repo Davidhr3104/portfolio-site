@@ -5,12 +5,14 @@ import Image from "next/image";
 import { ArrowUpRight } from "@phosphor-icons/react";
 import { PROBLEM_TYPES, type Project, type ProblemType } from "@/data/projects";
 import { CaseModal } from "@/components/CaseModal";
+import { AutomationsBlock } from "@/components/AutomationsBlock";
+import { AUTOMATION_TOOLS } from "@/data/automation-tools";
 import { useLocale } from "@/components/LocaleProvider";
 import { PROJECT_IMAGE_BLUR_DATA_URL } from "@/lib/image-placeholder";
 
 export type Item = Project & { hasImage: boolean };
 
-type Filter = ProblemType | "helix";
+type Filter = ProblemType | "helix" | "automations";
 
 const filterPillClass = (active: boolean) =>
   `glossy-pill px-3.5 py-1.5 text-xs outline-hidden ${active ? "glossy-pill--active" : ""}`;
@@ -22,15 +24,25 @@ export function ProjectsGrid({ projects }: { projects: Item[] }) {
 
   // The Helix family is the 8 desks plus the Orchestrator engine they share.
   const isHelix = (p: Item) => p.slug.startsWith("helix-");
+  // Automation cases (n8n, Make, Zapier) are the ones that name a tool.
+  const isAuto = (p: Item) => Boolean(p.tool);
   const visible = !activeFilter
     ? projects
     : activeFilter === "helix"
       ? projects.filter(isHelix)
-      : projects.filter((p) => p.problemTypes.includes(activeFilter));
+      : activeFilter === "automations"
+        ? projects.filter(isAuto)
+        : projects.filter((p) => p.problemTypes.includes(activeFilter));
   // With no filter, the Helix desks lead as one flagship block and the grid below holds the rest.
   const isDesk = (p: Item) => p.slug.startsWith("helix-for-");
   const desks = activeFilter ? [] : projects.filter(isDesk);
-  const listed = activeFilter ? visible : projects.filter((p) => !isDesk(p));
+  // With no filter or the Automations filter, automations get their own grouped block.
+  const autos = !activeFilter || activeFilter === "automations" ? projects.filter(isAuto) : [];
+  const listed = !activeFilter
+    ? projects.filter((p) => !isDesk(p) && !isAuto(p))
+    : activeFilter === "automations"
+      ? []
+      : visible;
   const openProject = projects.find((p) => p.slug === openSlug) ?? null;
 
   return (
@@ -58,6 +70,14 @@ export function ProjectsGrid({ projects }: { projects: Item[] }) {
           className={filterPillClass(activeFilter === "helix")}
         >
           {t.projects.helixFilter}
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveFilter("automations")}
+          aria-pressed={activeFilter === "automations"}
+          className={filterPillClass(activeFilter === "automations")}
+        >
+          {t.automations.label}
         </button>
         {PROBLEM_TYPES.map((type) => (
           <button
@@ -111,11 +131,13 @@ export function ProjectsGrid({ projects }: { projects: Item[] }) {
         </section>
       )}
 
+      <AutomationsBlock items={autos} onOpen={setOpenSlug} />
+
       {desks.length > 0 && (
         <h3 className="mt-12 text-center text-sm uppercase tracking-[0.15em] text-muted">{t.projects.moreProjects}</h3>
       )}
 
-      <ul className={`${desks.length > 0 ? "mt-6" : "mt-12"} grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3`}>
+      <ul className={`${listed.length === 0 ? "hidden" : desks.length > 0 ? "mt-6" : "mt-12"} grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3`}>
         {listed.map((project) => (
           <li key={project.slug}>
             <button
@@ -143,7 +165,12 @@ export function ProjectsGrid({ projects }: { projects: Item[] }) {
               </div>
               <div className="relative flex flex-1 flex-col p-5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-accent">{project.index}</span>
+                  <span className="text-xs font-medium text-accent">
+                    {project.index}
+                    {project.tool && (
+                      <span className="ml-2 font-normal text-muted">{AUTOMATION_TOOLS.find((x) => x.id === project.tool)?.name}</span>
+                    )}
+                  </span>
                   <ArrowUpRight
                     size={16}
                     aria-hidden="true"
