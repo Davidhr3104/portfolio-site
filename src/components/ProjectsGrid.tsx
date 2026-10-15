@@ -22,7 +22,7 @@ export function ProjectsGrid({ projects }: { projects: Item[] }) {
   const [activeFilter, setActiveFilter] = useState<Filter | null>(null);
   const [openSlug, setOpenSlug] = useState<string | null>(null);
 
-  // The Helix family is the 8 desks plus the Orchestrator engine they share.
+  // The Helix family is the 8 desks (slugs starting with helix-).
   const isHelix = (p: Item) => p.slug.startsWith("helix-");
   // Automation cases (n8n, Make, Zapier) are the ones that name a tool.
   const isAuto = (p: Item) => Boolean(p.tool);

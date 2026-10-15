@@ -655,38 +655,4 @@ export const projects: Project[] = [
     },
     demoHref: "https://portfolio-hermes-mini.vercel.app",
   },
-  {
-    slug: "helix-orchestrator",
-    index: "15",
-    title: {
-      en: "Helix Orchestrator — Multi-Agent Content System",
-      es: "Helix Orchestrator — Sistema de Contenido Multi-Agente",
-    },
-    description: {
-      en: "Six agents, one orchestrator, zero black boxes: an extractor, an SEO/quality checker and a fact-verifier running in parallel, a recommender, and a reviewer that audits its peers — every decision visible in a live audit log, with a human checkpoint gating any field the pipeline isn't confident about.",
-      es: "Seis agentes, un orquestador, cero cajas negras: un extractor, un verificador de SEO/calidad y uno de hechos corriendo en paralelo, un recomendador, y un revisor que audita a sus pares — cada decisión visible en un log de auditoría en vivo, con un checkpoint humano que bloquea cualquier campo del que el pipeline no esté seguro.",
-    },
-    image: "helix-orchestrator.png",
-    imageAlt: {
-      en: "Helix Orchestrator interface showing the live agent status board, a streaming audit log, and a human-in-the-loop confidence checkpoint on extracted fields",
-      es: "Interfaz de Helix Orchestrator mostrando el tablero de estado de agentes en vivo, un log de auditoría en streaming, y un checkpoint humano de confianza sobre los campos extraídos",
-    },
-    tags: ["Claude API", "Multi-Agent", "Next.js"],
-    problemTypes: ["Knowledge & Search", "Data Extraction"],
-    caseStudy: {
-      problem: {
-        en: "A single content-analysis agent that extracts, scores SEO, checks facts, and recommends actions all at once has no internal check on its own output — and no granular way to turn off just the risky parts (like fetching an external URL) without disabling the whole pipeline.",
-        es: "Un solo agente de análisis de contenido que extrae, califica SEO, verifica hechos y recomienda acciones todo a la vez no tiene ningún control interno sobre su propia salida — y no hay forma granular de apagar solo las partes riesgosas (como buscar una URL externa) sin desactivar todo el pipeline.",
-      },
-      approach: {
-        en: "Split the job across six specialized agents (extractor, SEO, fact-checker, recommender, reviewer, orchestrator) gated by a per-agent permission matrix and enable/disable switches, reusing patterns proven in this portfolio's other pieces: confidence + evidence per field (Confidence Extraction Agent), an unverified/conflicted flag instead of invented sources (Internal Knowledge Assistant), deterministic metrics narrated by the model (Hermes Mini), and a human checkpoint before any low-confidence package ships (Sync & Drift Dashboard) — with the reviewer agent auditing its peers' output before the orchestrator consolidates a final package.",
-        es: "Se dividió el trabajo entre seis agentes especializados (extractor, SEO, verificador de hechos, recomendador, revisor, orquestador) controlados por una matriz de permisos por agente e interruptores de activación/desactivación, reutilizando patrones ya probados en otras piezas de este portafolio: confianza + evidencia por campo (Agente de Extracción con Confianza), una marca de no-verificado/en-conflicto en vez de fuentes inventadas (Asistente de Conocimiento Interno), métricas determinísticas narradas por el modelo (Hermes Mini), y un checkpoint humano antes de que cualquier paquete de baja confianza se publique (Dashboard de Sincronización) — con el agente revisor auditando la salida de sus pares antes de que el orquestador consolide el paquete final.",
-      },
-      result: {
-        en: "Turning off fact-verification or URL-fetching mid-run visibly skips or blocks exactly that agent in the live log, every field in the final package carries its own confidence and evidence, and the human checkpoint won't let a low-confidence package through until each flagged field is explicitly confirmed.",
-        es: "Apagar la verificación de hechos o el fetch de URL a mitad de una corrida salta o bloquea visiblemente ese agente exacto en el log en vivo, cada campo del paquete final lleva su propia confianza y evidencia, y el checkpoint humano no deja pasar un paquete de baja confianza hasta que cada campo marcado se confirma explícitamente.",
-      },
-    },
-    demoHref: "https://multi-agent-orchestrator-mu.vercel.app",
-  },
 ];
