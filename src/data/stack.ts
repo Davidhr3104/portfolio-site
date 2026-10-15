@@ -62,6 +62,7 @@ export const stackCategories: { label: string; items: StackItem[] }[] = [
       { label: "Grok Bots", icon: Grok },
       { label: "Higgsfield AI", icon: Higgsfield },
       { label: "Cursor", icon: SiCursor, color: "#FFFFFF" },
+      { label: "Antigravity", icon: Antigravity },
       { label: "Qwen", icon: SiQwen, color: "#6A3AF5" },
       { label: "RAG pipelines", icon: Database },
       { label: "Embeddings (Voyage AI)", icon: StackIcon },
@@ -92,7 +93,6 @@ export const stackCategories: { label: string; items: StackItem[] }[] = [
       { label: "GitHub", icon: SiGithub, color: "#FFFFFF" },
       { label: "Vercel", icon: SiVercel, color: "#FFFFFF" },
       { label: "Docker", icon: SiDocker, color: "#2496ED" },
-      { label: "Antigravity", icon: Antigravity },
     ],
   },
   {
