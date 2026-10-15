@@ -7,6 +7,8 @@ export const PROBLEM_TYPES = [
 
 export type ProblemType = (typeof PROBLEM_TYPES)[number];
 
+export type AutomationTool = "n8n" | "make" | "zapier";
+
 export type LocalizedText = { en: string; es: string };
 
 export type MediaItem = {
@@ -18,6 +20,8 @@ export type MediaItem = {
 
 export type Project = {
   slug: string;
+  /** Set on automation cases (n8n, Make, Zapier): they live in the Automations section, not the main grid. */
+  tool?: AutomationTool;
   index: string;
   title: LocalizedText;
   description: LocalizedText;
@@ -465,8 +469,60 @@ export const projects: Project[] = [
     demoHref: "https://sync-dashboard-demo.vercel.app",
   },
   {
+    slug: "n8n-lead-intake",
+    index: "A1",
+    tool: "n8n",
+    title: {"en":"Auditable Lead Intake in n8n","es":"Captura de Leads Auditable en n8n"},
+    description: {"en":"An inbound-lead workflow where rules decide and AI only advises. Every lead is validated, de-duplicated, scored against an ICP, judged by Claude with a confidence level and verbatim quotes, and held for a person when the gate says so. Each lead leaves an evidence file.","es":"Un flujo de leads entrantes donde las reglas deciden y la IA solo aconseja. Cada lead se valida, se desduplica, se puntúa contra un ICP, lo juzga Claude con un nivel de confianza y citas textuales, y espera a una persona cuando la compuerta lo exige. Cada lead deja un archivo de evidencia."},
+    image: "n8n-lead-intake.png",
+    imageAlt: {"en":"The Lead Intake workflow canvas in n8n: webhook, validation, idempotency, rule scoring and a Postgres log node after every step","es":"El canvas del flujo de captura de leads en n8n: webhook, validación, idempotencia, puntuación por reglas y un nodo de log en Postgres tras cada paso"},
+    tags: ["n8n","Claude API","Postgres","GoHighLevel"],
+    problemTypes: ["Lead & Sales","Ops & Sync"],
+    caseStudy: {"problem":{"en":"Inbound leads arrive from forms, Meta Lead Ads and email in different shapes, get duplicated, and reach a rep with no record of why they were scored or routed that way. With an AI in the loop, nobody can say what it saw or whether to trust it.","es":"Los leads entrantes llegan desde formularios, Meta Lead Ads y correo con formas distintas, se duplican y llegan al vendedor sin registro de por qué se puntuaron o enrutaron así. Con una IA en el medio, nadie puede decir qué vio ni si confiar en ella."},"approach":{"en":"Deterministic code does everything that has a right answer: it normalizes each channel, claims an idempotency key, scores against a configurable ICP and applies the decision gate. Claude only judges fit, returning a confidence and quotes that must appear verbatim in the lead's message; otherwise they are discarded and confidence is capped at 0.5. When the gate requires a person, an approve/reject email goes out and a timeout counts as not approved. Approved leads sync to the CRM (GoHighLevel or a mock), hot ones go to a rep by round-robin, the rep approves the drafted first message, and a JSON evidence file is written. Every step is logged to Postgres and any failure reaches a global error handler.","es":"El código determinístico hace todo lo que tiene una respuesta correcta: normaliza cada canal, reclama una clave de idempotencia, puntúa contra un ICP configurable y aplica la compuerta de decisión. Claude solo juzga el ajuste, devolviendo una confianza y citas que deben aparecer textualmente en el mensaje del lead; si no, se descartan y la confianza se limita a 0.5. Cuando la compuerta exige una persona, sale un correo de aprobar/rechazar y un timeout cuenta como no aprobado. Los leads aprobados se sincronizan al CRM (GoHighLevel o un mock), los calientes pasan a un vendedor por turnos, el vendedor aprueba el primer mensaje redactado y se escribe un archivo JSON de evidencia. Cada paso queda en Postgres y cualquier fallo llega a un manejador global de errores."},"result":{"en":"Verified locally on n8n 2.43.4 across the approved, rejected, automatic, invalid, prompt-injection, AI-failure and CRM-failure paths (a 9-lead smoke test), with 67 unit tests on the deterministic code. Not yet run with a live Claude key or the real GoHighLevel contract, and not used in production.","es":"Verificado en local con n8n 2.43.4 en las rutas aprobada, rechazada, automática, inválida, inyección de prompt, fallo de IA y fallo de CRM (una prueba de 9 leads), con 67 tests unitarios sobre el código determinístico. Aún no se ha probado con una key real de Claude ni con el contrato real de GoHighLevel, y no está en producción."}},
+    gallery: [{"type":"image","src":"n8n-lead-intake-2.png","alt":{"en":"Lead Intake workflow in n8n, part 2 of 5","es":"Flujo de captura de leads en n8n, parte 2 de 5"}},{"type":"image","src":"n8n-lead-intake-3.png","alt":{"en":"Lead Intake workflow in n8n, part 3 of 5","es":"Flujo de captura de leads en n8n, parte 3 de 5"}},{"type":"image","src":"n8n-lead-intake-4.png","alt":{"en":"Lead Intake workflow in n8n, part 4 of 5","es":"Flujo de captura de leads en n8n, parte 4 de 5"}},{"type":"image","src":"n8n-lead-intake-5.png","alt":{"en":"Lead Intake workflow in n8n, part 5 of 5","es":"Flujo de captura de leads en n8n, parte 5 de 5"}}],
+  },
+  {
+    slug: "n8n-weekly-report",
+    index: "A2",
+    tool: "n8n",
+    title: {"en":"Weekly Lead Report in n8n","es":"Reporte Semanal de Leads en n8n"},
+    description: {"en":"A Monday report where the numbers come from SQL and the AI only writes the narrative over those exact figures. If the AI fails, the report still ships with a deterministic summary and says so.","es":"Un reporte de los lunes donde las cifras salen de SQL y la IA solo escribe la narrativa sobre esas cifras exactas. Si la IA falla, el reporte sale igual con un resumen determinístico y lo declara."},
+    image: "n8n-weekly-report.png",
+    imageAlt: {"en":"The Weekly Lead Report workflow in n8n: schedule and manual trigger, idempotency claim, metrics query and an AI or mock branch","es":"El flujo del reporte semanal en n8n: disparador programado y manual, reclamo de idempotencia, consulta de métricas y una rama de IA o mock"},
+    tags: ["n8n","Claude API","Postgres"],
+    problemTypes: ["Ops & Sync","Data Extraction"],
+    caseStudy: {"problem":{"en":"A weekly report written by an AI drifts from the data: totals get rounded, invented or quietly wrong, and nobody checks them.","es":"Un reporte semanal escrito por una IA se aleja de los datos: los totales se redondean, se inventan o quedan mal sin que nadie lo note."},"approach":{"en":"A Monday 08:00 cron or a manual webhook claims one idempotency key per ISO week, loads the figures with SQL over the lead outcomes and the execution log, and hands only those figures to Claude (or a mock) to write the narrative. If the AI call fails, a deterministic summary is sent instead and the email states that the narrative is not AI-written.","es":"Un cron de los lunes a las 08:00 o un webhook manual reclama una clave de idempotencia por semana ISO, carga las cifras con SQL sobre los resultados de leads y el log de ejecución, y entrega solo esas cifras a Claude (o a un mock) para que escriba la narrativa. Si la llamada a la IA falla, se envía un resumen determinístico y el correo aclara que la narrativa no fue escrita por IA."},"result":{"en":"Verified locally through the manual trigger, including the AI-failure path and a repeated send that is skipped as already sent. The Monday cron itself has not been waited out.","es":"Verificado en local mediante el disparador manual, incluyendo la ruta de fallo de IA y un reenvío que se omite por ya enviado. El cron del lunes en sí no se esperó."}},
+    gallery: [{"type":"image","src":"n8n-weekly-report-2.png","alt":{"en":"Weekly Lead Report workflow in n8n, part 2 of 3","es":"Flujo del reporte semanal en n8n, parte 2 de 3"}},{"type":"image","src":"n8n-weekly-report-3.png","alt":{"en":"Weekly Lead Report workflow in n8n, part 3 of 3","es":"Flujo del reporte semanal en n8n, parte 3 de 3"}}],
+  },
+  {
+    slug: "n8n-lead-revival",
+    index: "A3",
+    tool: "n8n",
+    title: {"en":"Lead Revival in n8n","es":"Reactivación de Leads en n8n"},
+    description: {"en":"A three-workflow sequence that wakes up inactive leads without sending anything unapproved: a person approves each batch, every send re-checks its own guards, and an opt-out always wins.","es":"Una secuencia de tres flujos que reactiva leads inactivos sin enviar nada sin aprobación: una persona aprueba cada lote, cada envío vuelve a verificar sus propias guardas y una baja siempre gana."},
+    image: "n8n-lead-revival.png",
+    imageAlt: {"en":"The Revival Daily Run workflow in n8n: schedule and manual trigger, idempotency claim, suppression list and candidate selection","es":"El flujo Revival Daily Run en n8n: disparador programado y manual, reclamo de idempotencia, lista de bajas y selección de candidatos"},
+    tags: ["n8n","Claude API","Postgres","GoHighLevel"],
+    problemTypes: ["Lead & Sales","Ops & Sync"],
+    caseStudy: {"problem":{"en":"Re-contacting old leads is risky: duplicates get messaged twice, people who opted out get a text, and an AI-written message can promise a price or paste a link nobody approved.","es":"Volver a contactar leads antiguos es riesgoso: los duplicados reciben dos mensajes, quienes se dieron de baja reciben un texto, y un mensaje escrito por IA puede prometer un precio o pegar un enlace que nadie aprobó."},"approach":{"en":"Daily Run selects candidates in SQL and then in code, dropping invalid, unsubscribed and duplicate contacts and anyone already in a sequence, with follow-ups first and a cap per run. One email asks the owner to approve the whole batch; without an approved batch nothing leaves. Send Touch does not trust its caller: it re-checks batch approval, the opt-out list, contact status and touch order at send time, and checks the drafted message in code (unsubscribe footer, no URLs, no price or guarantee promises, no long messages). Handle Reply detects opt-outs before any AI runs, then classifies the reply and routes it by fixed rules; the owner approves any booking and the code, not the model, inserts the booking link. Up to three touches, spaced days apart.","es":"Daily Run selecciona candidatos en SQL y luego en código, descartando contactos inválidos, dados de baja y duplicados, y a quien ya está en una secuencia, con los seguimientos primero y un tope por corrida. Un correo pide al dueño aprobar el lote completo; sin lote aprobado no sale nada. Send Touch no confía en quien lo llama: vuelve a verificar la aprobación del lote, la lista de bajas, el estado del contacto y el orden de los toques al momento de enviar, y revisa el mensaje en código (pie de baja, sin URLs, sin promesas de precio ni garantía, sin mensajes largos). Handle Reply detecta las bajas antes de que corra cualquier IA, luego clasifica la respuesta y la enruta con reglas fijas; el dueño aprueba cualquier agendamiento y es el código, no el modelo, quien inserta el enlace de booking. Hasta tres toques, espaciados por días."},"result":{"en":"Verified locally on 25 synthetic contacts: a poisoned history was blocked and flagged for review with nothing sent; forged tokens, pending batches, opt-outs by email and by phone, out-of-order and repeated touches were all refused; and a concurrent run returned a 200 duplicate. Not verified: the real GoHighLevel contact, messaging and webhook contracts, a real SMS, or quiet hours.","es":"Verificado en local con 25 contactos sintéticos: un historial con inyección quedó bloqueado y marcado para revisión sin enviar nada; tokens falsos, lotes pendientes, bajas por correo y por teléfono, toques fuera de orden y repetidos fueron rechazados; y una corrida concurrente devolvió un 200 duplicado. No verificado: los contratos reales de GoHighLevel (contactos, mensajes y webhook), un SMS real ni los horarios de silencio."}},
+    gallery: [{"type":"image","src":"n8n-lead-revival-2.png","alt":{"en":"Revival Daily Run workflow in n8n, second half: batch approval and one dispatch per lead","es":"Flujo Revival Daily Run en n8n, segunda parte: aprobación del lote y un envío por lead"}},{"type":"image","src":"n8n-lead-revival-3.png","alt":{"en":"Revival Send Touch workflow in n8n: the guards re-checked at send time","es":"Flujo Revival Send Touch en n8n: las guardas que se vuelven a verificar al enviar"}},{"type":"image","src":"n8n-lead-revival-4.png","alt":{"en":"Revival Handle Reply workflow in n8n: booking approval and the send or decline outcomes","es":"Flujo Revival Handle Reply en n8n: aprobación del agendamiento y los resultados de envío o rechazo"}}],
+  },
+  {
+    slug: "n8n-error-handler",
+    index: "A4",
+    tool: "n8n",
+    title: {"en":"Global Error Handler in n8n","es":"Manejador Global de Errores en n8n"},
+    description: {"en":"The safety net the other workflows share: any failure is logged to Postgres and the owner is alerted by email, so nothing fails quietly.","es":"La red de seguridad que comparten los demás flujos: cualquier fallo se registra en Postgres y se alerta al dueño por correo, para que nada falle en silencio."},
+    image: "n8n-error-handler.png",
+    imageAlt: {"en":"The Global Error Handler workflow in n8n: an Error Trigger that logs a workflow_error row and emails the owner","es":"El flujo Global Error Handler en n8n: un Error Trigger que registra una fila workflow_error y envía un correo al dueño"},
+    tags: ["n8n","Postgres"],
+    problemTypes: ["Ops & Sync"],
+    caseStudy: {"problem":{"en":"In automations the worst failure is the silent one: a CRM call that stops working and nobody finds out until leads are missing.","es":"En las automatizaciones el peor fallo es el silencioso: una llamada al CRM que deja de funcionar y nadie se entera hasta que faltan leads."},"approach":{"en":"One dedicated workflow with an Error Trigger writes a workflow_error row to the execution log and emails the owner. The other workflows add idempotency keys, retries with backoff only for network, 429 and 5xx errors (a client 4xx is not retried), and one log line per step.","es":"Un flujo dedicado con un Error Trigger escribe una fila workflow_error en el log de ejecución y envía un correo al dueño. Los demás flujos suman claves de idempotencia, reintentos con backoff solo para errores de red, 429 y 5xx (un 4xx del cliente no se reintenta) y una línea de log por paso."},"result":{"en":"Verified locally with a real CRM failure: it produced the workflow_error row and the alert email. Backoff waits measured 1, 2 and 6.2 seconds across four attempts, and a 401 was tried once.","es":"Verificado en local con un fallo real del CRM: produjo la fila workflow_error y el correo de alerta. Las esperas del backoff midieron 1, 2 y 6.2 segundos en cuatro intentos, y un 401 se intentó una sola vez."}},
+  },
+  {
     slug: "ceo-inbox",
-    index: "12",
+    index: "A5",
+    tool: "zapier",
     title: {
       en: "CEO Inbox Automation: $800/mo Recovered",
       es: "Automatización de Inbox para CEO: $800/mes Recuperados",
@@ -499,7 +555,7 @@ export const projects: Project[] = [
   },
   {
     slug: "langgraph-rag",
-    index: "13",
+    index: "12",
     title: {
       en: "LangGraph RAG",
       es: "LangGraph RAG",
@@ -533,7 +589,7 @@ export const projects: Project[] = [
   },
   {
     slug: "multi-agent-research",
-    index: "14",
+    index: "13",
     title: {
       en: "Multi-Agent Research System",
       es: "Multi-Agent Research System",
@@ -567,7 +623,7 @@ export const projects: Project[] = [
   },
   {
     slug: "hermes-mini",
-    index: "15",
+    index: "14",
     title: {
       en: "Hermes Mini — Weekly Executive Report Agent",
       es: "Hermes Mini — Agente de Reporte Ejecutivo Semanal",
@@ -601,7 +657,7 @@ export const projects: Project[] = [
   },
   {
     slug: "helix-orchestrator",
-    index: "16",
+    index: "15",
     title: {
       en: "Helix Orchestrator — Multi-Agent Content System",
       es: "Helix Orchestrator — Sistema de Contenido Multi-Agente",
