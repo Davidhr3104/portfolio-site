@@ -24,3 +24,11 @@ describe("every media file the portfolio references exists", () => {
     expect(leads?.gallery?.map((g) => g.src)).not.toContain("helix-for-leads.mp4");
   });
 });
+
+describe("the Inbox case keeps both walkthroughs", () => {
+  it("lists the original and the V2 video", () => {
+    const inbox = projects.find((p) => p.slug === "helix-for-inbox");
+    const vids = (inbox?.gallery ?? []).filter((g) => g.type === "video").map((g) => g.src);
+    expect(vids).toEqual(["helix-for-inbox.mp4", "helix-for-inbox-v2.mp4"]);
+  });
+});

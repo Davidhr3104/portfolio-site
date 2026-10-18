@@ -250,6 +250,14 @@ export const projects: Project[] = [
           es: "Recorrido de Helix for Inbox: priorizando hilos por urgencia, una respuesta redactada por IA, y la cola de revisión humana para lo ambiguo",
         },
       },
+      {
+        type: "video",
+        src: "helix-for-inbox-v2.mp4",
+        alt: {
+          en: "Helix for Inbox, extended walkthrough (V2, 86 seconds)",
+          es: "Helix for Inbox, recorrido extendido (V2, 86 segundos)",
+        },
+      },
     ],
   },
   {
