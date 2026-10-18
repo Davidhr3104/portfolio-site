@@ -64,6 +64,8 @@ export type Dictionary = {
     sections: { problem: string; approach: string; result: string };
     carouselAria: string;
     helixLabel: string;
+    helixVideoCaption: string;
+    helixVideoAria: string;
     helixFilter: string;
     helixTitle: string;
     helixBody: string;
@@ -252,6 +254,8 @@ export const en: Dictionary = {
     sections: { problem: "Problem", approach: "Approach", result: "Result" },
     carouselAria: "Selected work carousel",
     helixLabel: "Flagship",
+    helixVideoCaption: "Helix in 60 seconds",
+    helixVideoAria: "Helix presentation video, 60 seconds",
     helixFilter: "Helix AI Agents",
     helixTitle: "Helix: one engine, eight desks",
     helixBody: "A family of AI agent desks built on the same pipeline: extract with evidence, cite or mark unverified, score, and hand risky calls to a person. Each desk is a live demo.",
@@ -510,6 +514,8 @@ export const es: Dictionary = {
     sections: { problem: "Problema", approach: "Enfoque", result: "Resultado" },
     carouselAria: "Carrusel de trabajo seleccionado",
     helixLabel: "Proyecto estrella",
+    helixVideoCaption: "Helix en 60 segundos",
+    helixVideoAria: "Video de presentación de Helix, 60 segundos",
     helixFilter: "Agentes de IA Helix",
     helixTitle: "Helix: un motor, ocho escritorios",
     helixBody: "Una familia de escritorios de agentes de IA sobre el mismo pipeline: extraer con evidencia, citar o marcar como no verificado, puntuar y pasar las decisiones de riesgo a una persona. Cada escritorio es una demo en vivo.",

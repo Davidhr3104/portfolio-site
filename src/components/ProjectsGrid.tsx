@@ -94,11 +94,29 @@ export function ProjectsGrid({ projects }: { projects: Item[] }) {
 
       {desks.length > 0 && (
         <section aria-labelledby="helix-flagship" className="glow-card mt-12 p-6 sm:p-8">
-          <span className="section-eyebrow text-aurora">{t.projects.helixLabel}</span>
-          <h3 id="helix-flagship" className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-            {t.projects.helixTitle}
-          </h3>
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted sm:text-base">{t.projects.helixBody}</p>
+          <div className="grid items-center gap-6 lg:grid-cols-[1fr_1.1fr] lg:gap-10">
+            <div>
+              <span className="section-eyebrow text-aurora">{t.projects.helixLabel}</span>
+              <h3 id="helix-flagship" className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                {t.projects.helixTitle}
+              </h3>
+              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted sm:text-base">{t.projects.helixBody}</p>
+            </div>
+            <figure>
+              {/* preload=none: the 15 MB file is only fetched when someone presses play. */}
+              <video
+                controls
+                playsInline
+                preload="none"
+                poster="/projects/helix-launch-poster.jpg"
+                aria-label={t.projects.helixVideoAria}
+                className="aspect-video w-full rounded-lg border border-border bg-surface object-contain"
+              >
+                <source src="/projects/helix-launch.mp4" type="video/mp4" />
+              </video>
+              <figcaption className="mt-2 text-xs text-muted">{t.projects.helixVideoCaption}</figcaption>
+            </figure>
+          </div>
           <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {desks.map((desk) => (
               <li key={desk.slug}>
