@@ -41,7 +41,7 @@ export function AutomationsBlock({ items, onOpen }: { items: Project[]; onOpen: 
                     aria-label={t.projects.openCaseAria(item.title[locale])}
                     className="glow-card group flex h-full w-full cursor-pointer flex-col text-left outline-hidden focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
-                    <div className="relative aspect-16/10 w-full border-b border-border bg-wash">
+                    <div className="relative aspect-4/3 w-full border-b border-border bg-wash">
                       <Image
                         src={`/projects/${item.image}`}
                         alt={item.imageAlt[locale]}

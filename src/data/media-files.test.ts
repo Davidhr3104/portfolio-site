@@ -47,3 +47,22 @@ describe("no replaced video is left behind", () => {
     for (const f of ["helix-for-inbox.mp4", "helix-for-marketing.mp4", "helix-for-commerce.mp4", "helix-for-leads.mp4"]) expect(onDisk(f)).toBe(false);
   });
 });
+
+describe("n8n cases use their designed cover, with the real canvas screenshot kept in the gallery", () => {
+  const want: Record<string, string> = {
+    "n8n-lead-intake": "n8n-lead-intake-cover.webp",
+    "n8n-weekly-report": "n8n-weekly-report-cover.webp",
+    "n8n-lead-revival": "n8n-lead-revival-cover.webp",
+    "n8n-error-handler": "n8n-error-handler-cover.webp",
+  };
+  it("each case's cover is the designed card", () => {
+    for (const [slug, cover] of Object.entries(want)) expect(projects.find((p) => p.slug === slug)?.image).toBe(cover);
+  });
+  it("the first gallery slot is the real n8n canvas screenshot", () => {
+    for (const slug of Object.keys(want)) {
+      const first = projects.find((p) => p.slug === slug)?.gallery?.[0];
+      expect(first?.type).toBe("image");
+      expect(first?.src).toMatch(/^n8n-(lead-intake|weekly-report|lead-revival|error-handler)\.png$/);
+    }
+  });
+});
