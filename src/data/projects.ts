@@ -146,6 +146,14 @@ export const projects: Project[] = [
           es: "Recorrido de Helix for Marketing: el monitor de $ en Spam y Desperdicio Publicitario, el radar de vectores de amenaza, y la telemetría de campañas con revisión HITL de pausar/escalar",
         },
       },
+      {
+        type: "video",
+        src: "helix-for-marketing-v2.mp4",
+        alt: {
+          en: "Helix for Marketing, extended walkthrough (V2, 72 seconds)",
+          es: "Helix for Marketing, recorrido extendido (V2, 72 segundos)",
+        },
+      },
     ],
   },
   {
@@ -310,6 +318,14 @@ export const projects: Project[] = [
           es: "Recorrido de Helix for Commerce: una orden marcada por fraude enrutada a revisión humana con razonamiento citado, y la cola de reabastecimiento de inventario",
         },
       },
+      {
+        type: "video",
+        src: "helix-for-commerce-v2.mp4",
+        alt: {
+          en: "Helix for Commerce, extended walkthrough (V2, 72 seconds)",
+          es: "Helix for Commerce, recorrido extendido (V2, 72 segundos)",
+        },
+      },
     ],
   },
   {
@@ -352,6 +368,14 @@ export const projects: Project[] = [
         alt: {
           en: "Helix for Real Estate dashboard showing active listing value, hot buyer share, buyers with no recent visit, and the Ask Helix assistant with a matching engine panel",
           es: "Dashboard de Helix for Real Estate mostrando valor de listados activos, porcentaje de compradores calientes, compradores sin visita reciente, y el asistente Ask Helix con un panel del motor de emparejamiento",
+        },
+      },
+      {
+        type: "video",
+        src: "helix-for-real-estate-v3.mp4",
+        alt: {
+          en: "Helix for Real Estate walkthrough (V3, 72 seconds)",
+          es: "Recorrido de Helix for Real Estate (V3, 72 segundos)",
         },
       },
     ],
