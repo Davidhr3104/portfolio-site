@@ -140,14 +140,6 @@ export const projects: Project[] = [
       },
       {
         type: "video",
-        src: "helix-for-marketing.mp4",
-        alt: {
-          en: "Walkthrough of Helix for Marketing: the $ on Spam & Ad Waste monitor, threat vector radar, and campaign telemetry with HITL pause/scale review",
-          es: "Recorrido de Helix for Marketing: el monitor de $ en Spam y Desperdicio Publicitario, el radar de vectores de amenaza, y la telemetría de campañas con revisión HITL de pausar/escalar",
-        },
-      },
-      {
-        type: "video",
         src: "helix-for-marketing-v2.mp4",
         alt: {
           en: "Helix for Marketing, extended walkthrough (V2, 72 seconds)",
@@ -252,14 +244,6 @@ export const projects: Project[] = [
       },
       {
         type: "video",
-        src: "helix-for-inbox.mp4",
-        alt: {
-          en: "Walkthrough of Helix for Inbox: triaging threads by urgency, an AI-drafted reply, and the human-review queue for anything ambiguous",
-          es: "Recorrido de Helix for Inbox: priorizando hilos por urgencia, una respuesta redactada por IA, y la cola de revisión humana para lo ambiguo",
-        },
-      },
-      {
-        type: "video",
         src: "helix-for-inbox-v2.mp4",
         alt: {
           en: "Helix for Inbox, extended walkthrough (V2, 86 seconds)",
@@ -308,14 +292,6 @@ export const projects: Project[] = [
         alt: {
           en: "Helix for Commerce dashboard showing a live orders stream with AI risk scores, an order fraud-review panel with cited reasoning, and inventory alerts",
           es: "Dashboard de Helix for Commerce mostrando un flujo de órdenes en vivo con scores de riesgo de IA, un panel de revisión de fraude con razonamiento citado, y alertas de inventario",
-        },
-      },
-      {
-        type: "video",
-        src: "helix-for-commerce.mp4",
-        alt: {
-          en: "Walkthrough of Helix for Commerce: a fraud-flagged order routed to human review with cited reasoning, and the inventory reorder queue",
-          es: "Recorrido de Helix for Commerce: una orden marcada por fraude enrutada a revisión humana con razonamiento citado, y la cola de reabastecimiento de inventario",
         },
       },
       {

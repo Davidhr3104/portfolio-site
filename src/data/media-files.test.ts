@@ -25,19 +25,25 @@ describe("every media file the portfolio references exists", () => {
   });
 });
 
-describe("the Inbox case keeps both walkthroughs", () => {
-  it("lists the original and the V2 video", () => {
+describe("the Inbox case has only its V2 walkthrough", () => {
+  it("lists only the V2 video", () => {
     const inbox = projects.find((p) => p.slug === "helix-for-inbox");
     const vids = (inbox?.gallery ?? []).filter((g) => g.type === "video").map((g) => g.src);
-    expect(vids).toEqual(["helix-for-inbox.mp4", "helix-for-inbox-v2.mp4"]);
+    expect(vids).toEqual(["helix-for-inbox-v2.mp4"]);
   });
 });
 
 describe("Marketing, Commerce and Real Estate each have their V2/V3 walkthrough", () => {
   const vids = (slug: string) => (projects.find((p) => p.slug === slug)?.gallery ?? []).filter((g) => g.type === "video").map((g) => g.src);
-  it("lists the new videos, keeping the earlier ones where they exist", () => {
-    expect(vids("helix-for-marketing")).toEqual(["helix-for-marketing.mp4", "helix-for-marketing-v2.mp4"]);
-    expect(vids("helix-for-commerce")).toEqual(["helix-for-commerce.mp4", "helix-for-commerce-v2.mp4"]);
+  it("lists only the new videos", () => {
+    expect(vids("helix-for-marketing")).toEqual(["helix-for-marketing-v2.mp4"]);
+    expect(vids("helix-for-commerce")).toEqual(["helix-for-commerce-v2.mp4"]);
     expect(vids("helix-for-real-estate")).toEqual(["helix-for-real-estate-v3.mp4"]);
+  });
+});
+
+describe("no replaced video is left behind", () => {
+  it("the old files are gone from public/projects", () => {
+    for (const f of ["helix-for-inbox.mp4", "helix-for-marketing.mp4", "helix-for-commerce.mp4", "helix-for-leads.mp4"]) expect(onDisk(f)).toBe(false);
   });
 });
