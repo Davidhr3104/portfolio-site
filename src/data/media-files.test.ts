@@ -66,3 +66,34 @@ describe("n8n cases use their designed cover, with the real canvas screenshot ke
     }
   });
 });
+
+describe("Helix for Social has its V3 walkthrough", () => {
+  it("lists the video after the screenshot", () => {
+    const social = projects.find((p) => p.slug === "helix-for-social-media");
+    expect((social?.gallery ?? []).filter((g) => g.type === "video").map((g) => g.src)).toEqual(["helix-for-social-v3.mp4"]);
+  });
+});
+
+describe("the SMS qualifier and the Support Reply Agent are in the n8n group", () => {
+  const find = (slug: string) => projects.find((p) => p.slug === slug);
+  it("both exist with their designed cover and a gallery of real captures", () => {
+    expect(find("n8n-sms-qualifier")?.image).toBe("n8n-sms-qualifier-cover.webp");
+    expect(find("n8n-support-reply")?.image).toBe("n8n-support-reply-cover.webp");
+    for (const slug of ["n8n-sms-qualifier", "n8n-support-reply"]) {
+      expect(find(slug)?.tool).toBe("n8n");
+      expect((find(slug)?.gallery ?? []).length).toBeGreaterThanOrEqual(4);
+    }
+  });
+  it("their results say what was verified and what was not", () => {
+    for (const slug of ["n8n-sms-qualifier", "n8n-support-reply"]) {
+      const result = find(slug)!.caseStudy.result;
+      expect(result.en).toMatch(/verified/i);
+      expect(result.en).toMatch(/not (yet )?(been )?(run|verified|used|tested)|not verified/i);
+      expect(result.es.length).toBeGreaterThan(40);
+    }
+  });
+  it("automation indices run A1..An without gaps or repeats", () => {
+    const idx = projects.filter((p) => p.tool).map((p) => p.index);
+    expect(idx).toEqual(idx.map((_, i) => `A${i + 1}`));
+  });
+});
