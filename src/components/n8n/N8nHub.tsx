@@ -7,6 +7,7 @@ import type { Icon } from "@phosphor-icons/react";
 import { useLocale } from "@/components/LocaleProvider";
 import { Reveal } from "@/components/Reveal";
 import { KindChip } from "@/components/n8n/KindChip";
+import { N8nBook } from "@/components/n8n/N8nBook";
 import { N8nCta } from "@/components/n8n/N8nCta";
 import { n8n, ui, type Kind } from "@/data/n8n-catalog";
 
@@ -35,6 +36,9 @@ export function N8nHub() {
           {after}
         </h1>
         <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{u("lead")}</p>
+        <div className="mt-8">
+          <N8nBook />
+        </div>
         <div className="mt-8 flex max-w-2xl items-start gap-3 rounded-2xl border border-border bg-surface/70 p-4 text-left text-sm leading-relaxed text-foreground/80">
           <Info size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-accent" />
           <p>{u("notice")}</p>
@@ -102,6 +106,26 @@ export function N8nHub() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section aria-labelledby="n8n-inbox" className="mt-16">
+        <div className="glow-card flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div className="max-w-2xl">
+            <span className="section-eyebrow text-aurora">{u("inboxLabel")}</span>
+            <h2 id="n8n-inbox" className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
+              {u("inboxHeadline")}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">{u("inboxText")}</p>
+          </div>
+          <div className="flex shrink-0 flex-col gap-3 sm:items-end">
+            <Link href="/projects/ceo-inbox" className="btn-primary px-5 py-2.5 text-sm">
+              {u("inboxCaseCta")}
+            </Link>
+            <Link href="/n8n/ai-support-ops" className="text-sm text-muted underline-offset-4 transition-colors hover:text-accent hover:underline">
+              {u("inboxSystemCta")}
+            </Link>
+          </div>
+        </div>
       </section>
 
       <section aria-labelledby="n8n-principles" className="mt-24">

@@ -6,6 +6,7 @@ import type { CSSProperties } from "react";
 import { ArrowLeft, ArrowRight, Check } from "@phosphor-icons/react";
 import { useLocale } from "@/components/LocaleProvider";
 import { KindChip } from "@/components/n8n/KindChip";
+import { N8nBook } from "@/components/n8n/N8nBook";
 import { N8nCta } from "@/components/n8n/N8nCta";
 import { fill, n8n, neighbors, ui, type N8nSystem } from "@/data/n8n-catalog";
 
@@ -20,10 +21,13 @@ export function N8nSystemPage({ system: s }: { system: N8nSystem }) {
 
   return (
     <article className="mx-auto max-w-5xl px-6 pt-32 pb-24 sm:pt-40">
-      <Link href="/n8n" className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-accent">
-        <ArrowLeft size={14} aria-hidden="true" />
-        {u("allSystems")}
-      </Link>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <Link href="/n8n" className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-accent">
+          <ArrowLeft size={14} aria-hidden="true" />
+          {u("allSystems")}
+        </Link>
+        <N8nBook compact />
+      </div>
 
       <header className="mt-10 flex flex-col items-center text-center">
         <span className="section-eyebrow text-aurora">{s.name}</span>

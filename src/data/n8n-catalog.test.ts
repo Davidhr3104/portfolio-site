@@ -12,10 +12,10 @@ const allLocalized = (): Localized[] => [
 ];
 
 describe("n8n catalog data", () => {
-  it("has nine systems with unique slugs, ordered by demand", () => {
-    expect(n8n.systems).toHaveLength(9);
-    expect(new Set(n8n.systems.map((s) => s.slug)).size).toBe(9);
-    expect(n8n.systems.map((s) => s.slug)).toEqual(["crm-sync", "lead-revival", "lead-intake", "sms-qualifier", "ai-support-ops", "appointment-reminders", "client-onboarding", "sop-generator", "invoice-processor"]);
+  it("has ten systems with unique slugs, ordered by demand", () => {
+    expect(n8n.systems).toHaveLength(10);
+    expect(new Set(n8n.systems.map((s) => s.slug)).size).toBe(10);
+    expect(n8n.systems.map((s) => s.slug)).toEqual(["crm-sync", "lead-revival", "sms-qualifier", "lead-intake", "invoice-processor", "client-onboarding", "sop-generator", "payment-reminders", "ai-support-ops", "appointment-reminders"]);
   });
 
   it("every image and designed cover the pages use exists in public/n8n", () => {
@@ -61,8 +61,8 @@ describe("helpers", () => {
   it("findSystem and neighbors wrap around the list", () => {
     expect(findSystem("crm-sync")?.slug).toBe("crm-sync");
     expect(findSystem("nope")).toBeUndefined();
-    expect(neighbors("crm-sync").prev.slug).toBe("invoice-processor");
-    expect(neighbors("invoice-processor").next.slug).toBe("crm-sync");
+    expect(neighbors("crm-sync").prev.slug).toBe("appointment-reminders");
+    expect(neighbors("appointment-reminders").next.slug).toBe("crm-sync");
   });
   it("fill replaces every placeholder", () => {
     expect(fill("{n} steps in {w}", { n: 5, w: "x" })).toBe("5 steps in x");

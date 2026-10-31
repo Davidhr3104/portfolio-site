@@ -21,6 +21,7 @@ const COPY = {
   "appointment-reminders": { callouts: ["Numbers are read by code, not AI", "No double bookings, even in a race", "Repeat no-shows go to a person"], line1: "61/61 end-to-end checks, 4 workflows", stack: "n8n + Claude + Postgres · mock SMS", pill: "0 double bookings in the test" },
   "client-onboarding": { callouts: ["A template writes the contract, never the AI", "Signing is one-time, and a GET never signs", "A failed setup step resumes on re-sign"], line1: "63/63 end-to-end checks, 3 workflows", stack: "n8n + Claude + Postgres · mock tools", pill: "1 winner when two sign at once" },
   "sop-generator": { callouts: ["Secrets redacted before the AI", "Every step quoted from the source", "Published only after the owner approves"], line1: "55/55 end-to-end checks, 3 workflows", stack: "n8n + Claude + Postgres · mock wiki", pill: "0 secrets reach the AI" },
+  "payment-reminders": { callouts: ["A payment stops the reminders", "“I already paid” goes to a person", "No threats, no late fees"], line1: "54/54 end-to-end checks, 3 workflows", stack: "n8n + Claude + Postgres · mock accounting", pill: "0 invoices paid on a customer’s word" },
   "invoice-processor": { callouts: ["Changed bank account? A person decides", "Duplicates blocked by a unique index", "Evidence checked in the document"], line1: "34/34 end-to-end checks, 19 unit tests", stack: "n8n + Claude + Postgres · mock mode", pill: "34/34 checks passing" },
 };
 // where the three callouts sit over the screenshot (px in the 1200x900 frame), like the reference

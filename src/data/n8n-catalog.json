@@ -1,8 +1,8 @@
 {
   "stats": {
-    "systems": 9,
-    "workflows": 33,
-    "unitTests": 240
+    "systems": 10,
+    "workflows": 36,
+    "unitTests": 253
   },
   "ui": {
     "portfolio": {
@@ -15,12 +15,12 @@
     },
     "h1": {
       "en": [
-        "Nine automations you can actually ",
+        "Ten automations you can actually ",
         "audit",
         "."
       ],
       "es": [
-        "Nueve automatizaciones que puedes ",
+        "Diez automatizaciones que puedes ",
         "auditar",
         " de verdad."
       ]
@@ -236,8 +236,8 @@
       "es": "Todo lo de esta página se construyó y probó con datos sintéticos. Nada de esto es un resultado de cliente."
     },
     "catalogCta": {
-      "en": "Browse the 9 n8n systems",
-      "es": "Explorar los 9 sistemas n8n"
+      "en": "Browse the 10 n8n systems",
+      "es": "Explorar los 10 sistemas n8n"
     },
     "ctaEyebrow": {
       "en": "Next step",
@@ -259,13 +259,41 @@
       "en": "Or send a message",
       "es": "O envíame un mensaje"
     },
+    "topBook": {
+      "en": "Book a call",
+      "es": "Agendar una llamada"
+    },
+    "topEmail": {
+      "en": "Email me",
+      "es": "Escríbeme"
+    },
+    "inboxLabel": {
+      "en": "Inbox & agenda",
+      "es": "Inbox y agenda"
+    },
+    "inboxHeadline": {
+      "en": "Looking for inbox and calendar triage?",
+      "es": "¿Buscas triage de inbox y agenda?"
+    },
+    "inboxText": {
+      "en": "Inbox triage for an executive is covered by the CEO Inbox case in the main portfolio: it classifies and prioritizes email and drafts replies for the routine ones. The n8n counterpart for a support inbox is the ticket triage system in this catalog. Calendar triage is not built as an n8n system yet.",
+      "es": "El triage de inbox para un ejecutivo lo cubre el caso CEO Inbox del portafolio principal: clasifica y prioriza el correo y redacta respuestas para los casos rutinarios. La contraparte en n8n para un inbox de soporte es el sistema de triage de tickets de este catálogo. El triage de agenda todavía no está construido como sistema n8n."
+    },
+    "inboxCaseCta": {
+      "en": "See the CEO Inbox case",
+      "es": "Ver el caso CEO Inbox"
+    },
+    "inboxSystemCta": {
+      "en": "See ticket triage in n8n",
+      "es": "Ver el triage de tickets en n8n"
+    },
     "metaTitle": {
       "en": "n8n systems · David Herrera",
       "es": "Sistemas n8n · David Herrera"
     },
     "metaDescription": {
-      "en": "Nine auditable automation systems built in n8n, Postgres and Claude, tested end to end with synthetic data.",
-      "es": "Nueve sistemas de automatización auditables construidos en n8n, Postgres y Claude, probados de punta a punta con datos sintéticos."
+      "en": "Ten auditable automation systems built in n8n, Postgres and Claude, tested end to end with synthetic data.",
+      "es": "Diez sistemas de automatización auditables construidos en n8n, Postgres y Claude, probados de punta a punta con datos sintéticos."
     }
   },
   "principles": [
@@ -732,162 +760,6 @@
       "cover": "lead-revival-cover.jpg"
     },
     {
-      "slug": "lead-intake",
-      "name": "Lead Intake & Reports",
-      "problem": {
-        "en": "Qualify every new lead in minutes, with a person approving the first message.",
-        "es": "Califica cada lead nuevo en minutos, con una persona aprobando el primer mensaje."
-      },
-      "pitch": {
-        "en": "A form lead is validated, de-duplicated, enriched and scored by rules; AI only judges what rules can’t. A sales rep approves the first message by email, and a Monday report comes straight from SQL.",
-        "es": "Un lead de formulario se valida, se desduplica, se enriquece y se puntúa con reglas; la IA solo juzga lo que las reglas no pueden. Un vendedor aprueba el primer mensaje por email y un reporte del lunes sale directo de SQL."
-      },
-      "flow": [
-        {
-          "kinds": [
-            "code"
-          ],
-          "title": {
-            "en": "Validate & de-duplicate",
-            "es": "Validar y desduplicar"
-          },
-          "text": {
-            "en": "One lead id never runs twice.",
-            "es": "Un mismo id de lead nunca se ejecuta dos veces."
-          }
-        },
-        {
-          "kinds": [
-            "code"
-          ],
-          "title": {
-            "en": "Score against your ICP",
-            "es": "Puntuar contra tu ICP"
-          },
-          "text": {
-            "en": "Deterministic rules kept in config.",
-            "es": "Reglas determinísticas guardadas en la configuración."
-          }
-        },
-        {
-          "kinds": [
-            "ai"
-          ],
-          "title": {
-            "en": "Judge the edge cases",
-            "es": "Juzgar los casos límite"
-          },
-          "text": {
-            "en": "AI assesses what rules cannot. Hard rules run first.",
-            "es": "La IA evalúa lo que las reglas no pueden. Las reglas duras van primero."
-          }
-        },
-        {
-          "kinds": [
-            "person"
-          ],
-          "title": {
-            "en": "Rep approves",
-            "es": "El vendedor aprueba"
-          },
-          "text": {
-            "en": "Send-and-wait email: nothing reaches the lead without an explicit yes.",
-            "es": "Email de enviar-y-esperar: nada llega al lead sin un sí explícito."
-          }
-        },
-        {
-          "kinds": [
-            "code"
-          ],
-          "title": {
-            "en": "CRM + evidence",
-            "es": "CRM + evidencia"
-          },
-          "text": {
-            "en": "Contact created with the right stage and one JSON evidence file per lead.",
-            "es": "Contacto creado con la etapa correcta y un archivo JSON de evidencia por lead."
-          }
-        }
-      ],
-      "results": [
-        {
-          "value": "2",
-          "label": {
-            "en": "workflows (intake + weekly report)",
-            "es": "workflows (intake + reporte semanal)"
-          }
-        }
-      ],
-      "live": [
-        {
-          "en": "Claude and GoHighLevel connections are defined but unverified against live accounts.",
-          "es": "Las conexiones con Claude y GoHighLevel están definidas, pero sin verificar con cuentas reales."
-        }
-      ],
-      "guards": [
-        {
-          "en": "Opt-out and hard rules run before the AI",
-          "es": "Las bajas y las reglas duras corren antes de la IA"
-        },
-        {
-          "en": "Every step is logged to Postgres",
-          "es": "Cada paso queda registrado en Postgres"
-        },
-        {
-          "en": "Weekly report numbers are computed, not written by AI",
-          "es": "Las cifras del reporte semanal se calculan, no las escribe la IA"
-        },
-        {
-          "en": "Failures raise an alert, never silent",
-          "es": "Los fallos generan una alerta, nunca en silencio"
-        }
-      ],
-      "nodes": 108,
-      "workflows": [
-        {
-          "name": "Lead Intake & Qualification",
-          "nodes": 77,
-          "postgres": 24,
-          "code": 19,
-          "decisions": 11,
-          "email": 4,
-          "triggers": [
-            "POST /webhook/lead-intake"
-          ]
-        },
-        {
-          "name": "Weekly Lead Report",
-          "nodes": 31,
-          "postgres": 10,
-          "code": 10,
-          "decisions": 3,
-          "email": 1,
-          "triggers": [
-            "cron 0 8 * * 1",
-            "POST /webhook/weekly-report"
-          ]
-        }
-      ],
-      "images": [
-        {
-          "file": "lead-intake-1-canvas.jpg",
-          "kind": "canvas",
-          "workflow": "Lead Intake & Qualification"
-        },
-        {
-          "file": "lead-intake-2-canvas.jpg",
-          "kind": "canvas",
-          "workflow": "Lead Intake & Qualification"
-        },
-        {
-          "file": "lead-intake-3-execution.jpg",
-          "kind": "execution",
-          "workflow": "Lead Intake & Qualification"
-        }
-      ],
-      "cover": "lead-intake-cover.jpg"
-    },
-    {
       "slug": "sms-qualifier",
       "name": "SMS Qualifier + Booking",
       "problem": {
@@ -1067,6 +939,905 @@
         }
       ],
       "cover": "sms-qualifier-cover.jpg"
+    },
+    {
+      "slug": "lead-intake",
+      "name": "Lead Intake & Reports",
+      "problem": {
+        "en": "Qualify every new lead in minutes, with a person approving the first message.",
+        "es": "Califica cada lead nuevo en minutos, con una persona aprobando el primer mensaje."
+      },
+      "pitch": {
+        "en": "A form lead is validated, de-duplicated, enriched and scored by rules; AI only judges what rules can’t. A sales rep approves the first message by email, and a Monday report comes straight from SQL.",
+        "es": "Un lead de formulario se valida, se desduplica, se enriquece y se puntúa con reglas; la IA solo juzga lo que las reglas no pueden. Un vendedor aprueba el primer mensaje por email y un reporte del lunes sale directo de SQL."
+      },
+      "flow": [
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Validate & de-duplicate",
+            "es": "Validar y desduplicar"
+          },
+          "text": {
+            "en": "One lead id never runs twice.",
+            "es": "Un mismo id de lead nunca se ejecuta dos veces."
+          }
+        },
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Score against your ICP",
+            "es": "Puntuar contra tu ICP"
+          },
+          "text": {
+            "en": "Deterministic rules kept in config.",
+            "es": "Reglas determinísticas guardadas en la configuración."
+          }
+        },
+        {
+          "kinds": [
+            "ai"
+          ],
+          "title": {
+            "en": "Judge the edge cases",
+            "es": "Juzgar los casos límite"
+          },
+          "text": {
+            "en": "AI assesses what rules cannot. Hard rules run first.",
+            "es": "La IA evalúa lo que las reglas no pueden. Las reglas duras van primero."
+          }
+        },
+        {
+          "kinds": [
+            "person"
+          ],
+          "title": {
+            "en": "Rep approves",
+            "es": "El vendedor aprueba"
+          },
+          "text": {
+            "en": "Send-and-wait email: nothing reaches the lead without an explicit yes.",
+            "es": "Email de enviar-y-esperar: nada llega al lead sin un sí explícito."
+          }
+        },
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "CRM + evidence",
+            "es": "CRM + evidencia"
+          },
+          "text": {
+            "en": "Contact created with the right stage and one JSON evidence file per lead.",
+            "es": "Contacto creado con la etapa correcta y un archivo JSON de evidencia por lead."
+          }
+        }
+      ],
+      "results": [
+        {
+          "value": "2",
+          "label": {
+            "en": "workflows (intake + weekly report)",
+            "es": "workflows (intake + reporte semanal)"
+          }
+        }
+      ],
+      "live": [
+        {
+          "en": "Claude and GoHighLevel connections are defined but unverified against live accounts.",
+          "es": "Las conexiones con Claude y GoHighLevel están definidas, pero sin verificar con cuentas reales."
+        }
+      ],
+      "guards": [
+        {
+          "en": "Opt-out and hard rules run before the AI",
+          "es": "Las bajas y las reglas duras corren antes de la IA"
+        },
+        {
+          "en": "Every step is logged to Postgres",
+          "es": "Cada paso queda registrado en Postgres"
+        },
+        {
+          "en": "Weekly report numbers are computed, not written by AI",
+          "es": "Las cifras del reporte semanal se calculan, no las escribe la IA"
+        },
+        {
+          "en": "Failures raise an alert, never silent",
+          "es": "Los fallos generan una alerta, nunca en silencio"
+        }
+      ],
+      "nodes": 108,
+      "workflows": [
+        {
+          "name": "Lead Intake & Qualification",
+          "nodes": 77,
+          "postgres": 24,
+          "code": 19,
+          "decisions": 11,
+          "email": 4,
+          "triggers": [
+            "POST /webhook/lead-intake"
+          ]
+        },
+        {
+          "name": "Weekly Lead Report",
+          "nodes": 31,
+          "postgres": 10,
+          "code": 10,
+          "decisions": 3,
+          "email": 1,
+          "triggers": [
+            "cron 0 8 * * 1",
+            "POST /webhook/weekly-report"
+          ]
+        }
+      ],
+      "images": [
+        {
+          "file": "lead-intake-1-canvas.jpg",
+          "kind": "canvas",
+          "workflow": "Lead Intake & Qualification"
+        },
+        {
+          "file": "lead-intake-2-canvas.jpg",
+          "kind": "canvas",
+          "workflow": "Lead Intake & Qualification"
+        },
+        {
+          "file": "lead-intake-3-execution.jpg",
+          "kind": "execution",
+          "workflow": "Lead Intake & Qualification"
+        }
+      ],
+      "cover": "lead-intake-cover.jpg"
+    },
+    {
+      "slug": "invoice-processor",
+      "name": "Invoice & Document Processor",
+      "problem": {
+        "en": "Post invoices only when every check passes.",
+        "es": "Contabiliza facturas solo cuando pasan todas las comprobaciones."
+      },
+      "pitch": {
+        "en": "AI reads the invoice and returns each field with the text it came from. Code verifies the evidence, the arithmetic, the dates, duplicates, the vendor’s bank account and the limit. Anything doubtful goes to a person.",
+        "es": "La IA lee la factura y devuelve cada campo con el texto del que salió. El código verifica la evidencia, la aritmética, las fechas, los duplicados, la cuenta bancaria del proveedor y el límite. Lo dudoso va a una persona."
+      },
+      "flow": [
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Hard rules",
+            "es": "Reglas duras"
+          },
+          "text": {
+            "en": "Text that tries to approve its own invoice is flagged and can never post alone.",
+            "es": "El texto que intenta aprobar su propia factura se marca y nunca se contabiliza solo."
+          }
+        },
+        {
+          "kinds": [
+            "ai"
+          ],
+          "title": {
+            "en": "Read the invoice",
+            "es": "Leer la factura"
+          },
+          "text": {
+            "en": "Every field comes with its evidence and a confidence.",
+            "es": "Cada campo viene con su evidencia y una confianza."
+          }
+        },
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Check everything",
+            "es": "Comprobar todo"
+          },
+          "text": {
+            "en": "Evidence in the document, line math, dates, duplicates, vendor bank account, amount limit.",
+            "es": "Evidencia en el documento, aritmética de líneas, fechas, duplicados, cuenta bancaria del proveedor y límite de monto."
+          }
+        },
+        {
+          "kinds": [
+            "person"
+          ],
+          "title": {
+            "en": "Approve or reject",
+            "es": "Aprobar o rechazar"
+          },
+          "text": {
+            "en": "Only when a check fails. A changed bank account is never automatic.",
+            "es": "Solo cuando falla una comprobación. Una cuenta bancaria cambiada nunca es automática."
+          }
+        },
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Post atomically",
+            "es": "Contabilizar de forma atómica"
+          },
+          "text": {
+            "en": "Invoice and ledger entry in one statement; a unique index blocks paying twice.",
+            "es": "Factura y asiento en una sola sentencia; un índice único impide pagar dos veces."
+          }
+        }
+      ],
+      "results": [
+        {
+          "value": "34/34",
+          "label": {
+            "en": "end-to-end checks",
+            "es": "comprobaciones de punta a punta"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "unit tests",
+            "es": "tests unitarios"
+          }
+        }
+      ],
+      "live": [
+        {
+          "en": "Claude PDF/image extraction has not run live; with a file and no text, invoices always go to a person.",
+          "es": "La extracción de PDF/imagen con Claude no se ha ejecutado en vivo; con un archivo sin texto, las facturas siempre van a una persona."
+        },
+        {
+          "en": "Accounting (Xero / Sheets) is a mock ledger; the live adapter is not built.",
+          "es": "La contabilidad (Xero / Sheets) es un libro simulado; el adaptador real no está construido."
+        },
+        {
+          "en": "Approval is approve / reject: fields cannot be edited yet.",
+          "es": "La aprobación es aprobar / rechazar: aún no se pueden editar los campos."
+        }
+      ],
+      "guards": [
+        {
+          "en": "A changed bank account is never automatic",
+          "es": "Una cuenta bancaria cambiada nunca es automática"
+        },
+        {
+          "en": "Approved but incomplete invoices are not posted and fail loudly",
+          "es": "Las facturas aprobadas pero incompletas no se contabilizan y fallan de forma visible"
+        },
+        {
+          "en": "A unique index blocks paying the same invoice twice",
+          "es": "Un índice único impide pagar dos veces la misma factura"
+        },
+        {
+          "en": "Text that tries to approve itself is flagged",
+          "es": "El texto que intenta aprobarse a sí mismo se marca"
+        }
+      ],
+      "nodes": 48,
+      "workflows": [
+        {
+          "name": "Invoice & Document Processor",
+          "nodes": 48,
+          "postgres": 13,
+          "code": 16,
+          "decisions": 8,
+          "email": 2,
+          "triggers": [
+            "POST /webhook/invoice-intake"
+          ]
+        }
+      ],
+      "images": [
+        {
+          "file": "invoice-processor-1-canvas.jpg",
+          "kind": "canvas",
+          "workflow": "Invoice & Document Processor"
+        },
+        {
+          "file": "invoice-processor-2-canvas.jpg",
+          "kind": "canvas",
+          "workflow": "Invoice & Document Processor"
+        },
+        {
+          "file": "invoice-processor-3-execution.jpg",
+          "kind": "execution",
+          "workflow": "Invoice & Document Processor"
+        }
+      ],
+      "cover": "invoice-processor-cover.jpg"
+    },
+    {
+      "slug": "client-onboarding",
+      "name": "Client Onboarding",
+      "problem": {
+        "en": "From closed deal to project kicked off, without copying data by hand.",
+        "es": "De trato cerrado a proyecto arrancado, sin copiar datos a mano."
+      },
+      "pitch": {
+        "en": "When a client closes, the system validates the data, the AI turns the form notes into requirements quoted from the text, and a template writes the contract. It goes out alone only if everything is standard; otherwise the account manager approves. Once signed, the folder, the project with its tasks, the CRM stage and the welcome sequence are set up step by step, and can be resumed.",
+        "es": "Cuando se cierra un cliente, el sistema valida los datos, la IA convierte las notas del formulario en requisitos citados del texto y una plantilla escribe el contrato. Sale solo únicamente si todo es estándar; si no, lo aprueba el responsable. Al firmar se preparan la carpeta, el proyecto con sus tareas, la etapa de CRM y la secuencia de bienvenida, paso a paso y de forma reanudable."
+      },
+      "flow": [
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Validate and check duplicates",
+            "es": "Validar y buscar duplicados"
+          },
+          "text": {
+            "en": "Package, amount and dates are checked, and a client that already exists is flagged.",
+            "es": "Se comprueban el paquete, el monto y las fechas, y se señala a un cliente que ya existe."
+          }
+        },
+        {
+          "kinds": [
+            "ai"
+          ],
+          "title": {
+            "en": "Read the form notes",
+            "es": "Leer las notas del formulario"
+          },
+          "text": {
+            "en": "The AI lists what the client asked for, each requirement quoted from their notes. Code drops anything that is not in the text.",
+            "es": "La IA lista lo que el cliente pidió, cada requisito citado de sus notas. El código descarta lo que no esté en el texto."
+          }
+        },
+        {
+          "kinds": [
+            "code",
+            "person"
+          ],
+          "title": {
+            "en": "Template contract, human gate",
+            "es": "Contrato por plantilla, compuerta humana"
+          },
+          "text": {
+            "en": "A template writes the contract, never the AI. It goes out alone only if everything is standard; otherwise the account manager approves.",
+            "es": "Una plantilla escribe el contrato, nunca la IA. Sale solo únicamente si todo es estándar; si no, lo aprueba el responsable."
+          }
+        },
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "One-time signature",
+            "es": "Firma de un solo uso"
+          },
+          "text": {
+            "en": "The link only shows the contract. Signing is a POST with a one-time token that expires.",
+            "es": "El enlace solo muestra el contrato. Firmar es un POST con un token de un solo uso que caduca."
+          }
+        },
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Set up, step by step",
+            "es": "Preparar, paso a paso"
+          },
+          "text": {
+            "en": "Folder, project and tasks, CRM, welcome sequence and team notice, each idempotent and recorded. Signing again resumes what is missing.",
+            "es": "Carpeta, proyecto y tareas, CRM, secuencia de bienvenida y aviso al equipo, cada uno idempotente y registrado. Volver a firmar reanuda lo que falte."
+          }
+        }
+      ],
+      "results": [
+        {
+          "value": "63/63",
+          "label": {
+            "en": "end-to-end checks",
+            "es": "comprobaciones de punta a punta"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "unit tests on the onboarding logic",
+            "es": "tests unitarios de la lógica de onboarding"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "signature wins when two arrive at the same time (tested)",
+            "es": "firma gana cuando dos llegan al mismo tiempo (probado)"
+          }
+        }
+      ],
+      "live": [
+        {
+          "en": "Drive, Notion / Asana, Slack, the e-signature provider and the CRM are not connected: locally they are tables and emails to a test inbox.",
+          "es": "Drive, Notion / Asana, Slack, el proveedor de firma electrónica y el CRM no están conectados: en local son tablas y correos a un buzón de pruebas."
+        },
+        {
+          "en": "Claude has not run live on the form notes.",
+          "es": "Claude no se ha ejecutado en vivo con las notas del formulario."
+        },
+        {
+          "en": "A client stuck in provisioning waits for the signature link to be used again; there is no automatic retry yet.",
+          "es": "Un cliente atascado en aprovisionamiento espera a que se vuelva a usar el enlace de firma; aún no hay reintento automático."
+        }
+      ],
+      "guards": [
+        {
+          "en": "A template writes the contract, never the AI",
+          "es": "Una plantilla escribe el contrato, nunca la IA"
+        },
+        {
+          "en": "Anything non-standard needs the account manager before it is sent",
+          "es": "Todo lo que no es estándar necesita al responsable antes de enviarse"
+        },
+        {
+          "en": "The signature link only shows the contract; signing needs a one-time token",
+          "es": "El enlace de firma solo muestra el contrato; firmar exige un token de un solo uso"
+        },
+        {
+          "en": "Only requirements quoted from the client’s notes become tasks",
+          "es": "Solo los requisitos citados de las notas del cliente se vuelven tareas"
+        },
+        {
+          "en": "A failed setup step is visible and signing again resumes it",
+          "es": "Un paso fallido se ve y volver a firmar lo reanuda"
+        }
+      ],
+      "nodes": 109,
+      "workflows": [
+        {
+          "name": "Onboarding · Start",
+          "nodes": 54,
+          "postgres": 16,
+          "code": 20,
+          "decisions": 8,
+          "email": 2,
+          "triggers": [
+            "POST /webhook/onboarding-start"
+          ]
+        },
+        {
+          "name": "Onboarding · Signature & Setup",
+          "nodes": 35,
+          "postgres": 13,
+          "code": 12,
+          "decisions": 1,
+          "email": 1,
+          "triggers": [
+            "GET /webhook/onboarding-sign",
+            "POST /webhook/onboarding-sign-submit"
+          ]
+        },
+        {
+          "name": "Onboarding · Sequence & Follow-ups",
+          "nodes": 20,
+          "postgres": 5,
+          "code": 8,
+          "decisions": 2,
+          "email": 1,
+          "triggers": [
+            "cron */15 * * * *",
+            "POST /webhook/onboarding-run"
+          ]
+        }
+      ],
+      "images": [
+        {
+          "file": "client-onboarding-1-canvas.jpg",
+          "kind": "canvas",
+          "workflow": "Onboarding · Signature & Setup"
+        },
+        {
+          "file": "client-onboarding-2-execution.jpg",
+          "kind": "execution",
+          "workflow": "Onboarding · Start"
+        },
+        {
+          "file": "client-onboarding-3-canvas.jpg",
+          "kind": "canvas",
+          "workflow": "Onboarding · Sequence & Follow-ups"
+        }
+      ],
+      "cover": "client-onboarding-cover.jpg"
+    },
+    {
+      "slug": "sop-generator",
+      "name": "SOP Generator",
+      "problem": {
+        "en": "Turn how your team really works into a procedure someone can follow.",
+        "es": "Convierte cómo trabaja de verdad tu equipo en un procedimiento que alguien pueda seguir."
+      },
+      "pitch": {
+        "en": "Paste a call transcript or notes. The system redacts secrets, the AI lists the steps the text describes, and code checks that every step is quoted from it. A template writes the document, the process owner approves it, and only then is it published as a versioned page.",
+        "es": "Pega la transcripción de una llamada o unas notas. El sistema tapa los secretos, la IA lista los pasos que el texto describe y el código comprueba que cada paso esté citado de él. Una plantilla escribe el documento, el responsable del proceso lo aprueba y solo entonces se publica como una página con versiones."
+      },
+      "flow": [
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Redact and check the source",
+            "es": "Tapar y revisar el texto"
+          },
+          "text": {
+            "en": "Passwords, API keys and card numbers are redacted before the AI or the database see the text. A text that gives orders to the system never reaches the model.",
+            "es": "Contraseñas, claves de API y tarjetas se tapan antes de que la IA o la base de datos vean el texto. Un texto que da órdenes al sistema nunca llega al modelo."
+          }
+        },
+        {
+          "kinds": [
+            "ai"
+          ],
+          "title": {
+            "en": "Extract the steps",
+            "es": "Extraer los pasos"
+          },
+          "text": {
+            "en": "The AI lists the steps the text describes, each with the quote it came from. Code drops any step that is not in the text.",
+            "es": "La IA lista los pasos que el texto describe, cada uno con la cita de la que salió. El código descarta los que no estén en el texto."
+          }
+        },
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Check the quality",
+            "es": "Comprobar la calidad"
+          },
+          "text": {
+            "en": "Too few steps, too many dropped, no owner, duplicates and decisions with no outcome. A weak draft goes back to its author, not to approval.",
+            "es": "Pocos pasos, demasiados descartados, sin responsable, duplicados y decisiones sin salida. Un borrador flojo vuelve a su autor, no a aprobación."
+          }
+        },
+        {
+          "kinds": [
+            "person"
+          ],
+          "title": {
+            "en": "The owner approves",
+            "es": "El responsable aprueba"
+          },
+          "text": {
+            "en": "A template writes the document and shows what changed against the published version. No clear answer means not published.",
+            "es": "Una plantilla escribe el documento y muestra qué cambia frente a la versión publicada. Sin una respuesta clara no se publica."
+          }
+        },
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Publish atomically",
+            "es": "Publicar de forma atómica"
+          },
+          "text": {
+            "en": "One statement publishes the version and replaces the old one. A late approval of an old version never overwrites a newer one.",
+            "es": "Una sola sentencia publica la versión y reemplaza la anterior. Una aprobación tardía de una versión vieja nunca pisa a una más nueva."
+          }
+        }
+      ],
+      "results": [
+        {
+          "value": "55/55",
+          "label": {
+            "en": "end-to-end checks",
+            "es": "comprobaciones de punta a punta"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "unit tests on the SOP logic",
+            "es": "tests unitarios de la lógica de SOP"
+          }
+        },
+        {
+          "value": "0",
+          "label": {
+            "en": "secrets reach the AI or the database (tested)",
+            "es": "secretos llegan a la IA o a la base de datos (probado)"
+          }
+        }
+      ],
+      "live": [
+        {
+          "en": "Notion / Google Docs / Confluence are not connected: locally the wiki is a table and a page served by n8n.",
+          "es": "Notion / Google Docs / Confluence no están conectados: en local la wiki es una tabla y una página servida por n8n."
+        },
+        {
+          "en": "Claude has not run live on real transcripts, and audio is not transcribed (the system receives text).",
+          "es": "Claude no se ha ejecutado en vivo con transcripciones reales, y el audio no se transcribe (el sistema recibe texto)."
+        },
+        {
+          "en": "To confirm a procedure is still valid, send a new version; there is no “still correct” button yet.",
+          "es": "Para confirmar que un procedimiento sigue vigente hay que enviar una versión nueva; aún no existe un botón de “sigue correcto”."
+        }
+      ],
+      "guards": [
+        {
+          "en": "Passwords, keys and cards are redacted before the AI and before saving",
+          "es": "Contraseñas, claves y tarjetas se tapan antes de la IA y antes de guardar"
+        },
+        {
+          "en": "Every step is quoted from the source; steps the AI invented are dropped",
+          "es": "Cada paso está citado del texto; los pasos que la IA inventó se descartan"
+        },
+        {
+          "en": "Nothing is published without the process owner",
+          "es": "Nada se publica sin el responsable del proceso"
+        },
+        {
+          "en": "A late approval of an old version never overwrites a newer one",
+          "es": "Una aprobación tardía de una versión vieja nunca pisa a una más nueva"
+        },
+        {
+          "en": "A draft is never visible on the public page",
+          "es": "Un borrador nunca se ve en la página pública"
+        }
+      ],
+      "nodes": 87,
+      "workflows": [
+        {
+          "name": "SOP · Draft, Review & Publish",
+          "nodes": 60,
+          "postgres": 18,
+          "code": 23,
+          "decisions": 8,
+          "email": 3,
+          "triggers": [
+            "POST /webhook/sop-draft"
+          ]
+        },
+        {
+          "name": "SOP · Published Page",
+          "nodes": 7,
+          "postgres": 1,
+          "code": 2,
+          "decisions": 0,
+          "email": 0,
+          "triggers": [
+            "GET /webhook/sop-view"
+          ]
+        },
+        {
+          "name": "SOP · Review Sweep",
+          "nodes": 20,
+          "postgres": 5,
+          "code": 8,
+          "decisions": 2,
+          "email": 1,
+          "triggers": [
+            "cron 0 8 * * *",
+            "POST /webhook/sop-run"
+          ]
+        }
+      ],
+      "images": [
+        {
+          "file": "sop-generator-1-canvas.jpg",
+          "kind": "canvas",
+          "workflow": "SOP · Draft, Review & Publish"
+        },
+        {
+          "file": "sop-generator-2-execution.jpg",
+          "kind": "execution",
+          "workflow": "SOP · Draft, Review & Publish"
+        },
+        {
+          "file": "sop-generator-3-canvas.jpg",
+          "kind": "canvas",
+          "workflow": "SOP · Review Sweep"
+        }
+      ],
+      "cover": "sop-generator-cover.jpg"
+    },
+    {
+      "slug": "payment-reminders",
+      "name": "Payment Reminders",
+      "problem": {
+        "en": "Chase overdue invoices politely, and stop the moment they are paid.",
+        "es": "Cobra facturas vencidas con cortesía y detente en cuanto se paguen."
+      },
+      "pitch": {
+        "en": "Every day the system checks the open invoices and sends the reminder that is due: friendly before the due date, firmer after, one message per customer. A payment stops the sequence. At 30 days it hands the case to a person. If the customer replies, code reads STOP, the AI only classifies the reply, and nothing is blocked, charged or refunded automatically.",
+        "es": "Cada día el sistema revisa las facturas abiertas y envía el recordatorio que toca: amable antes del vencimiento, más firme después, un solo mensaje por cliente. Un pago detiene la secuencia. A los 30 días pasa el caso a una persona. Si el cliente responde, el código lee STOP, la IA solo clasifica la respuesta y nada se bloquea, se cobra ni se reembolsa automáticamente."
+      },
+      "flow": [
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Record invoices and payments",
+            "es": "Registrar facturas y pagos"
+          },
+          "text": {
+            "en": "Both are idempotent. The balance is amount minus paid, always in SQL; two simultaneous payments are never lost.",
+            "es": "Ambos son idempotentes. El saldo es importe menos pagado, siempre en SQL; dos pagos simultáneos nunca se pierden."
+          }
+        },
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Decide who is due",
+            "es": "Decidir a quién le toca"
+          },
+          "text": {
+            "en": "Open invoices only, with a balance, no pause, no opt-out, inside the customer’s local sending hours. One message per customer, latest stage only.",
+            "es": "Solo facturas abiertas, con saldo, sin pausa ni baja, dentro del horario local del cliente. Un mensaje por cliente, solo la etapa más reciente."
+          }
+        },
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Send, then record",
+            "es": "Enviar y luego registrar"
+          },
+          "text": {
+            "en": "Tone grows with the stage and never threatens. A stage counts as sent only after the email went out.",
+            "es": "El tono crece con la etapa y nunca amenaza. Una etapa cuenta como enviada solo después de enviarse el correo."
+          }
+        },
+        {
+          "kinds": [
+            "code",
+            "person"
+          ],
+          "title": {
+            "en": "Hand off at 30 days",
+            "es": "Pasar a una persona a los 30 días"
+          },
+          "text": {
+            "en": "The last stage writes to a person, not to the customer.",
+            "es": "La última etapa escribe a una persona, no al cliente."
+          }
+        },
+        {
+          "kinds": [
+            "ai",
+            "code"
+          ],
+          "title": {
+            "en": "Read the reply",
+            "es": "Leer la respuesta"
+          },
+          "text": {
+            "en": "STOP is read by code. The AI only classifies “already paid / dispute / will pay” with a quote; code verifies it and decides.",
+            "es": "STOP lo lee el código. La IA solo clasifica «ya pagué / disputa / pagaré» con una cita; el código la verifica y decide."
+          }
+        }
+      ],
+      "results": [
+        {
+          "value": "54/54",
+          "label": {
+            "en": "end-to-end checks",
+            "es": "comprobaciones de punta a punta"
+          }
+        },
+        {
+          "value": "13",
+          "label": {
+            "en": "unit tests on the payment logic",
+            "es": "tests unitarios de la lógica de pagos"
+          }
+        },
+        {
+          "value": "0",
+          "label": {
+            "en": "invoices marked paid on the customer’s word (tested)",
+            "es": "facturas marcadas como pagadas por la palabra del cliente (probado)"
+          }
+        }
+      ],
+      "live": [
+        {
+          "en": "Stripe / accounting and SMS or WhatsApp are not connected: locally the ledger is a table and messages are emails to a test inbox.",
+          "es": "Stripe / contabilidad y SMS o WhatsApp no están conectados: en local el libro es una tabla y los mensajes son correos a un buzón de pruebas."
+        },
+        {
+          "en": "Claude has not run live on real replies.",
+          "es": "Claude no se ha ejecutado en vivo con respuestas reales."
+        },
+        {
+          "en": "There are no late fees, service blocks or collection agencies, by design.",
+          "es": "No hay recargos por mora, bloqueo de servicio ni agencias de cobro, por diseño."
+        }
+      ],
+      "guards": [
+        {
+          "en": "A payment stops the reminders at once",
+          "es": "Un pago detiene los recordatorios de inmediato"
+        },
+        {
+          "en": "“I already paid” never marks an invoice as paid: a person verifies",
+          "es": "«Ya pagué» nunca marca una factura como pagada: una persona lo verifica"
+        },
+        {
+          "en": "A dispute stops the sequence; nothing is blocked or charged automatically",
+          "es": "Una disputa detiene la secuencia; nada se bloquea ni se cobra automáticamente"
+        },
+        {
+          "en": "Every message is a fixed template with no threats or late fees",
+          "es": "Cada mensaje es una plantilla fija sin amenazas ni recargos"
+        },
+        {
+          "en": "Each stage is sent once per invoice, and only counted after the email went out",
+          "es": "Cada etapa se envía una vez por factura y solo cuenta cuando el correo salió"
+        }
+      ],
+      "nodes": 86,
+      "workflows": [
+        {
+          "name": "Payments · Invoices & Payments",
+          "nodes": 28,
+          "postgres": 6,
+          "code": 9,
+          "decisions": 3,
+          "email": 1,
+          "triggers": [
+            "POST /webhook/pay-invoice",
+            "POST /webhook/pay-payment"
+          ]
+        },
+        {
+          "name": "Payments · Daily Reminders",
+          "nodes": 20,
+          "postgres": 5,
+          "code": 8,
+          "decisions": 2,
+          "email": 1,
+          "triggers": [
+            "cron 0 9 * * *",
+            "POST /webhook/pay-run"
+          ]
+        },
+        {
+          "name": "Payments · Customer Reply",
+          "nodes": 38,
+          "postgres": 10,
+          "code": 13,
+          "decisions": 6,
+          "email": 1,
+          "triggers": [
+            "POST /webhook/pay-reply"
+          ]
+        }
+      ],
+      "images": [
+        {
+          "file": "payment-reminders-1-canvas.jpg",
+          "kind": "canvas",
+          "workflow": "Payments · Daily Reminders"
+        },
+        {
+          "file": "payment-reminders-2-canvas.jpg",
+          "kind": "canvas",
+          "workflow": "Payments · Customer Reply"
+        },
+        {
+          "file": "payment-reminders-3-execution.jpg",
+          "kind": "execution",
+          "workflow": "Payments · Daily Reminders"
+        }
+      ],
+      "cover": "payment-reminders-cover.jpg"
     },
     {
       "slug": "ai-support-ops",
@@ -1485,553 +2256,6 @@
         }
       ],
       "cover": "appointment-reminders-cover.jpg"
-    },
-    {
-      "slug": "client-onboarding",
-      "name": "Client Onboarding",
-      "problem": {
-        "en": "From closed deal to project kicked off, without copying data by hand.",
-        "es": "De trato cerrado a proyecto arrancado, sin copiar datos a mano."
-      },
-      "pitch": {
-        "en": "When a client closes, the system validates the data, the AI turns the form notes into requirements quoted from the text, and a template writes the contract. It goes out alone only if everything is standard; otherwise the account manager approves. Once signed, the folder, the project with its tasks, the CRM stage and the welcome sequence are set up step by step, and can be resumed.",
-        "es": "Cuando se cierra un cliente, el sistema valida los datos, la IA convierte las notas del formulario en requisitos citados del texto y una plantilla escribe el contrato. Sale solo únicamente si todo es estándar; si no, lo aprueba el responsable. Al firmar se preparan la carpeta, el proyecto con sus tareas, la etapa de CRM y la secuencia de bienvenida, paso a paso y de forma reanudable."
-      },
-      "flow": [
-        {
-          "kinds": [
-            "code"
-          ],
-          "title": {
-            "en": "Validate and check duplicates",
-            "es": "Validar y buscar duplicados"
-          },
-          "text": {
-            "en": "Package, amount and dates are checked, and a client that already exists is flagged.",
-            "es": "Se comprueban el paquete, el monto y las fechas, y se señala a un cliente que ya existe."
-          }
-        },
-        {
-          "kinds": [
-            "ai"
-          ],
-          "title": {
-            "en": "Read the form notes",
-            "es": "Leer las notas del formulario"
-          },
-          "text": {
-            "en": "The AI lists what the client asked for, each requirement quoted from their notes. Code drops anything that is not in the text.",
-            "es": "La IA lista lo que el cliente pidió, cada requisito citado de sus notas. El código descarta lo que no esté en el texto."
-          }
-        },
-        {
-          "kinds": [
-            "code",
-            "person"
-          ],
-          "title": {
-            "en": "Template contract, human gate",
-            "es": "Contrato por plantilla, compuerta humana"
-          },
-          "text": {
-            "en": "A template writes the contract, never the AI. It goes out alone only if everything is standard; otherwise the account manager approves.",
-            "es": "Una plantilla escribe el contrato, nunca la IA. Sale solo únicamente si todo es estándar; si no, lo aprueba el responsable."
-          }
-        },
-        {
-          "kinds": [
-            "code"
-          ],
-          "title": {
-            "en": "One-time signature",
-            "es": "Firma de un solo uso"
-          },
-          "text": {
-            "en": "The link only shows the contract. Signing is a POST with a one-time token that expires.",
-            "es": "El enlace solo muestra el contrato. Firmar es un POST con un token de un solo uso que caduca."
-          }
-        },
-        {
-          "kinds": [
-            "code"
-          ],
-          "title": {
-            "en": "Set up, step by step",
-            "es": "Preparar, paso a paso"
-          },
-          "text": {
-            "en": "Folder, project and tasks, CRM, welcome sequence and team notice, each idempotent and recorded. Signing again resumes what is missing.",
-            "es": "Carpeta, proyecto y tareas, CRM, secuencia de bienvenida y aviso al equipo, cada uno idempotente y registrado. Volver a firmar reanuda lo que falte."
-          }
-        }
-      ],
-      "results": [
-        {
-          "value": "63/63",
-          "label": {
-            "en": "end-to-end checks",
-            "es": "comprobaciones de punta a punta"
-          }
-        },
-        {
-          "value": "12",
-          "label": {
-            "en": "unit tests on the onboarding logic",
-            "es": "tests unitarios de la lógica de onboarding"
-          }
-        },
-        {
-          "value": "1",
-          "label": {
-            "en": "signature wins when two arrive at the same time (tested)",
-            "es": "firma gana cuando dos llegan al mismo tiempo (probado)"
-          }
-        }
-      ],
-      "live": [
-        {
-          "en": "Drive, Notion / Asana, Slack, the e-signature provider and the CRM are not connected: locally they are tables and emails to a test inbox.",
-          "es": "Drive, Notion / Asana, Slack, el proveedor de firma electrónica y el CRM no están conectados: en local son tablas y correos a un buzón de pruebas."
-        },
-        {
-          "en": "Claude has not run live on the form notes.",
-          "es": "Claude no se ha ejecutado en vivo con las notas del formulario."
-        },
-        {
-          "en": "A client stuck in provisioning waits for the signature link to be used again; there is no automatic retry yet.",
-          "es": "Un cliente atascado en aprovisionamiento espera a que se vuelva a usar el enlace de firma; aún no hay reintento automático."
-        }
-      ],
-      "guards": [
-        {
-          "en": "A template writes the contract, never the AI",
-          "es": "Una plantilla escribe el contrato, nunca la IA"
-        },
-        {
-          "en": "Anything non-standard needs the account manager before it is sent",
-          "es": "Todo lo que no es estándar necesita al responsable antes de enviarse"
-        },
-        {
-          "en": "The signature link only shows the contract; signing needs a one-time token",
-          "es": "El enlace de firma solo muestra el contrato; firmar exige un token de un solo uso"
-        },
-        {
-          "en": "Only requirements quoted from the client’s notes become tasks",
-          "es": "Solo los requisitos citados de las notas del cliente se vuelven tareas"
-        },
-        {
-          "en": "A failed setup step is visible and signing again resumes it",
-          "es": "Un paso fallido se ve y volver a firmar lo reanuda"
-        }
-      ],
-      "nodes": 109,
-      "workflows": [
-        {
-          "name": "Onboarding · Start",
-          "nodes": 54,
-          "postgres": 16,
-          "code": 20,
-          "decisions": 8,
-          "email": 2,
-          "triggers": [
-            "POST /webhook/onboarding-start"
-          ]
-        },
-        {
-          "name": "Onboarding · Signature & Setup",
-          "nodes": 35,
-          "postgres": 13,
-          "code": 12,
-          "decisions": 1,
-          "email": 1,
-          "triggers": [
-            "GET /webhook/onboarding-sign",
-            "POST /webhook/onboarding-sign-submit"
-          ]
-        },
-        {
-          "name": "Onboarding · Sequence & Follow-ups",
-          "nodes": 20,
-          "postgres": 5,
-          "code": 8,
-          "decisions": 2,
-          "email": 1,
-          "triggers": [
-            "cron */15 * * * *",
-            "POST /webhook/onboarding-run"
-          ]
-        }
-      ],
-      "images": [
-        {
-          "file": "client-onboarding-1-canvas.jpg",
-          "kind": "canvas",
-          "workflow": "Onboarding · Signature & Setup"
-        },
-        {
-          "file": "client-onboarding-2-execution.jpg",
-          "kind": "execution",
-          "workflow": "Onboarding · Start"
-        },
-        {
-          "file": "client-onboarding-3-canvas.jpg",
-          "kind": "canvas",
-          "workflow": "Onboarding · Sequence & Follow-ups"
-        }
-      ],
-      "cover": "client-onboarding-cover.jpg"
-    },
-    {
-      "slug": "sop-generator",
-      "name": "SOP Generator",
-      "problem": {
-        "en": "Turn how your team really works into a procedure someone can follow.",
-        "es": "Convierte cómo trabaja de verdad tu equipo en un procedimiento que alguien pueda seguir."
-      },
-      "pitch": {
-        "en": "Paste a call transcript or notes. The system redacts secrets, the AI lists the steps the text describes, and code checks that every step is quoted from it. A template writes the document, the process owner approves it, and only then is it published as a versioned page.",
-        "es": "Pega la transcripción de una llamada o unas notas. El sistema tapa los secretos, la IA lista los pasos que el texto describe y el código comprueba que cada paso esté citado de él. Una plantilla escribe el documento, el responsable del proceso lo aprueba y solo entonces se publica como una página con versiones."
-      },
-      "flow": [
-        {
-          "kinds": [
-            "code"
-          ],
-          "title": {
-            "en": "Redact and check the source",
-            "es": "Tapar y revisar el texto"
-          },
-          "text": {
-            "en": "Passwords, API keys and card numbers are redacted before the AI or the database see the text. A text that gives orders to the system never reaches the model.",
-            "es": "Contraseñas, claves de API y tarjetas se tapan antes de que la IA o la base de datos vean el texto. Un texto que da órdenes al sistema nunca llega al modelo."
-          }
-        },
-        {
-          "kinds": [
-            "ai"
-          ],
-          "title": {
-            "en": "Extract the steps",
-            "es": "Extraer los pasos"
-          },
-          "text": {
-            "en": "The AI lists the steps the text describes, each with the quote it came from. Code drops any step that is not in the text.",
-            "es": "La IA lista los pasos que el texto describe, cada uno con la cita de la que salió. El código descarta los que no estén en el texto."
-          }
-        },
-        {
-          "kinds": [
-            "code"
-          ],
-          "title": {
-            "en": "Check the quality",
-            "es": "Comprobar la calidad"
-          },
-          "text": {
-            "en": "Too few steps, too many dropped, no owner, duplicates and decisions with no outcome. A weak draft goes back to its author, not to approval.",
-            "es": "Pocos pasos, demasiados descartados, sin responsable, duplicados y decisiones sin salida. Un borrador flojo vuelve a su autor, no a aprobación."
-          }
-        },
-        {
-          "kinds": [
-            "person"
-          ],
-          "title": {
-            "en": "The owner approves",
-            "es": "El responsable aprueba"
-          },
-          "text": {
-            "en": "A template writes the document and shows what changed against the published version. No clear answer means not published.",
-            "es": "Una plantilla escribe el documento y muestra qué cambia frente a la versión publicada. Sin una respuesta clara no se publica."
-          }
-        },
-        {
-          "kinds": [
-            "code"
-          ],
-          "title": {
-            "en": "Publish atomically",
-            "es": "Publicar de forma atómica"
-          },
-          "text": {
-            "en": "One statement publishes the version and replaces the old one. A late approval of an old version never overwrites a newer one.",
-            "es": "Una sola sentencia publica la versión y reemplaza la anterior. Una aprobación tardía de una versión vieja nunca pisa a una más nueva."
-          }
-        }
-      ],
-      "results": [
-        {
-          "value": "55/55",
-          "label": {
-            "en": "end-to-end checks",
-            "es": "comprobaciones de punta a punta"
-          }
-        },
-        {
-          "value": "15",
-          "label": {
-            "en": "unit tests on the SOP logic",
-            "es": "tests unitarios de la lógica de SOP"
-          }
-        },
-        {
-          "value": "0",
-          "label": {
-            "en": "secrets reach the AI or the database (tested)",
-            "es": "secretos llegan a la IA o a la base de datos (probado)"
-          }
-        }
-      ],
-      "live": [
-        {
-          "en": "Notion / Google Docs / Confluence are not connected: locally the wiki is a table and a page served by n8n.",
-          "es": "Notion / Google Docs / Confluence no están conectados: en local la wiki es una tabla y una página servida por n8n."
-        },
-        {
-          "en": "Claude has not run live on real transcripts, and audio is not transcribed (the system receives text).",
-          "es": "Claude no se ha ejecutado en vivo con transcripciones reales, y el audio no se transcribe (el sistema recibe texto)."
-        },
-        {
-          "en": "To confirm a procedure is still valid, send a new version; there is no “still correct” button yet.",
-          "es": "Para confirmar que un procedimiento sigue vigente hay que enviar una versión nueva; aún no existe un botón de “sigue correcto”."
-        }
-      ],
-      "guards": [
-        {
-          "en": "Passwords, keys and cards are redacted before the AI and before saving",
-          "es": "Contraseñas, claves y tarjetas se tapan antes de la IA y antes de guardar"
-        },
-        {
-          "en": "Every step is quoted from the source; steps the AI invented are dropped",
-          "es": "Cada paso está citado del texto; los pasos que la IA inventó se descartan"
-        },
-        {
-          "en": "Nothing is published without the process owner",
-          "es": "Nada se publica sin el responsable del proceso"
-        },
-        {
-          "en": "A late approval of an old version never overwrites a newer one",
-          "es": "Una aprobación tardía de una versión vieja nunca pisa a una más nueva"
-        },
-        {
-          "en": "A draft is never visible on the public page",
-          "es": "Un borrador nunca se ve en la página pública"
-        }
-      ],
-      "nodes": 87,
-      "workflows": [
-        {
-          "name": "SOP · Draft, Review & Publish",
-          "nodes": 60,
-          "postgres": 18,
-          "code": 23,
-          "decisions": 8,
-          "email": 3,
-          "triggers": [
-            "POST /webhook/sop-draft"
-          ]
-        },
-        {
-          "name": "SOP · Published Page",
-          "nodes": 7,
-          "postgres": 1,
-          "code": 2,
-          "decisions": 0,
-          "email": 0,
-          "triggers": [
-            "GET /webhook/sop-view"
-          ]
-        },
-        {
-          "name": "SOP · Review Sweep",
-          "nodes": 20,
-          "postgres": 5,
-          "code": 8,
-          "decisions": 2,
-          "email": 1,
-          "triggers": [
-            "cron 0 8 * * *",
-            "POST /webhook/sop-run"
-          ]
-        }
-      ],
-      "images": [
-        {
-          "file": "sop-generator-1-canvas.jpg",
-          "kind": "canvas",
-          "workflow": "SOP · Draft, Review & Publish"
-        },
-        {
-          "file": "sop-generator-2-execution.jpg",
-          "kind": "execution",
-          "workflow": "SOP · Draft, Review & Publish"
-        },
-        {
-          "file": "sop-generator-3-canvas.jpg",
-          "kind": "canvas",
-          "workflow": "SOP · Review Sweep"
-        }
-      ],
-      "cover": "sop-generator-cover.jpg"
-    },
-    {
-      "slug": "invoice-processor",
-      "name": "Invoice & Document Processor",
-      "problem": {
-        "en": "Post invoices only when every check passes.",
-        "es": "Contabiliza facturas solo cuando pasan todas las comprobaciones."
-      },
-      "pitch": {
-        "en": "AI reads the invoice and returns each field with the text it came from. Code verifies the evidence, the arithmetic, the dates, duplicates, the vendor’s bank account and the limit. Anything doubtful goes to a person.",
-        "es": "La IA lee la factura y devuelve cada campo con el texto del que salió. El código verifica la evidencia, la aritmética, las fechas, los duplicados, la cuenta bancaria del proveedor y el límite. Lo dudoso va a una persona."
-      },
-      "flow": [
-        {
-          "kinds": [
-            "code"
-          ],
-          "title": {
-            "en": "Hard rules",
-            "es": "Reglas duras"
-          },
-          "text": {
-            "en": "Text that tries to approve its own invoice is flagged and can never post alone.",
-            "es": "El texto que intenta aprobar su propia factura se marca y nunca se contabiliza solo."
-          }
-        },
-        {
-          "kinds": [
-            "ai"
-          ],
-          "title": {
-            "en": "Read the invoice",
-            "es": "Leer la factura"
-          },
-          "text": {
-            "en": "Every field comes with its evidence and a confidence.",
-            "es": "Cada campo viene con su evidencia y una confianza."
-          }
-        },
-        {
-          "kinds": [
-            "code"
-          ],
-          "title": {
-            "en": "Check everything",
-            "es": "Comprobar todo"
-          },
-          "text": {
-            "en": "Evidence in the document, line math, dates, duplicates, vendor bank account, amount limit.",
-            "es": "Evidencia en el documento, aritmética de líneas, fechas, duplicados, cuenta bancaria del proveedor y límite de monto."
-          }
-        },
-        {
-          "kinds": [
-            "person"
-          ],
-          "title": {
-            "en": "Approve or reject",
-            "es": "Aprobar o rechazar"
-          },
-          "text": {
-            "en": "Only when a check fails. A changed bank account is never automatic.",
-            "es": "Solo cuando falla una comprobación. Una cuenta bancaria cambiada nunca es automática."
-          }
-        },
-        {
-          "kinds": [
-            "code"
-          ],
-          "title": {
-            "en": "Post atomically",
-            "es": "Contabilizar de forma atómica"
-          },
-          "text": {
-            "en": "Invoice and ledger entry in one statement; a unique index blocks paying twice.",
-            "es": "Factura y asiento en una sola sentencia; un índice único impide pagar dos veces."
-          }
-        }
-      ],
-      "results": [
-        {
-          "value": "34/34",
-          "label": {
-            "en": "end-to-end checks",
-            "es": "comprobaciones de punta a punta"
-          }
-        },
-        {
-          "value": "19",
-          "label": {
-            "en": "unit tests",
-            "es": "tests unitarios"
-          }
-        }
-      ],
-      "live": [
-        {
-          "en": "Claude PDF/image extraction has not run live; with a file and no text, invoices always go to a person.",
-          "es": "La extracción de PDF/imagen con Claude no se ha ejecutado en vivo; con un archivo sin texto, las facturas siempre van a una persona."
-        },
-        {
-          "en": "Accounting (Xero / Sheets) is a mock ledger; the live adapter is not built.",
-          "es": "La contabilidad (Xero / Sheets) es un libro simulado; el adaptador real no está construido."
-        },
-        {
-          "en": "Approval is approve / reject: fields cannot be edited yet.",
-          "es": "La aprobación es aprobar / rechazar: aún no se pueden editar los campos."
-        }
-      ],
-      "guards": [
-        {
-          "en": "A changed bank account is never automatic",
-          "es": "Una cuenta bancaria cambiada nunca es automática"
-        },
-        {
-          "en": "Approved but incomplete invoices are not posted and fail loudly",
-          "es": "Las facturas aprobadas pero incompletas no se contabilizan y fallan de forma visible"
-        },
-        {
-          "en": "A unique index blocks paying the same invoice twice",
-          "es": "Un índice único impide pagar dos veces la misma factura"
-        },
-        {
-          "en": "Text that tries to approve itself is flagged",
-          "es": "El texto que intenta aprobarse a sí mismo se marca"
-        }
-      ],
-      "nodes": 48,
-      "workflows": [
-        {
-          "name": "Invoice & Document Processor",
-          "nodes": 48,
-          "postgres": 13,
-          "code": 16,
-          "decisions": 8,
-          "email": 2,
-          "triggers": [
-            "POST /webhook/invoice-intake"
-          ]
-        }
-      ],
-      "images": [
-        {
-          "file": "invoice-processor-1-canvas.jpg",
-          "kind": "canvas",
-          "workflow": "Invoice & Document Processor"
-        },
-        {
-          "file": "invoice-processor-2-canvas.jpg",
-          "kind": "canvas",
-          "workflow": "Invoice & Document Processor"
-        },
-        {
-          "file": "invoice-processor-3-execution.jpg",
-          "kind": "execution",
-          "workflow": "Invoice & Document Processor"
-        }
-      ],
-      "cover": "invoice-processor-cover.jpg"
     }
   ]
 }
