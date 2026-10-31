@@ -19,6 +19,7 @@ const COPY = {
   "sms-qualifier": { callouts: ["Opt-outs caught by code, no AI", "Low confidence goes to a person", "Books a real calendar slot"], line1: "34/34 end-to-end checks, 4 workflows", stack: "n8n + Claude + GoHighLevel · mock mode", pill: "34/34 checks passing" },
   "ai-support-ops": { callouts: ["AI alone never creates a P1", "Every number and link verified", "Each SLA alert sent once"], line1: "31/31 + 66/66 end-to-end checks, 30-ticket synthetic evaluation", stack: "n8n + Claude + pgvector + Postgres · mock mode", pill: "0 incorrect auto-replies" },
   "appointment-reminders": { callouts: ["Numbers are read by code, not AI", "No double bookings, even in a race", "Repeat no-shows go to a person"], line1: "61/61 end-to-end checks, 4 workflows", stack: "n8n + Claude + Postgres · mock SMS", pill: "0 double bookings in the test" },
+  "client-onboarding": { callouts: ["A template writes the contract, never the AI", "Signing is one-time, and a GET never signs", "A failed setup step resumes on re-sign"], line1: "63/63 end-to-end checks, 3 workflows", stack: "n8n + Claude + Postgres · mock tools", pill: "1 winner when two sign at once" },
   "invoice-processor": { callouts: ["Changed bank account? A person decides", "Duplicates blocked by a unique index", "Evidence checked in the document"], line1: "34/34 end-to-end checks, 19 unit tests", stack: "n8n + Claude + Postgres · mock mode", pill: "34/34 checks passing" },
 };
 // where the three callouts sit over the screenshot (px in the 1200x900 frame), like the reference
