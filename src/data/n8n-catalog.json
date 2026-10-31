@@ -1,0 +1,1427 @@
+{
+  "stats": {
+    "systems": 6,
+    "workflows": 23,
+    "unitTests": 195
+  },
+  "ui": {
+    "portfolio": {
+      "en": "Portfolio",
+      "es": "Portafolio"
+    },
+    "eyebrow": {
+      "en": "n8n systems",
+      "es": "Sistemas n8n"
+    },
+    "h1": {
+      "en": [
+        "Six automations you can actually ",
+        "audit",
+        "."
+      ],
+      "es": [
+        "Seis automatizaciones que puedes ",
+        "auditar",
+        " de verdad."
+      ]
+    },
+    "lead": {
+      "en": "Built in n8n, Postgres and Claude. In each one, code makes the decisions and AI only reads, drafts and summarizes: what a model says is checked against evidence before anything moves.",
+      "es": "Construidas en n8n, Postgres y Claude. En cada una, el código toma las decisiones y la IA solo lee, redacta y resume: lo que dice un modelo se contrasta con evidencia antes de que algo se mueva."
+    },
+    "notice": {
+      "en": "Built and tested end to end with synthetic data in mock mode. Live accounts connect at the edges, and every system page says exactly what is still to wire up.",
+      "es": "Construido y probado de punta a punta con datos sintéticos en modo simulado. Las cuentas reales se conectan en los bordes, y cada página de sistema dice exactamente qué falta por conectar."
+    },
+    "stats": [
+      {
+        "en": "systems, each solving one business problem",
+        "es": "sistemas, cada uno resuelve un problema de negocio"
+      },
+      {
+        "en": "n8n workflows, with real canvas captures",
+        "es": "workflows de n8n, con capturas reales del canvas"
+      },
+      {
+        "en": "unit tests passing on the decision logic",
+        "es": "tests unitarios pasando sobre la lógica de decisión"
+      },
+      {
+        "en": "wrong automatic replies in a 30-ticket synthetic evaluation",
+        "es": "respuestas automáticas incorrectas en una evaluación sintética de 30 tickets"
+      }
+    ],
+    "chooseLabel": {
+      "en": "Choose by problem",
+      "es": "Elige por problema"
+    },
+    "chooseHeadline": {
+      "en": "What do you need to fix?",
+      "es": "¿Qué necesitas resolver?"
+    },
+    "kinds": {
+      "code": {
+        "en": "Code decides",
+        "es": "El código decide"
+      },
+      "ai": {
+        "en": "AI reads",
+        "es": "La IA lee"
+      },
+      "person": {
+        "en": "A person",
+        "es": "Una persona"
+      }
+    },
+    "legend": {
+      "code": {
+        "en": "a rule or calculation decides",
+        "es": "una regla o cálculo decide"
+      },
+      "ai": {
+        "en": "a model reads or drafts, never decides alone",
+        "es": "un modelo lee o redacta, nunca decide solo"
+      },
+      "person": {
+        "en": "a human approves or resolves",
+        "es": "una persona aprueba o resuelve"
+      }
+    },
+    "cardCta": {
+      "en": "See how it works",
+      "es": "Ver cómo funciona"
+    },
+    "workflowWord": {
+      "en": "workflow",
+      "es": "workflow"
+    },
+    "workflowsWord": {
+      "en": "workflows",
+      "es": "workflows"
+    },
+    "nodes": {
+      "en": "nodes",
+      "es": "nodos"
+    },
+    "principlesLabel": {
+      "en": "What every system shares",
+      "es": "Lo que comparten todos"
+    },
+    "principlesHeadline": {
+      "en": "Built so that you can trust what it does.",
+      "es": "Construido para que puedas confiar en lo que hace."
+    },
+    "principlesLead": {
+      "en": "The same six practices run through all of them. They are the reason a system can be left running.",
+      "es": "Las mismas seis prácticas atraviesan todos. Son la razón por la que un sistema se puede dejar corriendo."
+    },
+    "reliabilityLabel": {
+      "en": "Reliability",
+      "es": "Fiabilidad"
+    },
+    "reliabilityHeadline": {
+      "en": "When something fails, it says so.",
+      "es": "Cuando algo falla, lo dice."
+    },
+    "reliability": [
+      {
+        "en": "Calls to external APIs retry with exponential backoff and jitter: up to 4 attempts, starting at 2 seconds, doubling, capped at 60 seconds. Client errors that cannot succeed are not retried.",
+        "es": "Las llamadas a APIs externas se reintentan con backoff exponencial y jitter: hasta 4 intentos, empezando en 2 segundos, duplicando, con tope de 60 segundos. Los errores de cliente que no pueden tener éxito no se reintentan."
+      },
+      {
+        "en": "Failed sends and alerts are retried on the next run and fail loudly; they are never marked as done.",
+        "es": "Los envíos y alertas fallidos se reintentan en la siguiente ejecución y fallan de forma visible; nunca se marcan como hechos."
+      },
+      {
+        "en": "A Global Error Handler workflow receives every failed execution, writes it to Postgres and emails the details.",
+        "es": "Un workflow Global Error Handler recibe cada ejecución fallida, la guarda en Postgres y envía los detalles por email."
+      }
+    ],
+    "verifiedTitle": {
+      "en": "What is verified",
+      "es": "Qué está verificado"
+    },
+    "verifiedText": {
+      "en": "The retry decision logic is unit-tested, and the failed-send retry was proven end to end (SMTP down, alert not recorded, delivered once after recovery). The backoff loop around real API calls has not run against live services yet.",
+      "es": "La lógica de decisión de reintentos tiene tests unitarios, y el reintento de envíos fallidos se probó de punta a punta (SMTP caído, alerta sin registrar, entregada una vez tras recuperarse). El bucle de backoff alrededor de llamadas reales a APIs aún no se ha ejecutado contra servicios reales."
+    },
+    "allSystems": {
+      "en": "All systems",
+      "es": "Todos los sistemas"
+    },
+    "howLabel": {
+      "en": "How it works",
+      "es": "Cómo funciona"
+    },
+    "stepsHeadline": {
+      "en": "{n} steps, and who decides each one.",
+      "es": "{n} pasos, y quién decide cada uno."
+    },
+    "insideLabel": {
+      "en": "Inside n8n",
+      "es": "Dentro de n8n"
+    },
+    "safeguards": {
+      "en": "Safeguards",
+      "es": "Salvaguardas"
+    },
+    "stillToWire": {
+      "en": "Still to wire up",
+      "es": "Falta por conectar"
+    },
+    "capturesLabel": {
+      "en": "Real captures",
+      "es": "Capturas reales"
+    },
+    "capturesHeadline": {
+      "en": "The system in n8n.",
+      "es": "El sistema en n8n."
+    },
+    "capturesLead": {
+      "en": "Screenshots of the actual editor and of a real execution, from the local test environment. Click one to open it full size.",
+      "es": "Capturas del editor real y de una ejecución real, del entorno de pruebas local. Haz clic en una para abrirla a tamaño completo."
+    },
+    "facts": {
+      "nodes": {
+        "en": "nodes",
+        "es": "nodos"
+      },
+      "postgres": {
+        "en": "Postgres",
+        "es": "Postgres"
+      },
+      "code": {
+        "en": "code",
+        "es": "código"
+      },
+      "decisions": {
+        "en": "decisions",
+        "es": "decisiones"
+      },
+      "email": {
+        "en": "email",
+        "es": "email"
+      },
+      "startsFrom": {
+        "en": "Starts from",
+        "es": "Se inicia desde"
+      }
+    },
+    "captionCanvas": {
+      "en": "{w} · canvas",
+      "es": "{w} · canvas"
+    },
+    "captionExec": {
+      "en": "{w} · a real execution, nodes in green ran",
+      "es": "{w} · una ejecución real, los nodos en verde se ejecutaron"
+    },
+    "altCanvas": {
+      "en": "n8n editor canvas of {w}",
+      "es": "Canvas del editor de n8n de {w}"
+    },
+    "altExec": {
+      "en": "A real n8n execution of {w}",
+      "es": "Una ejecución real de n8n de {w}"
+    },
+    "prev": {
+      "en": "Previous",
+      "es": "Anterior"
+    },
+    "next": {
+      "en": "Next",
+      "es": "Siguiente"
+    },
+    "footnote": {
+      "en": "Everything on this page was built and tested with synthetic data. None of it is a client result.",
+      "es": "Todo lo de esta página se construyó y probó con datos sintéticos. Nada de esto es un resultado de cliente."
+    },
+    "catalogCta": {
+      "en": "Browse the 6 n8n systems",
+      "es": "Explorar los 6 sistemas n8n"
+    },
+    "metaTitle": {
+      "en": "n8n systems · David Herrera",
+      "es": "Sistemas n8n · David Herrera"
+    },
+    "metaDescription": {
+      "en": "Six auditable automation systems built in n8n, Postgres and Claude, tested end to end with synthetic data.",
+      "es": "Seis sistemas de automatización auditables construidos en n8n, Postgres y Claude, probados de punta a punta con datos sintéticos."
+    }
+  },
+  "principles": [
+    {
+      "icon": "user",
+      "title": {
+        "en": "A person approves before anything is sent",
+        "es": "Una persona aprueba antes de enviar"
+      },
+      "text": {
+        "en": "Send-and-wait approvals sit in front of the first message, the draft batch, the invoice. No clear answer means no.",
+        "es": "Las aprobaciones de enviar-y-esperar van delante del primer mensaje, del lote de borradores y de la factura. Sin una respuesta clara, la respuesta es no."
+      }
+    },
+    {
+      "icon": "repeat",
+      "title": {
+        "en": "Every event runs once",
+        "es": "Cada evento se ejecuta una vez"
+      },
+      "text": {
+        "en": "Idempotency keys claimed atomically in Postgres: a retried webhook or a double click never repeats the work.",
+        "es": "Claves de idempotencia reclamadas de forma atómica en Postgres: un webhook reintentado o un doble clic nunca repite el trabajo."
+      }
+    },
+    {
+      "icon": "shield",
+      "title": {
+        "en": "Opt-outs are checked before the AI",
+        "es": "Las bajas se revisan antes de la IA"
+      },
+      "text": {
+        "en": "Unsubscribe words are caught by code before any model sees the message.",
+        "es": "El código detecta las palabras de baja antes de que cualquier modelo vea el mensaje."
+      }
+    },
+    {
+      "icon": "list",
+      "title": {
+        "en": "Every step is logged",
+        "es": "Cada paso queda registrado"
+      },
+      "text": {
+        "en": "One row per step in Postgres, so any decision can be traced back to what the system saw.",
+        "es": "Una fila por paso en Postgres, para rastrear cualquier decisión hasta lo que el sistema vio."
+      }
+    },
+    {
+      "icon": "chart",
+      "title": {
+        "en": "Numbers come from SQL, not from AI",
+        "es": "Las cifras salen de SQL, no de la IA"
+      },
+      "text": {
+        "en": "Reports and summaries are computed from the tables. AI never writes a figure.",
+        "es": "Los reportes y resúmenes se calculan desde las tablas. La IA nunca escribe una cifra."
+      }
+    },
+    {
+      "icon": "bell",
+      "title": {
+        "en": "Errors announce themselves",
+        "es": "Los errores se anuncian solos"
+      },
+      "text": {
+        "en": "A global handler logs and emails every failure. Nothing fails silently, and a failed send retries on the next run.",
+        "es": "Un manejador global registra y envía por email cada fallo. Nada falla en silencio y un envío fallido se reintenta en la siguiente ejecución."
+      }
+    }
+  ],
+  "systems": [
+    {
+      "slug": "crm-sync",
+      "name": "CRM ↔ Sheets Sync",
+      "problem": {
+        "en": "Your CRM and your spreadsheet, telling the same story.",
+        "es": "Tu CRM y tu hoja de cálculo, contando la misma historia."
+      },
+      "pitch": {
+        "en": "Two systems edited by different people merge without overwriting each other. Conflicts go to a person with both values side by side, and the sync never deletes a record.",
+        "es": "Dos sistemas editados por personas distintas se fusionan sin pisarse. Los conflictos llegan a una persona con ambos valores lado a lado, y la sincronización nunca borra un registro."
+      },
+      "flow": [
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Read both sides",
+            "es": "Leer ambos lados"
+          },
+          "text": {
+            "en": "Contacts from the CRM and the sheet, with the last synced value of every field.",
+            "es": "Contactos del CRM y de la hoja, con el último valor sincronizado de cada campo."
+          }
+        },
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Plan the changes",
+            "es": "Planear los cambios"
+          },
+          "text": {
+            "en": "Three-way merge: only what changed on one side moves. A cleared field never overwrites the other side.",
+            "es": "Fusión a tres vías: solo se mueve lo que cambió en un lado. Un campo vaciado nunca pisa al otro lado."
+          }
+        },
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Apply atomically",
+            "es": "Aplicar de forma atómica"
+          },
+          "text": {
+            "en": "One statement or nothing. A lock keeps two runs from colliding.",
+            "es": "Una sola sentencia o nada. Un candado evita que dos ejecuciones choquen."
+          }
+        },
+        {
+          "kinds": [
+            "person"
+          ],
+          "title": {
+            "en": "Resolve conflicts",
+            "es": "Resolver conflictos"
+          },
+          "text": {
+            "en": "A review page shows both values and a person picks one.",
+            "es": "Una página de revisión muestra ambos valores y una persona elige uno."
+          }
+        },
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Weekly summary",
+            "es": "Resumen semanal"
+          },
+          "text": {
+            "en": "Numbers straight from SQL: created, updated, still waiting.",
+            "es": "Cifras directas de SQL: creados, actualizados y los que siguen esperando."
+          }
+        }
+      ],
+      "results": [
+        {
+          "value": "40/40",
+          "label": {
+            "en": "end-to-end checks",
+            "es": "comprobaciones de punta a punta"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "unit tests on the merge planner",
+            "es": "tests unitarios del planificador de fusión"
+          }
+        }
+      ],
+      "live": [
+        {
+          "en": "Live CRM (GoHighLevel) and Google Sheets adapters are not built yet; the mock adapters define the contract.",
+          "es": "Los adaptadores reales de CRM (GoHighLevel) y Google Sheets aún no están construidos; los adaptadores simulados definen el contrato."
+        },
+        {
+          "en": "Duplicates are marked, not merged.",
+          "es": "Los duplicados se marcan, no se fusionan."
+        }
+      ],
+      "guards": [
+        {
+          "en": "The sync never deletes a record",
+          "es": "La sincronización nunca borra un registro"
+        },
+        {
+          "en": "A cleared field never overwrites the other side",
+          "es": "Un campo vaciado nunca pisa el otro lado"
+        },
+        {
+          "en": "Two runs cannot collide: a lease lock and one atomic statement",
+          "es": "Dos ejecuciones no pueden chocar: un candado con caducidad y una sola sentencia atómica"
+        },
+        {
+          "en": "Only new conflicts notify a person",
+          "es": "Solo los conflictos nuevos avisan a una persona"
+        }
+      ],
+      "nodes": 71,
+      "workflows": [
+        {
+          "name": "CRM ↔ Sheets Sync · Run",
+          "nodes": 34,
+          "postgres": 12,
+          "code": 12,
+          "decisions": 4,
+          "email": 1,
+          "triggers": [
+            "cron */15 * * * *",
+            "POST /webhook/sync-run"
+          ]
+        },
+        {
+          "name": "CRM ↔ Sheets Sync · Conflict Review",
+          "nodes": 25,
+          "postgres": 6,
+          "code": 7,
+          "decisions": 3,
+          "email": 0,
+          "triggers": [
+            "GET /webhook/sync-review",
+            "POST /webhook/sync-review-submit"
+          ]
+        },
+        {
+          "name": "CRM ↔ Sheets Sync · Weekly Summary",
+          "nodes": 12,
+          "postgres": 2,
+          "code": 4,
+          "decisions": 1,
+          "email": 1,
+          "triggers": [
+            "cron 0 8 * * 1",
+            "POST /webhook/sync-weekly"
+          ]
+        }
+      ],
+      "images": [
+        {
+          "file": "crm-sync-1-canvas.jpg",
+          "kind": "canvas",
+          "workflow": "CRM ↔ Sheets Sync · Run"
+        },
+        {
+          "file": "crm-sync-2-canvas.jpg",
+          "kind": "canvas",
+          "workflow": "CRM ↔ Sheets Sync · Run"
+        },
+        {
+          "file": "crm-sync-3-execution.jpg",
+          "kind": "execution",
+          "workflow": "CRM ↔ Sheets Sync · Run"
+        }
+      ],
+      "thumb": "crm-sync-thumb.jpg"
+    },
+    {
+      "slug": "lead-revival",
+      "name": "Lead Revival",
+      "problem": {
+        "en": "Wake up dormant leads without sending a word you haven’t approved.",
+        "es": "Reactiva leads dormidos sin enviar una sola palabra que no hayas aprobado."
+      },
+      "pitch": {
+        "en": "Every weekday it prepares one personalized draft per quiet contact. The owner reviews the real drafts on a web page, and every send re-checks the rules at the moment of sending.",
+        "es": "Cada día laborable prepara un borrador personalizado por contacto inactivo. El dueño revisa los borradores reales en una página web y cada envío vuelve a comprobar las reglas en el momento de enviar."
+      },
+      "flow": [
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Pick dormant leads",
+            "es": "Elegir leads dormidos"
+          },
+          "text": {
+            "en": "Quiet contacts that are not on the opt-out list. Idempotent per day.",
+            "es": "Contactos inactivos que no están en la lista de bajas. Idempotente por día."
+          }
+        },
+        {
+          "kinds": [
+            "ai",
+            "code"
+          ],
+          "title": {
+            "en": "Draft the message",
+            "es": "Redactar el mensaje"
+          },
+          "text": {
+            "en": "AI writes text only. Code rejects links and price promises.",
+            "es": "La IA solo escribe texto. El código rechaza enlaces y promesas de precio."
+          }
+        },
+        {
+          "kinds": [
+            "person"
+          ],
+          "title": {
+            "en": "Owner reviews",
+            "es": "El dueño revisa"
+          },
+          "text": {
+            "en": "Send, edit or skip each draft. No clear choice means not sent.",
+            "es": "Enviar, editar u omitir cada borrador. Sin una elección clara, no se envía."
+          }
+        },
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Re-check at send time",
+            "es": "Revalidar al enviar"
+          },
+          "text": {
+            "en": "Opt-out, touch order and the contact’s local sending hours.",
+            "es": "Baja, orden de contacto y horario local del contacto."
+          }
+        },
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Handle the reply",
+            "es": "Gestionar la respuesta"
+          },
+          "text": {
+            "en": "Opt-outs are detected before any AI; replies are classified and logged.",
+            "es": "Las bajas se detectan antes de cualquier IA; las respuestas se clasifican y se registran."
+          }
+        }
+      ],
+      "results": [
+        {
+          "value": "7",
+          "label": {
+            "en": "workflows working as one system",
+            "es": "workflows funcionando como un solo sistema"
+          }
+        }
+      ],
+      "live": [
+        {
+          "en": "GoHighLevel sending is built but its contract is unverified against a live account.",
+          "es": "El envío por GoHighLevel está construido, pero su contrato no se ha verificado con una cuenta real."
+        }
+      ],
+      "guards": [
+        {
+          "en": "Nothing is sent before the owner reviews",
+          "es": "Nada se envía antes de que el dueño revise"
+        },
+        {
+          "en": "Opt-outs are checked before the AI",
+          "es": "Las bajas se revisan antes de la IA"
+        },
+        {
+          "en": "Guards are re-evaluated at send time, not trusted from the caller",
+          "es": "Las reglas se reevalúan al enviar, no se confía en quien llama"
+        },
+        {
+          "en": "Each draft is sent at most once",
+          "es": "Cada borrador se envía como máximo una vez"
+        }
+      ],
+      "nodes": 262,
+      "workflows": [
+        {
+          "name": "Lead Revival · Daily Run",
+          "nodes": 35,
+          "postgres": 13,
+          "code": 12,
+          "decisions": 3,
+          "email": 1,
+          "triggers": [
+            "cron 0 9 * * 1-5",
+            "POST /webhook/revival-run"
+          ]
+        },
+        {
+          "name": "Lead Revival · Prepare Draft",
+          "nodes": 44,
+          "postgres": 14,
+          "code": 13,
+          "decisions": 6,
+          "email": 0,
+          "triggers": [
+            "POST /webhook/revival-prepare"
+          ]
+        },
+        {
+          "name": "Lead Revival · Review Page",
+          "nodes": 32,
+          "postgres": 7,
+          "code": 10,
+          "decisions": 4,
+          "email": 0,
+          "triggers": [
+            "GET /webhook/revival-review",
+            "POST /webhook/revival-review-submit"
+          ]
+        },
+        {
+          "name": "Lead Revival · Send Touch",
+          "nodes": 56,
+          "postgres": 18,
+          "code": 15,
+          "decisions": 9,
+          "email": 1,
+          "triggers": [
+            "POST /webhook/revival-touch"
+          ]
+        },
+        {
+          "name": "Lead Revival · Send Queue",
+          "nodes": 10,
+          "postgres": 2,
+          "code": 4,
+          "decisions": 0,
+          "email": 0,
+          "triggers": [
+            "cron */15 * * * *",
+            "POST /webhook/revival-queue"
+          ]
+        },
+        {
+          "name": "Lead Revival · Handle Reply",
+          "nodes": 79,
+          "postgres": 20,
+          "code": 27,
+          "decisions": 15,
+          "email": 3,
+          "triggers": [
+            "POST /webhook/revival-reply"
+          ]
+        },
+        {
+          "name": "Lead Revival · Dashboard",
+          "nodes": 6,
+          "postgres": 1,
+          "code": 2,
+          "decisions": 0,
+          "email": 0,
+          "triggers": [
+            "GET /webhook/revival-dashboard"
+          ]
+        }
+      ],
+      "images": [
+        {
+          "file": "lead-revival-1-canvas.jpg",
+          "kind": "canvas",
+          "workflow": "Lead Revival · Daily Run"
+        },
+        {
+          "file": "lead-revival-2-canvas.jpg",
+          "kind": "canvas",
+          "workflow": "Lead Revival · Handle Reply"
+        },
+        {
+          "file": "lead-revival-3-execution.jpg",
+          "kind": "execution",
+          "workflow": "Lead Revival · Daily Run"
+        }
+      ],
+      "thumb": "lead-revival-thumb.jpg"
+    },
+    {
+      "slug": "lead-intake",
+      "name": "Lead Intake & Reports",
+      "problem": {
+        "en": "Qualify every new lead in minutes, with a person approving the first message.",
+        "es": "Califica cada lead nuevo en minutos, con una persona aprobando el primer mensaje."
+      },
+      "pitch": {
+        "en": "A form lead is validated, de-duplicated, enriched and scored by rules; AI only judges what rules can’t. A sales rep approves the first message by email, and a Monday report comes straight from SQL.",
+        "es": "Un lead de formulario se valida, se desduplica, se enriquece y se puntúa con reglas; la IA solo juzga lo que las reglas no pueden. Un vendedor aprueba el primer mensaje por email y un reporte del lunes sale directo de SQL."
+      },
+      "flow": [
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Validate & de-duplicate",
+            "es": "Validar y desduplicar"
+          },
+          "text": {
+            "en": "One lead id never runs twice.",
+            "es": "Un mismo id de lead nunca se ejecuta dos veces."
+          }
+        },
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Score against your ICP",
+            "es": "Puntuar contra tu ICP"
+          },
+          "text": {
+            "en": "Deterministic rules kept in config.",
+            "es": "Reglas determinísticas guardadas en la configuración."
+          }
+        },
+        {
+          "kinds": [
+            "ai"
+          ],
+          "title": {
+            "en": "Judge the edge cases",
+            "es": "Juzgar los casos límite"
+          },
+          "text": {
+            "en": "AI assesses what rules cannot. Hard rules run first.",
+            "es": "La IA evalúa lo que las reglas no pueden. Las reglas duras van primero."
+          }
+        },
+        {
+          "kinds": [
+            "person"
+          ],
+          "title": {
+            "en": "Rep approves",
+            "es": "El vendedor aprueba"
+          },
+          "text": {
+            "en": "Send-and-wait email: nothing reaches the lead without an explicit yes.",
+            "es": "Email de enviar-y-esperar: nada llega al lead sin un sí explícito."
+          }
+        },
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "CRM + evidence",
+            "es": "CRM + evidencia"
+          },
+          "text": {
+            "en": "Contact created with the right stage and one JSON evidence file per lead.",
+            "es": "Contacto creado con la etapa correcta y un archivo JSON de evidencia por lead."
+          }
+        }
+      ],
+      "results": [
+        {
+          "value": "2",
+          "label": {
+            "en": "workflows (intake + weekly report)",
+            "es": "workflows (intake + reporte semanal)"
+          }
+        }
+      ],
+      "live": [
+        {
+          "en": "Claude and GoHighLevel connections are defined but unverified against live accounts.",
+          "es": "Las conexiones con Claude y GoHighLevel están definidas, pero sin verificar con cuentas reales."
+        }
+      ],
+      "guards": [
+        {
+          "en": "Opt-out and hard rules run before the AI",
+          "es": "Las bajas y las reglas duras corren antes de la IA"
+        },
+        {
+          "en": "Every step is logged to Postgres",
+          "es": "Cada paso queda registrado en Postgres"
+        },
+        {
+          "en": "Weekly report numbers are computed, not written by AI",
+          "es": "Las cifras del reporte semanal se calculan, no las escribe la IA"
+        },
+        {
+          "en": "Failures raise an alert, never silent",
+          "es": "Los fallos generan una alerta, nunca en silencio"
+        }
+      ],
+      "nodes": 108,
+      "workflows": [
+        {
+          "name": "Lead Intake & Qualification",
+          "nodes": 77,
+          "postgres": 24,
+          "code": 19,
+          "decisions": 11,
+          "email": 4,
+          "triggers": [
+            "POST /webhook/lead-intake"
+          ]
+        },
+        {
+          "name": "Weekly Lead Report",
+          "nodes": 31,
+          "postgres": 10,
+          "code": 10,
+          "decisions": 3,
+          "email": 1,
+          "triggers": [
+            "cron 0 8 * * 1",
+            "POST /webhook/weekly-report"
+          ]
+        }
+      ],
+      "images": [
+        {
+          "file": "lead-intake-1-canvas.jpg",
+          "kind": "canvas",
+          "workflow": "Lead Intake & Qualification"
+        },
+        {
+          "file": "lead-intake-2-canvas.jpg",
+          "kind": "canvas",
+          "workflow": "Lead Intake & Qualification"
+        },
+        {
+          "file": "lead-intake-3-execution.jpg",
+          "kind": "execution",
+          "workflow": "Lead Intake & Qualification"
+        }
+      ],
+      "thumb": "lead-intake-thumb.jpg"
+    },
+    {
+      "slug": "sms-qualifier",
+      "name": "SMS Qualifier + Booking",
+      "problem": {
+        "en": "Qualify and book leads by text, even at 2 a.m.",
+        "es": "Califica y agenda leads por mensaje de texto, incluso a las 2 a. m."
+      },
+      "pitch": {
+        "en": "A conversation takes a lead from “replied” to “appointment booked” and escalates to a person only when needed. Opt-outs are handled by code before any AI sees the message.",
+        "es": "Una conversación lleva a un lead de “respondió” a “cita agendada” y solo escala a una persona cuando hace falta. El código maneja las bajas antes de que cualquier IA vea el mensaje."
+      },
+      "flow": [
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Opt-out first",
+            "es": "Primero, la baja"
+          },
+          "text": {
+            "en": "STOP-style words are caught by a rule, with no AI involved.",
+            "es": "Las palabras tipo STOP las detecta una regla, sin IA."
+          }
+        },
+        {
+          "kinds": [
+            "ai"
+          ],
+          "title": {
+            "en": "Decide the next step",
+            "es": "Decidir el siguiente paso"
+          },
+          "text": {
+            "en": "AI reads the reply as untrusted data and proposes ask, qualify, disqualify or hand off.",
+            "es": "La IA lee la respuesta como dato no confiable y propone preguntar, calificar, descalificar o pasar a una persona."
+          }
+        },
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Validate & gate",
+            "es": "Validar y filtrar"
+          },
+          "text": {
+            "en": "No links or prices, length limits, and low confidence goes to a person.",
+            "es": "Sin enlaces ni precios, con límite de largo; la confianza baja va a una persona."
+          }
+        },
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Book a real slot",
+            "es": "Agendar un horario real"
+          },
+          "text": {
+            "en": "Offers free calendar slots, maps the reply to one of them and creates the appointment.",
+            "es": "Ofrece horarios libres del calendario, vincula la respuesta a uno y crea la cita."
+          }
+        },
+        {
+          "kinds": [
+            "person"
+          ],
+          "title": {
+            "en": "Hand off",
+            "es": "Pasar a una persona"
+          },
+          "text": {
+            "en": "A person receives the conversation with a draft when the bot should not continue.",
+            "es": "Una persona recibe la conversación con un borrador cuando el bot no debe continuar."
+          }
+        }
+      ],
+      "results": [
+        {
+          "value": "34/34",
+          "label": {
+            "en": "end-to-end checks",
+            "es": "comprobaciones de punta a punta"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "workflows",
+            "es": "workflows"
+          }
+        }
+      ],
+      "live": [
+        {
+          "en": "GoHighLevel SMS and calendar contracts are unverified against a live account.",
+          "es": "Los contratos de SMS y calendario de GoHighLevel no están verificados con una cuenta real."
+        }
+      ],
+      "guards": [
+        {
+          "en": "Opt-outs are detected by code with no AI involved",
+          "es": "Las bajas las detecta el código sin intervención de IA"
+        },
+        {
+          "en": "The lead’s text is treated as untrusted data",
+          "es": "El texto del lead se trata como dato no confiable"
+        },
+        {
+          "en": "Low confidence hands the conversation to a person",
+          "es": "La confianza baja pasa la conversación a una persona"
+        }
+      ],
+      "nodes": 220,
+      "workflows": [
+        {
+          "name": "Qualifier · Inbound Message",
+          "nodes": 80,
+          "postgres": 23,
+          "code": 27,
+          "decisions": 14,
+          "email": 1,
+          "triggers": [
+            "POST /webhook/qualifier-inbound"
+          ]
+        },
+        {
+          "name": "Qualifier · Booking",
+          "nodes": 80,
+          "postgres": 20,
+          "code": 28,
+          "decisions": 15,
+          "email": 2,
+          "triggers": [
+            "POST /webhook/qualifier-booking"
+          ]
+        },
+        {
+          "name": "Qualifier · Send Message",
+          "nodes": 45,
+          "postgres": 14,
+          "code": 12,
+          "decisions": 7,
+          "email": 1,
+          "triggers": [
+            "POST /webhook/qualifier-send"
+          ]
+        },
+        {
+          "name": "Qualifier · Stale & Queue",
+          "nodes": 15,
+          "postgres": 5,
+          "code": 6,
+          "decisions": 0,
+          "email": 0,
+          "triggers": [
+            "cron */15 * * * *",
+            "POST /webhook/qualifier-stale"
+          ]
+        }
+      ],
+      "images": [
+        {
+          "file": "sms-qualifier-1-canvas.jpg",
+          "kind": "canvas",
+          "workflow": "Qualifier · Inbound Message"
+        },
+        {
+          "file": "sms-qualifier-2-canvas.jpg",
+          "kind": "canvas",
+          "workflow": "Qualifier · Booking"
+        },
+        {
+          "file": "sms-qualifier-3-execution.jpg",
+          "kind": "execution",
+          "workflow": "Qualifier · Inbound Message"
+        }
+      ],
+      "thumb": "sms-qualifier-thumb.jpg"
+    },
+    {
+      "slug": "ai-support-ops",
+      "name": "AI Support Ops",
+      "problem": {
+        "en": "Never miss an SLA, and never send an answer you can’t source.",
+        "es": "Nunca incumplas un SLA, y nunca envíes una respuesta que no puedas respaldar."
+      },
+      "pitch": {
+        "en": "Tickets are classified, prioritized, assigned and put on SLA clocks by code; AI reads and drafts. Replies come only from your knowledge base with citations, and a watcher warns before a deadline is missed.",
+        "es": "El código clasifica, prioriza, asigna y pone los tickets en relojes de SLA; la IA lee y redacta. Las respuestas salen solo de tu base de conocimiento, con citas, y un vigilante avisa antes de que se venza un plazo."
+      },
+      "flow": [
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Hard rules first",
+            "es": "Reglas duras primero"
+          },
+          "text": {
+            "en": "Security, outage and legal wording sets a priority floor. Text that gives orders to the AI is flagged.",
+            "es": "Seguridad, caída de servicio y temas legales fijan un piso de prioridad. El texto que da órdenes a la IA se marca."
+          }
+        },
+        {
+          "kinds": [
+            "ai"
+          ],
+          "title": {
+            "en": "Read the ticket",
+            "es": "Leer el ticket"
+          },
+          "text": {
+            "en": "Category, urgency and summary, each with the exact words it relied on.",
+            "es": "Categoría, urgencia y resumen, cada uno con las palabras exactas en las que se apoyó."
+          }
+        },
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Priority, owner, SLA",
+            "es": "Prioridad, responsable y SLA"
+          },
+          "text": {
+            "en": "Evidence is checked in the text. A P1 needs two independent signals. Assigned by skill and load.",
+            "es": "Se comprueba la evidencia en el texto. Un P1 necesita dos señales independientes. Se asigna por habilidad y carga."
+          }
+        },
+        {
+          "kinds": [
+            "ai",
+            "person"
+          ],
+          "title": {
+            "en": "Answer from your knowledge base",
+            "es": "Responder desde tu base de conocimiento"
+          },
+          "text": {
+            "en": "Drafts cite their sources; every figure, date and link must appear in them. Doubt goes to a person.",
+            "es": "Los borradores citan sus fuentes; cada cifra, fecha y enlace debe aparecer en ellas. La duda va a una persona."
+          }
+        },
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Watch every deadline",
+            "es": "Vigilar cada plazo"
+          },
+          "text": {
+            "en": "Warns at 75 % of the window, escalates on breach, each alert sent once.",
+            "es": "Avisa al 75 % de la ventana, escala al incumplirse y cada alerta se envía una sola vez."
+          }
+        }
+      ],
+      "results": [
+        {
+          "value": "0",
+          "label": {
+            "en": "wrong automatic replies in a 30-ticket synthetic evaluation",
+            "es": "respuestas automáticas incorrectas en una evaluación sintética de 30 tickets"
+          }
+        },
+        {
+          "value": "66/66",
+          "label": {
+            "en": "triage end-to-end checks",
+            "es": "comprobaciones de punta a punta del triage"
+          }
+        },
+        {
+          "value": "31/31",
+          "label": {
+            "en": "reply-agent end-to-end checks",
+            "es": "comprobaciones de punta a punta del agente de respuesta"
+          }
+        }
+      ],
+      "footnote": {
+        "en": "The evaluation uses local word-based embeddings: it measures the pipeline and its safeguards, not a real model’s accuracy.",
+        "es": "La evaluación usa embeddings locales basados en palabras: mide el pipeline y sus salvaguardas, no la precisión de un modelo real."
+      },
+      "live": [
+        {
+          "en": "Gmail or helpdesk intake and Slack are not connected: the webhook payload is the contract.",
+          "es": "Gmail o helpdesk y Slack no están conectados: el payload del webhook es el contrato."
+        },
+        {
+          "en": "Claude and the embeddings provider have not run live.",
+          "es": "Claude y el proveedor de embeddings no se han ejecutado en vivo."
+        },
+        {
+          "en": "No clock pause while waiting for the customer yet.",
+          "es": "Aún no hay pausa del reloj mientras se espera al cliente."
+        }
+      ],
+      "guards": [
+        {
+          "en": "AI alone can never create a P1",
+          "es": "La IA sola nunca puede crear un P1"
+        },
+        {
+          "en": "A spam verdict never discards a ticket that a hard rule or a known customer contradicts",
+          "es": "Un veredicto de spam nunca descarta un ticket que contradice una regla dura o un cliente conocido"
+        },
+        {
+          "en": "Each SLA alert is sent once, and only recorded after the email was delivered",
+          "es": "Cada alerta de SLA se envía una vez y solo se registra tras entregar el email"
+        },
+        {
+          "en": "Replies cite sources: figures, dates and links must appear in them",
+          "es": "Las respuestas citan fuentes: cifras, fechas y enlaces deben aparecer en ellas"
+        }
+      ],
+      "nodes": 199,
+      "workflows": [
+        {
+          "name": "Ticket Triage · Intake",
+          "nodes": 44,
+          "postgres": 13,
+          "code": 16,
+          "decisions": 5,
+          "email": 1,
+          "triggers": [
+            "POST /webhook/triage-ticket"
+          ]
+        },
+        {
+          "name": "Ticket Triage · SLA Watcher",
+          "nodes": 20,
+          "postgres": 5,
+          "code": 8,
+          "decisions": 2,
+          "email": 1,
+          "triggers": [
+            "cron */5 * * * *",
+            "POST /webhook/triage-sla-watch"
+          ]
+        },
+        {
+          "name": "Ticket Triage · Ticket Update",
+          "nodes": 20,
+          "postgres": 5,
+          "code": 3,
+          "decisions": 4,
+          "email": 0,
+          "triggers": [
+            "POST /webhook/triage-update"
+          ]
+        },
+        {
+          "name": "Support · Ticket Reply Agent",
+          "nodes": 85,
+          "postgres": 20,
+          "code": 31,
+          "decisions": 16,
+          "email": 3,
+          "triggers": [
+            "POST /webhook/support-ticket"
+          ]
+        },
+        {
+          "name": "Support · KB Ingest",
+          "nodes": 30,
+          "postgres": 6,
+          "code": 10,
+          "decisions": 5,
+          "email": 0,
+          "triggers": [
+            "POST /webhook/support-kb-ingest"
+          ]
+        }
+      ],
+      "images": [
+        {
+          "file": "ai-support-ops-1-canvas.jpg",
+          "kind": "canvas",
+          "workflow": "Ticket Triage · Intake"
+        },
+        {
+          "file": "ai-support-ops-2-execution.jpg",
+          "kind": "execution",
+          "workflow": "Ticket Triage · SLA Watcher"
+        },
+        {
+          "file": "ai-support-ops-3-canvas.jpg",
+          "kind": "canvas",
+          "workflow": "Support · Ticket Reply Agent"
+        }
+      ],
+      "thumb": "ai-support-ops-thumb.jpg"
+    },
+    {
+      "slug": "invoice-processor",
+      "name": "Invoice & Document Processor",
+      "problem": {
+        "en": "Post invoices only when every check passes.",
+        "es": "Contabiliza facturas solo cuando pasan todas las comprobaciones."
+      },
+      "pitch": {
+        "en": "AI reads the invoice and returns each field with the text it came from. Code verifies the evidence, the arithmetic, the dates, duplicates, the vendor’s bank account and the limit. Anything doubtful goes to a person.",
+        "es": "La IA lee la factura y devuelve cada campo con el texto del que salió. El código verifica la evidencia, la aritmética, las fechas, los duplicados, la cuenta bancaria del proveedor y el límite. Lo dudoso va a una persona."
+      },
+      "flow": [
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Hard rules",
+            "es": "Reglas duras"
+          },
+          "text": {
+            "en": "Text that tries to approve its own invoice is flagged and can never post alone.",
+            "es": "El texto que intenta aprobar su propia factura se marca y nunca se contabiliza solo."
+          }
+        },
+        {
+          "kinds": [
+            "ai"
+          ],
+          "title": {
+            "en": "Read the invoice",
+            "es": "Leer la factura"
+          },
+          "text": {
+            "en": "Every field comes with its evidence and a confidence.",
+            "es": "Cada campo viene con su evidencia y una confianza."
+          }
+        },
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Check everything",
+            "es": "Comprobar todo"
+          },
+          "text": {
+            "en": "Evidence in the document, line math, dates, duplicates, vendor bank account, amount limit.",
+            "es": "Evidencia en el documento, aritmética de líneas, fechas, duplicados, cuenta bancaria del proveedor y límite de monto."
+          }
+        },
+        {
+          "kinds": [
+            "person"
+          ],
+          "title": {
+            "en": "Approve or reject",
+            "es": "Aprobar o rechazar"
+          },
+          "text": {
+            "en": "Only when a check fails. A changed bank account is never automatic.",
+            "es": "Solo cuando falla una comprobación. Una cuenta bancaria cambiada nunca es automática."
+          }
+        },
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Post atomically",
+            "es": "Contabilizar de forma atómica"
+          },
+          "text": {
+            "en": "Invoice and ledger entry in one statement; a unique index blocks paying twice.",
+            "es": "Factura y asiento en una sola sentencia; un índice único impide pagar dos veces."
+          }
+        }
+      ],
+      "results": [
+        {
+          "value": "34/34",
+          "label": {
+            "en": "end-to-end checks",
+            "es": "comprobaciones de punta a punta"
+          }
+        },
+        {
+          "value": "19",
+          "label": {
+            "en": "unit tests",
+            "es": "tests unitarios"
+          }
+        }
+      ],
+      "live": [
+        {
+          "en": "Claude PDF/image extraction has not run live; with a file and no text, invoices always go to a person.",
+          "es": "La extracción de PDF/imagen con Claude no se ha ejecutado en vivo; con un archivo sin texto, las facturas siempre van a una persona."
+        },
+        {
+          "en": "Accounting (Xero / Sheets) is a mock ledger; the live adapter is not built.",
+          "es": "La contabilidad (Xero / Sheets) es un libro simulado; el adaptador real no está construido."
+        },
+        {
+          "en": "Approval is approve / reject: fields cannot be edited yet.",
+          "es": "La aprobación es aprobar / rechazar: aún no se pueden editar los campos."
+        }
+      ],
+      "guards": [
+        {
+          "en": "A changed bank account is never automatic",
+          "es": "Una cuenta bancaria cambiada nunca es automática"
+        },
+        {
+          "en": "Approved but incomplete invoices are not posted and fail loudly",
+          "es": "Las facturas aprobadas pero incompletas no se contabilizan y fallan de forma visible"
+        },
+        {
+          "en": "A unique index blocks paying the same invoice twice",
+          "es": "Un índice único impide pagar dos veces la misma factura"
+        },
+        {
+          "en": "Text that tries to approve itself is flagged",
+          "es": "El texto que intenta aprobarse a sí mismo se marca"
+        }
+      ],
+      "nodes": 48,
+      "workflows": [
+        {
+          "name": "Invoice & Document Processor",
+          "nodes": 48,
+          "postgres": 13,
+          "code": 16,
+          "decisions": 8,
+          "email": 2,
+          "triggers": [
+            "POST /webhook/invoice-intake"
+          ]
+        }
+      ],
+      "images": [
+        {
+          "file": "invoice-processor-1-canvas.jpg",
+          "kind": "canvas",
+          "workflow": "Invoice & Document Processor"
+        },
+        {
+          "file": "invoice-processor-2-canvas.jpg",
+          "kind": "canvas",
+          "workflow": "Invoice & Document Processor"
+        },
+        {
+          "file": "invoice-processor-3-execution.jpg",
+          "kind": "execution",
+          "workflow": "Invoice & Document Processor"
+        }
+      ],
+      "thumb": "invoice-processor-thumb.jpg"
+    }
+  ]
+}

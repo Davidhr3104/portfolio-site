@@ -1,7 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight } from "@phosphor-icons/react";
+import { ui } from "@/data/n8n-catalog";
 import type { Project } from "@/data/projects";
 import { groupByTool } from "@/data/automation-tools";
 import { useLocale } from "@/components/LocaleProvider";
@@ -20,6 +22,10 @@ export function AutomationsBlock({ items, onOpen }: { items: Project[]; onOpen: 
         {t.automations.headline}
       </h3>
       <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted sm:text-base">{t.automations.description}</p>
+      <Link href="/n8n" className="btn-primary mt-5 inline-flex px-6 py-3">
+        {ui("catalogCta", locale)}
+        <ArrowUpRight size={15} aria-hidden="true" />
+      </Link>
 
       <div className="mt-8 space-y-10">
         {groups.map(({ tool, items: toolItems }) => (
