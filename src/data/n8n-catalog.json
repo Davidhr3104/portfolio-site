@@ -1,8 +1,8 @@
 {
   "stats": {
-    "systems": 6,
-    "workflows": 23,
-    "unitTests": 195
+    "systems": 7,
+    "workflows": 27,
+    "unitTests": 211
   },
   "ui": {
     "portfolio": {
@@ -15,12 +15,12 @@
     },
     "h1": {
       "en": [
-        "Six automations you can actually ",
+        "Seven automations you can actually ",
         "audit",
         "."
       ],
       "es": [
-        "Seis automatizaciones que puedes ",
+        "Siete automatizaciones que puedes ",
         "auditar",
         " de verdad."
       ]
@@ -236,8 +236,8 @@
       "es": "Todo lo de esta página se construyó y probó con datos sintéticos. Nada de esto es un resultado de cliente."
     },
     "catalogCta": {
-      "en": "Browse the 6 n8n systems",
-      "es": "Explorar los 6 sistemas n8n"
+      "en": "Browse the 7 n8n systems",
+      "es": "Explorar los 7 sistemas n8n"
     },
     "ctaEyebrow": {
       "en": "Next step",
@@ -264,8 +264,8 @@
       "es": "Sistemas n8n · David Herrera"
     },
     "metaDescription": {
-      "en": "Six auditable automation systems built in n8n, Postgres and Claude, tested end to end with synthetic data.",
-      "es": "Seis sistemas de automatización auditables construidos en n8n, Postgres y Claude, probados de punta a punta con datos sintéticos."
+      "en": "Seven auditable automation systems built in n8n, Postgres and Claude, tested end to end with synthetic data.",
+      "es": "Siete sistemas de automatización auditables construidos en n8n, Postgres y Claude, probados de punta a punta con datos sintéticos."
     }
   },
   "principles": [
@@ -1283,6 +1283,208 @@
         }
       ],
       "cover": "ai-support-ops-cover.jpg"
+    },
+    {
+      "slug": "appointment-reminders",
+      "name": "Appointment Reminders + No-show",
+      "problem": {
+        "en": "Fewer no-shows, without your team chasing every appointment.",
+        "es": "Menos inasistencias, sin que tu equipo persiga cada cita."
+      },
+      "pitch": {
+        "en": "Reminders go out 48 hours and 2 hours before each appointment. Customers reply 1, 2 or 3 and code handles it with no AI: confirm, reschedule into a real free slot, or cancel and offer the freed slot to the waitlist. People who do not show up get one follow-up, and repeat no-shows are flagged to a person.",
+        "es": "Los recordatorios salen 48 horas y 2 horas antes de cada cita. El cliente responde 1, 2 o 3 y el código lo resuelve sin IA: confirmar, reagendar a un horario libre real, o cancelar y ofrecer el horario liberado a la lista de espera. Quien no llega recibe un seguimiento, y los reincidentes se señalan a una persona."
+      },
+      "flow": [
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Decide what is due",
+            "es": "Decidir qué toca"
+          },
+          "text": {
+            "en": "Reminders 48 h and 2 h before, only for active appointments, once each, inside the contact’s sending hours.",
+            "es": "Recordatorios 48 h y 2 h antes, solo de citas activas, una vez cada uno, dentro del horario de envío del contacto."
+          }
+        },
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Send, then record",
+            "es": "Enviar y luego registrar"
+          },
+          "text": {
+            "en": "A reminder is recorded only after it was sent. A failed send retries next run and fails loudly.",
+            "es": "Un recordatorio se registra solo después de enviarse. Un envío fallido se reintenta en la siguiente corrida y falla de forma visible."
+          }
+        },
+        {
+          "kinds": [
+            "code",
+            "ai"
+          ],
+          "title": {
+            "en": "Read the reply",
+            "es": "Leer la respuesta"
+          },
+          "text": {
+            "en": "“1”, “2”, “3” and STOP are read by code. Only free text reaches the AI, which classifies the intent with its evidence.",
+            "es": "“1”, “2”, “3” y STOP los lee el código. Solo el texto libre llega a la IA, que clasifica la intención con su evidencia."
+          }
+        },
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Rebook without double booking",
+            "es": "Reagendar sin doble reserva"
+          },
+          "text": {
+            "en": "A new time is claimed only if it is still free and the old one is released. A freed slot is offered to the waitlist.",
+            "es": "Un horario nuevo se reclama solo si sigue libre y el anterior se libera. Un horario liberado se ofrece a la lista de espera."
+          }
+        },
+        {
+          "kinds": [
+            "person"
+          ],
+          "title": {
+            "en": "Catch the exceptions",
+            "es": "Atender las excepciones"
+          },
+          "text": {
+            "en": "No-shows get one follow-up. Repeat no-shows and anything doubtful go to a person; nothing is blocked or charged automatically.",
+            "es": "Quien no llega recibe un seguimiento. Los reincidentes y todo lo dudoso van a una persona; nada se bloquea ni se cobra automáticamente."
+          }
+        }
+      ],
+      "results": [
+        {
+          "value": "61/61",
+          "label": {
+            "en": "end-to-end checks",
+            "es": "comprobaciones de punta a punta"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "unit tests on the reminder logic",
+            "es": "tests unitarios de la lógica de recordatorios"
+          }
+        },
+        {
+          "value": "0",
+          "label": {
+            "en": "double bookings when two customers pick the same slot (tested)",
+            "es": "dobles reservas cuando dos clientes eligen el mismo horario (probado)"
+          }
+        }
+      ],
+      "live": [
+        {
+          "en": "Real SMS / WhatsApp and the calendar (GoHighLevel / Google Calendar) are not connected: locally the SMS is an email to a test inbox.",
+          "es": "El SMS / WhatsApp reales y el calendario (GoHighLevel / Google Calendar) no están conectados: en local el SMS es un correo a un buzón de pruebas."
+        },
+        {
+          "en": "Claude has not run live on free-text replies.",
+          "es": "Claude no se ha ejecutado en vivo con respuestas de texto libre."
+        },
+        {
+          "en": "Waitlist offers do not expire on their own yet.",
+          "es": "Las ofertas de lista de espera aún no caducan solas."
+        }
+      ],
+      "guards": [
+        {
+          "en": "Two customers picking the same slot never double-book it",
+          "es": "Dos clientes que eligen el mismo horario nunca lo reservan dos veces"
+        },
+        {
+          "en": "The AI only classifies free text; numbers and opt-outs are read by code",
+          "es": "La IA solo clasifica texto libre; los números y las bajas los lee el código"
+        },
+        {
+          "en": "A failed reminder is never marked as sent: it retries and fails loudly",
+          "es": "Un recordatorio fallido nunca se marca como enviado: se reintenta y falla de forma visible"
+        },
+        {
+          "en": "Repeat no-shows go to a person: nothing is blocked or charged automatically",
+          "es": "Los reincidentes van a una persona: nada se bloquea ni se cobra automáticamente"
+        }
+      ],
+      "nodes": 113,
+      "workflows": [
+        {
+          "name": "Reminders · Send",
+          "nodes": 20,
+          "postgres": 5,
+          "code": 8,
+          "decisions": 2,
+          "email": 1,
+          "triggers": [
+            "cron */10 * * * *",
+            "POST /webhook/reminders-run"
+          ]
+        },
+        {
+          "name": "Reminders · Customer Reply",
+          "nodes": 49,
+          "postgres": 18,
+          "code": 16,
+          "decisions": 5,
+          "email": 1,
+          "triggers": [
+            "POST /webhook/reminder-reply"
+          ]
+        },
+        {
+          "name": "Reminders · No-show Sweep",
+          "nodes": 24,
+          "postgres": 8,
+          "code": 9,
+          "decisions": 2,
+          "email": 1,
+          "triggers": [
+            "cron */15 * * * *",
+            "POST /webhook/reminders-noshow-run"
+          ]
+        },
+        {
+          "name": "Reminders · Staff Update",
+          "nodes": 20,
+          "postgres": 5,
+          "code": 3,
+          "decisions": 4,
+          "email": 0,
+          "triggers": [
+            "POST /webhook/appt-update"
+          ]
+        }
+      ],
+      "images": [
+        {
+          "file": "appointment-reminders-1-canvas.jpg",
+          "kind": "canvas",
+          "workflow": "Reminders · Customer Reply"
+        },
+        {
+          "file": "appointment-reminders-2-execution.jpg",
+          "kind": "execution",
+          "workflow": "Reminders · Send"
+        },
+        {
+          "file": "appointment-reminders-3-canvas.jpg",
+          "kind": "canvas",
+          "workflow": "Reminders · No-show Sweep"
+        }
+      ],
+      "cover": "appointment-reminders-cover.jpg"
     },
     {
       "slug": "invoice-processor",

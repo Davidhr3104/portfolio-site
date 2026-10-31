@@ -12,10 +12,10 @@ const allLocalized = (): Localized[] => [
 ];
 
 describe("n8n catalog data", () => {
-  it("has six systems with unique slugs, ordered by demand", () => {
-    expect(n8n.systems).toHaveLength(6);
-    expect(new Set(n8n.systems.map((s) => s.slug)).size).toBe(6);
-    expect(n8n.systems.map((s) => s.slug)).toEqual(["crm-sync", "lead-revival", "lead-intake", "sms-qualifier", "ai-support-ops", "invoice-processor"]);
+  it("has seven systems with unique slugs, ordered by demand", () => {
+    expect(n8n.systems).toHaveLength(7);
+    expect(new Set(n8n.systems.map((s) => s.slug)).size).toBe(7);
+    expect(n8n.systems.map((s) => s.slug)).toEqual(["crm-sync", "lead-revival", "lead-intake", "sms-qualifier", "ai-support-ops", "appointment-reminders", "invoice-processor"]);
   });
 
   it("every image and designed cover the pages use exists in public/n8n", () => {
