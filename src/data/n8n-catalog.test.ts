@@ -18,8 +18,8 @@ describe("n8n catalog data", () => {
     expect(n8n.systems.map((s) => s.slug)).toEqual(["crm-sync", "lead-revival", "lead-intake", "sms-qualifier", "ai-support-ops", "invoice-processor"]);
   });
 
-  it("every image and thumbnail the pages use exists in public/n8n", () => {
-    const files = n8n.systems.flatMap((s) => [s.thumb, ...s.images.map((i) => i.file)]);
+  it("every image and designed cover the pages use exists in public/n8n", () => {
+    const files = n8n.systems.flatMap((s) => [s.cover, ...s.images.map((i) => i.file)]);
     expect(files.filter((f) => !onDisk(f))).toEqual([]);
   });
 

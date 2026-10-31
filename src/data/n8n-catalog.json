@@ -239,6 +239,26 @@
       "en": "Browse the 6 n8n systems",
       "es": "Explorar los 6 sistemas n8n"
     },
+    "ctaEyebrow": {
+      "en": "Next step",
+      "es": "Siguiente paso"
+    },
+    "ctaHeadline": {
+      "en": "Which one fits your problem?",
+      "es": "¿Cuál encaja con tu problema?"
+    },
+    "ctaText": {
+      "en": "Tell me what is slowing your team down. On a short call we can tell whether one of these systems, or a variant of it, fixes it.",
+      "es": "Cuéntame qué frena a tu equipo. En una llamada corta vemos si uno de estos sistemas, o una variante, lo resuelve."
+    },
+    "ctaButton": {
+      "en": "Schedule a call",
+      "es": "Agendar una llamada"
+    },
+    "ctaSecondary": {
+      "en": "Or send a message",
+      "es": "O envíame un mensaje"
+    },
     "metaTitle": {
       "en": "n8n systems · David Herrera",
       "es": "Sistemas n8n · David Herrera"
@@ -495,7 +515,7 @@
           "workflow": "CRM ↔ Sheets Sync · Run"
         }
       ],
-      "thumb": "crm-sync-thumb.jpg"
+      "cover": "crm-sync-cover.jpg"
     },
     {
       "slug": "lead-revival",
@@ -709,7 +729,7 @@
           "workflow": "Lead Revival · Daily Run"
         }
       ],
-      "thumb": "lead-revival-thumb.jpg"
+      "cover": "lead-revival-cover.jpg"
     },
     {
       "slug": "lead-intake",
@@ -865,7 +885,7 @@
           "workflow": "Lead Intake & Qualification"
         }
       ],
-      "thumb": "lead-intake-thumb.jpg"
+      "cover": "lead-intake-cover.jpg"
     },
     {
       "slug": "sms-qualifier",
@@ -1046,7 +1066,7 @@
           "workflow": "Qualifier · Inbound Message"
         }
       ],
-      "thumb": "sms-qualifier-thumb.jpg"
+      "cover": "sms-qualifier-cover.jpg"
     },
     {
       "slug": "ai-support-ops",
@@ -1262,7 +1282,7 @@
           "workflow": "Support · Ticket Reply Agent"
         }
       ],
-      "thumb": "ai-support-ops-thumb.jpg"
+      "cover": "ai-support-ops-cover.jpg"
     },
     {
       "slug": "invoice-processor",
@@ -1421,7 +1441,7 @@
           "workflow": "Invoice & Document Processor"
         }
       ],
-      "thumb": "invoice-processor-thumb.jpg"
+      "cover": "invoice-processor-cover.jpg"
     }
   ]
 }

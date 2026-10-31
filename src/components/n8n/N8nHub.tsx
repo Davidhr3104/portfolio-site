@@ -7,7 +7,8 @@ import type { Icon } from "@phosphor-icons/react";
 import { useLocale } from "@/components/LocaleProvider";
 import { Reveal } from "@/components/Reveal";
 import { KindChip } from "@/components/n8n/KindChip";
-import { n8n, ui, fill, type Kind } from "@/data/n8n-catalog";
+import { N8nCta } from "@/components/n8n/N8nCta";
+import { n8n, ui, type Kind } from "@/data/n8n-catalog";
 
 const PRINCIPLE_ICON: Record<string, Icon> = { user: UserCheck, repeat: Repeat, shield: ShieldCheck, list: ListBullets, chart: ChartBar, bell: Bell };
 const firstSentence = (text: string) => `${text.split(". ")[0].replace(/\.$/, "")}.`;
@@ -73,13 +74,13 @@ export function N8nHub() {
                   href={`/n8n/${s.slug}`}
                   className="glow-card group flex h-full flex-col outline-hidden focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
-                  <div className="relative aspect-video w-full border-b border-border bg-wash">
+                  <div className="relative aspect-4/3 w-full border-b border-border bg-wash">
                     <Image
-                      src={`/n8n/${s.thumb}`}
-                      alt={fill(u("altCanvas"), { w: s.images[0].workflow })}
+                      src={`/n8n/${s.cover}`}
+                      alt={s.problem[locale]}
                       fill
                       sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 100vw"
-                      className="object-cover object-top opacity-90"
+                      className="object-cover object-top"
                     />
                   </div>
                   <div className="flex flex-1 flex-col p-6">
@@ -148,7 +149,9 @@ export function N8nHub() {
         </div>
       </section>
 
-      <p className="mt-20 text-center text-sm text-muted">{u("footnote")}</p>
+      <N8nCta />
+
+      <p className="mt-10 text-center text-sm text-muted">{u("footnote")}</p>
     </div>
   );
 }

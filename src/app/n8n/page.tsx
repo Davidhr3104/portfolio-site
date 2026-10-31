@@ -4,7 +4,7 @@ import { n8n, ui } from "@/data/n8n-catalog";
 
 const title = ui("metaTitle", "en");
 const description = ui("metaDescription", "en");
-const image = n8n.systems[0].thumb;
+const image = n8n.systems[0].cover;
 
 export const metadata: Metadata = {
   title,

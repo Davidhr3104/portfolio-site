@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!system) return {};
   const title = `${system.name} · David Herrera`;
   const description = system.pitch.en;
-  const images = [{ url: `/n8n/${system.thumb}`, alt: system.problem.en }];
+  const images = [{ url: `/n8n/${system.cover}`, alt: system.problem.en }];
   return {
     title,
     description,

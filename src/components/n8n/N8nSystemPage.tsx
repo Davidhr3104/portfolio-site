@@ -6,6 +6,7 @@ import type { CSSProperties } from "react";
 import { ArrowLeft, ArrowRight, Check } from "@phosphor-icons/react";
 import { useLocale } from "@/components/LocaleProvider";
 import { KindChip } from "@/components/n8n/KindChip";
+import { N8nCta } from "@/components/n8n/N8nCta";
 import { fill, n8n, neighbors, ui, type N8nSystem } from "@/data/n8n-catalog";
 
 /** /n8n/[slug]: one system, with who decides each step, what is inside n8n, what is still to wire up and real captures. */
@@ -149,7 +150,9 @@ export function N8nSystemPage({ system: s }: { system: N8nSystem }) {
         </div>
       </section>
 
-      <nav aria-label={u("allSystems")} className="mt-20 grid gap-4 border-t border-border pt-8 sm:grid-cols-2">
+      <N8nCta />
+
+      <nav aria-label={u("allSystems")} className="mt-12 grid gap-4 border-t border-border pt-8 sm:grid-cols-2">
         <Link href={`/n8n/${prev.slug}`} className="group rounded-2xl border border-border p-4 transition-colors hover:border-accent">
           <span className="flex items-center gap-2 text-xs text-muted">
             <ArrowLeft size={12} aria-hidden="true" />
