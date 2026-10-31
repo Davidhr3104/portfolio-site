@@ -1,8 +1,8 @@
 {
   "stats": {
-    "systems": 8,
-    "workflows": 30,
-    "unitTests": 225
+    "systems": 9,
+    "workflows": 33,
+    "unitTests": 240
   },
   "ui": {
     "portfolio": {
@@ -15,12 +15,12 @@
     },
     "h1": {
       "en": [
-        "Eight automations you can actually ",
+        "Nine automations you can actually ",
         "audit",
         "."
       ],
       "es": [
-        "Ocho automatizaciones que puedes ",
+        "Nueve automatizaciones que puedes ",
         "auditar",
         " de verdad."
       ]
@@ -236,8 +236,8 @@
       "es": "Todo lo de esta página se construyó y probó con datos sintéticos. Nada de esto es un resultado de cliente."
     },
     "catalogCta": {
-      "en": "Browse the 8 n8n systems",
-      "es": "Explorar los 8 sistemas n8n"
+      "en": "Browse the 9 n8n systems",
+      "es": "Explorar los 9 sistemas n8n"
     },
     "ctaEyebrow": {
       "en": "Next step",
@@ -264,8 +264,8 @@
       "es": "Sistemas n8n · David Herrera"
     },
     "metaDescription": {
-      "en": "Eight auditable automation systems built in n8n, Postgres and Claude, tested end to end with synthetic data.",
-      "es": "Ocho sistemas de automatización auditables construidos en n8n, Postgres y Claude, probados de punta a punta con datos sintéticos."
+      "en": "Nine auditable automation systems built in n8n, Postgres and Claude, tested end to end with synthetic data.",
+      "es": "Nueve sistemas de automatización auditables construidos en n8n, Postgres y Claude, probados de punta a punta con datos sintéticos."
     }
   },
   "principles": [
@@ -1680,6 +1680,199 @@
         }
       ],
       "cover": "client-onboarding-cover.jpg"
+    },
+    {
+      "slug": "sop-generator",
+      "name": "SOP Generator",
+      "problem": {
+        "en": "Turn how your team really works into a procedure someone can follow.",
+        "es": "Convierte cómo trabaja de verdad tu equipo en un procedimiento que alguien pueda seguir."
+      },
+      "pitch": {
+        "en": "Paste a call transcript or notes. The system redacts secrets, the AI lists the steps the text describes, and code checks that every step is quoted from it. A template writes the document, the process owner approves it, and only then is it published as a versioned page.",
+        "es": "Pega la transcripción de una llamada o unas notas. El sistema tapa los secretos, la IA lista los pasos que el texto describe y el código comprueba que cada paso esté citado de él. Una plantilla escribe el documento, el responsable del proceso lo aprueba y solo entonces se publica como una página con versiones."
+      },
+      "flow": [
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Redact and check the source",
+            "es": "Tapar y revisar el texto"
+          },
+          "text": {
+            "en": "Passwords, API keys and card numbers are redacted before the AI or the database see the text. A text that gives orders to the system never reaches the model.",
+            "es": "Contraseñas, claves de API y tarjetas se tapan antes de que la IA o la base de datos vean el texto. Un texto que da órdenes al sistema nunca llega al modelo."
+          }
+        },
+        {
+          "kinds": [
+            "ai"
+          ],
+          "title": {
+            "en": "Extract the steps",
+            "es": "Extraer los pasos"
+          },
+          "text": {
+            "en": "The AI lists the steps the text describes, each with the quote it came from. Code drops any step that is not in the text.",
+            "es": "La IA lista los pasos que el texto describe, cada uno con la cita de la que salió. El código descarta los que no estén en el texto."
+          }
+        },
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Check the quality",
+            "es": "Comprobar la calidad"
+          },
+          "text": {
+            "en": "Too few steps, too many dropped, no owner, duplicates and decisions with no outcome. A weak draft goes back to its author, not to approval.",
+            "es": "Pocos pasos, demasiados descartados, sin responsable, duplicados y decisiones sin salida. Un borrador flojo vuelve a su autor, no a aprobación."
+          }
+        },
+        {
+          "kinds": [
+            "person"
+          ],
+          "title": {
+            "en": "The owner approves",
+            "es": "El responsable aprueba"
+          },
+          "text": {
+            "en": "A template writes the document and shows what changed against the published version. No clear answer means not published.",
+            "es": "Una plantilla escribe el documento y muestra qué cambia frente a la versión publicada. Sin una respuesta clara no se publica."
+          }
+        },
+        {
+          "kinds": [
+            "code"
+          ],
+          "title": {
+            "en": "Publish atomically",
+            "es": "Publicar de forma atómica"
+          },
+          "text": {
+            "en": "One statement publishes the version and replaces the old one. A late approval of an old version never overwrites a newer one.",
+            "es": "Una sola sentencia publica la versión y reemplaza la anterior. Una aprobación tardía de una versión vieja nunca pisa a una más nueva."
+          }
+        }
+      ],
+      "results": [
+        {
+          "value": "55/55",
+          "label": {
+            "en": "end-to-end checks",
+            "es": "comprobaciones de punta a punta"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "unit tests on the SOP logic",
+            "es": "tests unitarios de la lógica de SOP"
+          }
+        },
+        {
+          "value": "0",
+          "label": {
+            "en": "secrets reach the AI or the database (tested)",
+            "es": "secretos llegan a la IA o a la base de datos (probado)"
+          }
+        }
+      ],
+      "live": [
+        {
+          "en": "Notion / Google Docs / Confluence are not connected: locally the wiki is a table and a page served by n8n.",
+          "es": "Notion / Google Docs / Confluence no están conectados: en local la wiki es una tabla y una página servida por n8n."
+        },
+        {
+          "en": "Claude has not run live on real transcripts, and audio is not transcribed (the system receives text).",
+          "es": "Claude no se ha ejecutado en vivo con transcripciones reales, y el audio no se transcribe (el sistema recibe texto)."
+        },
+        {
+          "en": "To confirm a procedure is still valid, send a new version; there is no “still correct” button yet.",
+          "es": "Para confirmar que un procedimiento sigue vigente hay que enviar una versión nueva; aún no existe un botón de “sigue correcto”."
+        }
+      ],
+      "guards": [
+        {
+          "en": "Passwords, keys and cards are redacted before the AI and before saving",
+          "es": "Contraseñas, claves y tarjetas se tapan antes de la IA y antes de guardar"
+        },
+        {
+          "en": "Every step is quoted from the source; steps the AI invented are dropped",
+          "es": "Cada paso está citado del texto; los pasos que la IA inventó se descartan"
+        },
+        {
+          "en": "Nothing is published without the process owner",
+          "es": "Nada se publica sin el responsable del proceso"
+        },
+        {
+          "en": "A late approval of an old version never overwrites a newer one",
+          "es": "Una aprobación tardía de una versión vieja nunca pisa a una más nueva"
+        },
+        {
+          "en": "A draft is never visible on the public page",
+          "es": "Un borrador nunca se ve en la página pública"
+        }
+      ],
+      "nodes": 87,
+      "workflows": [
+        {
+          "name": "SOP · Draft, Review & Publish",
+          "nodes": 60,
+          "postgres": 18,
+          "code": 23,
+          "decisions": 8,
+          "email": 3,
+          "triggers": [
+            "POST /webhook/sop-draft"
+          ]
+        },
+        {
+          "name": "SOP · Published Page",
+          "nodes": 7,
+          "postgres": 1,
+          "code": 2,
+          "decisions": 0,
+          "email": 0,
+          "triggers": [
+            "GET /webhook/sop-view"
+          ]
+        },
+        {
+          "name": "SOP · Review Sweep",
+          "nodes": 20,
+          "postgres": 5,
+          "code": 8,
+          "decisions": 2,
+          "email": 1,
+          "triggers": [
+            "cron 0 8 * * *",
+            "POST /webhook/sop-run"
+          ]
+        }
+      ],
+      "images": [
+        {
+          "file": "sop-generator-1-canvas.jpg",
+          "kind": "canvas",
+          "workflow": "SOP · Draft, Review & Publish"
+        },
+        {
+          "file": "sop-generator-2-execution.jpg",
+          "kind": "execution",
+          "workflow": "SOP · Draft, Review & Publish"
+        },
+        {
+          "file": "sop-generator-3-canvas.jpg",
+          "kind": "canvas",
+          "workflow": "SOP · Review Sweep"
+        }
+      ],
+      "cover": "sop-generator-cover.jpg"
     },
     {
       "slug": "invoice-processor",
