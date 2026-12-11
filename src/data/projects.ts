@@ -57,8 +57,8 @@ export const projects: Project[] = [
     },
     image: "helix-for-leads-banner.webp",
     imageAlt: {
-      en: "Helix Leads artwork: 'Every contact, scored. Spam stays out.' with Lead Scoring, Spam Blocker and You Decide, beside a lead roster with scores and a lead detail panel (sample data)",
-      es: "Arte de Helix Leads: 'Every contact, scored. Spam stays out.' con Lead Scoring, Spam Blocker y You Decide, junto a una lista de leads con puntajes y un panel de detalle (datos de ejemplo)",
+      en: "Helix Leads artwork: 'Finds your hottest leads and drafts the follow-up.' with Score Leads, Draft Emails and You Approve, beside a lead list sorted into hot, warm and cold and a draft email with an Approve button (sample data)",
+      es: "Arte de Helix Leads: 'Finds your hottest leads and drafts the follow-up.' con Score Leads, Draft Emails y You Approve, junto a una lista de leads separada en calientes, tibios y fríos y un correo borrador con un botón Approve (datos de ejemplo)",
     },
     tags: ["Claude API", "Next.js", "GoHighLevel"],
     problemTypes: ["Lead & Sales"],
@@ -72,15 +72,31 @@ export const projects: Project[] = [
         es: "Cada lead se califica y se etiqueta como caliente, tibio o ruido, con una breve explicación del porqué — nunca solo un número. Helix reúne contexto automáticamente (industria, tamaño de empresa, presupuesto), y cuando se menciona un competidor arma una battle card sencilla con puntos de conversación para la siguiente llamada. Los leads calientes se enrutan al vendedor correcto, se sincronizan al CRM y se publican en Slack sin que nadie toque una hoja de cálculo.",
       },
       result: {
-        en: "Reps stop hunting through junk leads and spend their time on the ones that actually convert, with every score backed by a reason they can verify instead of a black-box label.",
-        es: "Los representantes dejan de cazar entre leads sin valor y dedican su tiempo a los que realmente convierten, con cada score respaldado por una razón que pueden verificar en vez de una etiqueta de caja negra.",
+        en: "Reps stop hunting through junk leads and spend their time on the ones that actually convert, with every score backed by a reason they can verify instead of a black-box label. Ask Helix now answers “which leads went cold?” with a red, yellow, and green board and a draft check-in that stays unsent until you approve it, and it can hand over a pipeline PDF plus spreadsheet.",
+        es: "Los representantes dejan de cazar entre leads sin valor y dedican su tiempo a los que realmente convierten, con cada score respaldado por una razón que pueden verificar en vez de una etiqueta de caja negra. Ask Helix ahora responde “¿qué leads se enfriaron?” con un tablero rojo, amarillo y verde y un borrador de seguimiento que no se envía hasta que lo apruebas, y puede entregar un PDF del pipeline más una hoja de cálculo.",
       },
     },
-    demoHref: "https://helix-for-leads.vercel.app",
+    demoHref: "https://helix-leads.vercel.app",
     gallery: [
       {
         type: "image",
-        src: "helix-for-leads-v2.png",
+        src: "helix-ask-leads-cold.png",
+        alt: {
+          en: "Ask Helix on Leads: a red, yellow, and green board of cold, slowing, and active leads, with a draft check-in email waiting for approval",
+          es: "Ask Helix en Leads: tablero rojo, amarillo y verde de leads fríos, en desaceleración y activos, con un borrador de seguimiento esperando aprobación",
+        },
+      },
+      {
+        type: "image",
+        src: "helix-ask-leads-pdf.png",
+        alt: {
+          en: "Ask Helix on Leads handing back pipeline-report.pdf and pipeline-report.xlsx",
+          es: "Ask Helix en Leads entregando pipeline-report.pdf y pipeline-report.xlsx",
+        },
+      },
+      {
+        type: "image",
+        src: "helix-for-leads-desk.png",
         alt: {
           en: "Helix for Leads autonomous triage overview showing ingested leads, high-intent share, median score, HITL pending count, and a live classification stream",
           es: "Vista general de triaje autónomo de Helix for Leads mostrando leads ingeridos, porcentaje de alta intención, score mediano, conteo pendiente de HITL, y un flujo de clasificación en vivo",
@@ -109,8 +125,8 @@ export const projects: Project[] = [
     },
     image: "helix-for-marketing-banner.webp",
     imageAlt: {
-      en: "Helix Marketing artwork: 'Spot wasted spend. Act with approval.' with Ad Watchdog, Waste Spotter and Recommend, Not Apply, beside a campaigns table and a recommendation that is not applied (sample data)",
-      es: "Arte de Helix Marketing: 'Spot wasted spend. Act with approval.' con Ad Watchdog, Waste Spotter y Recommend, Not Apply, junto a una tabla de campañas y una recomendación que no se aplica (datos de ejemplo)",
+      en: "Helix Marketing artwork: 'AI that shows you where to spend and stops wasted budget.' with Analyze Performance, Optimize Campaigns and You Approve, beside total, wasted and real-lead spend figures, an ad performance table and an Approve Plan button (sample data)",
+      es: "Arte de Helix Marketing: 'AI that shows you where to spend and stops wasted budget.' con Analyze Performance, Optimize Campaigns y You Approve, junto a las cifras de gasto total, gasto desperdiciado y leads reales, una tabla de rendimiento de anuncios y un botón Approve Plan (datos de ejemplo)",
     },
     tags: ["Claude API", "Next.js", "Meta Ads API"],
     problemTypes: ["Lead & Sales", "Ops & Sync"],
@@ -124,18 +140,26 @@ export const projects: Project[] = [
         es: "El gasto de Meta Ads se sincroniza automáticamente y se cruza contra la propia clasificación de leads de Helix, así cada campaña lleva una cifra real de gasto en spam junto al costo por lead caliente — no solo CPL. Las decisiones de pausar y escalar se escriben de vuelta a Ads Manager, pero solo después de que un humano confirma la recomendación en la cola de revisión HITL.",
       },
       result: {
-        en: "The team stopped scaling campaigns that looked cheap on CPL but were quietly burning budget on spam traffic, and every pause/scale write-back to Ads Manager carries a human sign-off instead of running unattended.",
-        es: "El equipo dejó de escalar campañas que se veían baratas por CPL pero quemaban presupuesto en tráfico de spam en silencio, y cada escritura de pausar/escalar a Ads Manager lleva la firma de un humano en vez de ejecutarse sin supervisión.",
+        en: "The team stopped scaling campaigns that looked cheap on CPL but were quietly burning budget on spam traffic, and every pause or scale still waits for a person. Ask Helix draws the wasted spend as a chart — on the live demo, one campaign had put its whole $207.90 into spam leads — and will not pause it until you confirm.",
+        es: "El equipo dejó de escalar campañas que se veían baratas por CPL pero quemaban presupuesto en tráfico de spam en silencio, y cada pausa o escala sigue esperando a una persona. Ask Helix dibuja el gasto desperdiciado como gráfica — en la demo en vivo, una campaña había puesto sus $207.90 enteros en leads de spam — y no la pausa hasta que confirmas.",
       },
     },
-    demoHref: "https://helix-for-marketing.vercel.app",
+    demoHref: "https://helix-marketing-two.vercel.app",
     gallery: [
       {
         type: "image",
-        src: "helix-for-marketing-v2.png",
+        src: "helix-ask-marketing-waste.png",
         alt: {
-          en: "Helix for Marketing dashboard showing dollars blocked from spam spend, disposable/bot lead count, click-farm velocity, and current waste ratio against goal",
-          es: "Dashboard de Helix for Marketing mostrando dólares bloqueados de gasto en spam, conteo de leads desechables/bot, velocidad de granjas de clics, y el ratio de desperdicio actual contra la meta",
+          en: "Ask Helix on Marketing: a spend chart showing $207.90 wasted on spam leads, with pause still waiting for confirmation",
+          es: "Ask Helix en Marketing: gráfica de gasto con $207.90 desperdiciados en leads de spam, y la pausa todavía esperando confirmación",
+        },
+      },
+      {
+        type: "image",
+        src: "helix-for-marketing-desk.png",
+        alt: {
+          en: "Helix for Marketing Performance Engine: total ad spend, qualified leads, cost per qualified lead, and campaigns waiting for review",
+          es: "Performance Engine de Helix for Marketing: gasto total, leads calificados, costo por lead calificado y campañas esperando revisión",
         },
       },
       {
@@ -161,8 +185,8 @@ export const projects: Project[] = [
     },
     image: "helix-for-legal-banner.webp",
     imageAlt: {
-      en: "Helix Legal artwork: 'Screen every bid. Flag the risk.' with Bid Screener, Risk Flagger and Counsel Decides, beside a bid review table, risk flags and an Escalate to counsel button (sample data)",
-      es: "Arte de Helix Legal: 'Screen every bid. Flag the risk.' con Bid Screener, Risk Flagger y Counsel Decides, junto a una tabla de revisión de ofertas, banderas de riesgo y un botón para escalar al abogado (datos de ejemplo)",
+      en: "Helix Legal artwork: 'AI that reviews contracts and drafts your RFP responses.' with Review Contracts, Draft RFPs and You Approve, beside a vendor agreement with flagged clauses (liability cap, auto-renewal) and a draft that needs your OK (sample data)",
+      es: "Arte de Helix Legal: 'AI that reviews contracts and drafts your RFP responses.' con Review Contracts, Draft RFPs y You Approve, junto a un contrato con proveedor con cláusulas señaladas (límite de responsabilidad, renovación automática) y un borrador que necesita tu visto bueno (datos de ejemplo)",
     },
     tags: ["Claude API", "Next.js", "Document Analysis"],
     problemTypes: ["Knowledge & Search", "Data Extraction"],
@@ -176,15 +200,23 @@ export const projects: Project[] = [
         es: "Cada RFP se extrae y se califica contra las áreas de práctica declaradas de la firma y sus reglas de calificación, con los vacíos de cumplimiento y el riesgo de proveedor incumbente mostrados como marcas explícitas en vez de enterrados en un documento que nadie vuelve a leer. Un modelo de ganancia/pérdida desglosa el desempeño modelado por método (BEAR, SPI, otro) para que los socios vean dónde realmente está ganando el equipo.",
       },
       result: {
-        en: "Partners triage opportunities from a single match score instead of a stack of PDFs, and every RFP that reaches the review queue already carries its compliance gaps and win-likelihood attached.",
-        es: "Los socios priorizan oportunidades desde un único score de coincidencia en vez de una pila de PDFs, y cada RFP que llega a la cola de revisión ya trae consigo sus vacíos de cumplimiento y probabilidad de ganar.",
+        en: "Partners triage opportunities from a single match score instead of a stack of PDFs, and every RFP that reaches the review queue already carries its compliance gaps and win-likelihood attached. Ask Helix answers “what can I win this week?” with a calendar and a score ring, and names the main risk instead of hiding it.",
+        es: "Los socios priorizan oportunidades desde un único score de coincidencia en vez de una pila de PDFs, y cada RFP que llega a la cola de revisión ya trae consigo sus vacíos de cumplimiento y probabilidad de ganar. Ask Helix responde “¿qué puedo ganar esta semana?” con un calendario y un anillo de score, y nombra el riesgo principal en vez de esconderlo.",
       },
     },
-    demoHref: "https://helix-for-legal.vercel.app",
+    demoHref: "https://helix-legal.vercel.app",
     gallery: [
       {
         type: "image",
-        src: "helix-for-legal-v2.png",
+        src: "helix-ask-legal-rfps.png",
+        alt: {
+          en: "Ask Helix on Legal: a December calendar and a scored RFP with its main risk called out",
+          es: "Ask Helix en Legal: calendario de diciembre y una RFP con score y su riesgo principal señalado",
+        },
+      },
+      {
+        type: "image",
+        src: "helix-for-legal-desk.png",
         alt: {
           en: "Helix for Legal dashboard showing hot/warm/cold RFP share, matched opportunities with compliance gap flags, and a client qualification profile",
           es: "Dashboard de Helix for Legal mostrando el reparto de RFP calientes/tibias/frías, oportunidades emparejadas con marcas de vacíos de cumplimiento, y un perfil de calificación de cliente",
@@ -213,8 +245,8 @@ export const projects: Project[] = [
     },
     image: "helix-for-inbox-banner.webp",
     imageAlt: {
-      en: "Helix Inbox artwork: 'All your conversations. In one place.' with Unified Inbox, Manage Conversations and Respond Faster, beside a conversation list and a chat thread",
-      es: "Arte de Helix Inbox: 'All your conversations. In one place.' con Unified Inbox, Manage Conversations y Respond Faster, junto a una lista de conversaciones y un hilo de chat",
+      en: "Helix Inbox artwork: 'AI that sorts your inbox and drafts the replies.' with Sort Emails, Draft Replies and You Approve, beside an inbox list and a drafted reply with an Approve button (sample data)",
+      es: "Arte de Helix Inbox: 'AI that sorts your inbox and drafts the replies.' con Sort Emails, Draft Replies y You Approve, junto a una lista de correos y una respuesta redactada con un botón Approve (datos de ejemplo)",
     },
     tags: ["Claude API", "Next.js", "Multi-Agent"],
     problemTypes: ["Ops & Sync", "Lead & Sales"],
@@ -228,15 +260,31 @@ export const projects: Project[] = [
         es: "Cada hilo entrante se califica por urgencia e intención, y luego se enruta a abierto, en revisión, urgente o bloqueado — nunca se descarta en silencio. Los hilos rutinarios reciben una respuesta redactada por IA que la asistente puede aprobar en segundos; todo lo ambiguo cae en la cola HITL en vez de enviarse automáticamente.",
       },
       result: {
-        en: "The assistant opens a ranked queue instead of a raw inbox, spam is pre-filtered before it's ever seen, and every AI-drafted reply is a starting point to approve or edit — never sent without a human in the loop.",
-        es: "La asistente abre una cola priorizada en vez de un inbox crudo, el spam se filtra antes de siquiera verse, y cada respuesta redactada por IA es un punto de partida para aprobar o editar — nunca se envía sin un humano en el proceso.",
+        en: "The assistant opens a ranked queue instead of a raw inbox, spam is pre-filtered before it's ever seen, and every AI-drafted reply is a starting point to approve or edit — never sent without a human in the loop. Ask Helix opens on a digest of what is urgent, then drafts the replies that can be written and leaves the rest for you.",
+        es: "La asistente abre una cola priorizada en vez de un inbox crudo, el spam se filtra antes de siquiera verse, y cada respuesta redactada por IA es un punto de partida para aprobar o editar — nunca se envía sin un humano en el proceso. Ask Helix abre con un resumen de lo urgente, luego redacta las respuestas que sí puede escribir y deja el resto para ti.",
       },
     },
-    demoHref: "https://helix-for-inbox.vercel.app",
+    demoHref: "https://helix-inbox-theta.vercel.app",
     gallery: [
       {
         type: "image",
-        src: "helix-for-inbox-v2.png",
+        src: "helix-ask-inbox-digest.png",
+        alt: {
+          en: "Ask Helix on Inbox: today's digest with open, urgent, to-review, and needs-a-reply counts",
+          es: "Ask Helix en Inbox: el resumen de hoy con conteos de abiertos, urgentes, por revisar y que necesitan respuesta",
+        },
+      },
+      {
+        type: "image",
+        src: "helix-ask-inbox-replies.png",
+        alt: {
+          en: "Ask Helix on Inbox: drafted replies grouped for approval, with the ones it could not draft left for a person",
+          es: "Ask Helix en Inbox: respuestas en borrador agrupadas para aprobación, y las que no pudo redactar dejadas para una persona",
+        },
+      },
+      {
+        type: "image",
+        src: "helix-for-inbox-desk.png",
         alt: {
           en: "Helix for Inbox triage dashboard showing open, needs-review, urgent, and blocked thread counts, a ranked queue, and an AI-drafted reply panel",
           es: "Dashboard de triaje de Helix for Inbox mostrando conteos de hilos abiertos, en revisión, urgentes y bloqueados, una cola priorizada y un panel de respuesta redactada por IA",
@@ -265,8 +313,8 @@ export const projects: Project[] = [
     },
     image: "helix-for-commerce-banner.webp",
     imageAlt: {
-      en: "Helix Commerce artwork: 'Catch fraud. Draft the restock.' with Fraud Catcher, Restock Drafter and You Approve, beside an orders table and a restock draft with an Approve button (sample data)",
-      es: "Arte de Helix Commerce: 'Catch fraud. Draft the restock.' con Fraud Catcher, Restock Drafter y You Approve, junto a una tabla de pedidos y un borrador de reposición con un botón Approve (datos de ejemplo)",
+      en: "Helix Commerce artwork: 'AI that watches stock and flags risky orders.' with Inventory Alerts, Purchase Order Drafts and You Decide, beside a dashboard with total inventory, pending orders, risk alerts, a stock levels chart and a risky orders list (sample data)",
+      es: "Arte de Helix Commerce: 'AI that watches stock and flags risky orders.' con Inventory Alerts, Purchase Order Drafts y You Decide, junto a un dashboard con inventario total, pedidos pendientes, alertas de riesgo, un gráfico de niveles de stock y una lista de pedidos riesgosos (datos de ejemplo)",
     },
     tags: ["Claude API", "Next.js", "Shopify"],
     problemTypes: ["Ops & Sync", "Data Extraction"],
@@ -280,15 +328,23 @@ export const projects: Project[] = [
         es: "Cada orden se califica al ingresar usando señales de riesgo determinísticas (comprador primerizo más alto valor, discrepancia entre nombre de facturación/envío, dirección incompleta, pago pendiente) con un paso opcional de Claude para matices — nunca al revés. Las órdenes de riesgo alto y crítico se enrutan a un panel de revisión humana con el razonamiento exacto mostrado, y el inventario se predice contra la velocidad de ventas para que los reabastecimientos ocurran antes de un quiebre de stock, no después.",
       },
       result: {
-        en: "No order above the risk threshold ships without a human decision, every flagged order shows the specific signals that triggered it instead of an opaque score, and the reorder queue surfaces stockouts with enough lead time to act.",
-        es: "Ninguna orden por encima del umbral de riesgo se despacha sin una decisión humana, cada orden marcada muestra las señales específicas que la activaron en vez de un score opaco, y la cola de reabastecimiento muestra los quiebres de stock con suficiente tiempo de anticipación para actuar.",
+        en: "No order above the risk threshold ships without a human decision, every flagged order shows the specific signals that triggered it instead of an opaque score, and the reorder queue surfaces stockouts with enough lead time to act. Ask Helix draws stock gauges for what is running out and will not place a reorder until you confirm.",
+        es: "Ninguna orden por encima del umbral de riesgo se despacha sin una decisión humana, cada orden marcada muestra las señales específicas que la activaron en vez de un score opaco, y la cola de reabastecimiento muestra los quiebres de stock con suficiente tiempo de anticipación para actuar. Ask Helix dibuja medidores de stock de lo que se está agotando y no hace el pedido hasta que confirmas.",
       },
     },
-    demoHref: "https://helix-for-commerce.vercel.app",
+    demoHref: "https://helixcommerce.vercel.app",
     gallery: [
       {
         type: "image",
-        src: "helix-for-commerce-v2.png",
+        src: "helix-ask-commerce-restock.png",
+        alt: {
+          en: "Ask Helix on Commerce: stock gauges for products that need restocking, with the reorder still waiting for confirmation",
+          es: "Ask Helix en Commerce: medidores de stock de productos por reponer, con el pedido todavía esperando confirmación",
+        },
+      },
+      {
+        type: "image",
+        src: "helix-for-commerce-desk.png",
         alt: {
           en: "Helix for Commerce dashboard showing a live orders stream with AI risk scores, an order fraud-review panel with cited reasoning, and inventory alerts",
           es: "Dashboard de Helix for Commerce mostrando un flujo de órdenes en vivo con scores de riesgo de IA, un panel de revisión de fraude con razonamiento citado, y alertas de inventario",
@@ -317,8 +373,8 @@ export const projects: Project[] = [
     },
     image: "helix-for-real-estate-banner.webp",
     imageAlt: {
-      en: "Helix Real Estate artwork: 'Match buyers. Draft the outreach.' with Buyer Matcher, Outreach Drafter and You Send, beside a buyers and properties view with a drafted message and an Approve button (sample data)",
-      es: "Arte de Helix Real Estate: 'Match buyers. Draft the outreach.' con Buyer Matcher, Outreach Drafter y You Send, junto a una vista de compradores y propiedades con un mensaje redactado y un botón Approve (datos de ejemplo)",
+      en: "Helix Real Estate artwork: 'AI that ranks buyers and plans showings. You approve every message.' with Hot Buyers, Showing Route and You Decide, beside a map of Saturday showings, a buyer match score and a Send confirmations button (sample data)",
+      es: "Arte de Helix Real Estate: 'AI that ranks buyers and plans showings. You approve every message.' con Hot Buyers, Showing Route y You Decide, junto a un mapa de las visitas del sábado, un puntaje de compatibilidad del comprador y un botón Send confirmations (datos de ejemplo)",
     },
     tags: ["Claude API","Next.js","Rules-based Scoring"],
     problemTypes: ["Lead & Sales","Ops & Sync"],
@@ -332,15 +388,23 @@ export const projects: Project[] = [
         es: "El emparejamiento comprador-propiedad corre sobre un score determinístico basado en reglas, así el número es explicable y repetible. Claude es opcional y solo redacta lenguaje encima: respuestas a preguntas como qué compradores encajan con una propiedad, y borradores de contacto para compradores fríos. Todo lo que cambia datos se convierte en una propuesta que espera el clic del agente, y el escritorio nunca adivina una tasa de comisión.",
       },
       result: {
-        en: "The desk surfaces hot buyers, buyers with no visit in 15 or more days, and visits waiting for feedback in one view, with every answer linked to the records behind it. The demo runs on 10 sample listings and 20 sample buyers and says so on screen.",
-        es: "El escritorio muestra en una sola vista los compradores calientes, los compradores sin visita en 15 días o más, y las visitas pendientes de retroalimentación, con cada respuesta enlazada a los registros que la respaldan. La demo corre con 10 propiedades y 20 compradores de ejemplo y lo dice en pantalla.",
+        en: "The desk surfaces hot buyers, buyers with no visit in 15 or more days, and visits waiting for feedback in one view, with every answer linked to the records behind it. Ask Helix plans Saturday showings as a timeline and says the order of visits is a sketch, not a street map.",
+        es: "El escritorio muestra en una sola vista los compradores calientes, los compradores sin visita en 15 días o más, y las visitas pendientes de retroalimentación, con cada respuesta enlazada a los registros que la respaldan. Ask Helix arma las visitas del sábado como una línea de tiempo y aclara que el orden es un esquema, no un mapa de calles.",
       },
     },
-    demoHref: "https://helix-for-real-estate.vercel.app",
+    demoHref: "https://helix-real-estate.vercel.app",
     gallery: [
       {
         type: "image",
-        src: "helix-for-real-estate-v3.png",
+        src: "helix-ask-real-estate-showings.png",
+        alt: {
+          en: "Ask Helix on Real Estate: Saturday showings laid out as a visit order, labeled as a sketch rather than a street map",
+          es: "Ask Helix en Real Estate: visitas del sábado en orden de recorrido, marcadas como esquema y no como mapa de calles",
+        },
+      },
+      {
+        type: "image",
+        src: "helix-for-real-estate-desk.png",
         alt: {
           en: "Helix for Real Estate dashboard showing active listing value, hot buyer share, buyers with no recent visit, and the Ask Helix assistant with a matching engine panel",
           es: "Dashboard de Helix for Real Estate mostrando valor de listados activos, porcentaje de compradores calientes, compradores sin visita reciente, y el asistente Ask Helix con un panel del motor de emparejamiento",
@@ -369,8 +433,8 @@ export const projects: Project[] = [
     },
     image: "helix-for-social-media-banner.webp",
     imageAlt: {
-      en: "Helix Social artwork: 'Plan the week. You press publish.' with Content Planner, Draft-Only and Approve to Post, beside a content calendar and a post preview with an Approve button (sample data)",
-      es: "Arte de Helix Social: 'Plan the week. You press publish.' con Content Planner, Draft-Only y Approve to Post, junto a un calendario de contenido y una vista previa con un botón Approve (datos de ejemplo)",
+      en: "Helix Social artwork: 'AI that plans and drafts your week of posts.' with Week Planner, Post Drafts and You Decide, beside a content calendar and an Approve week button (sample data)",
+      es: "Arte de Helix Social: 'AI that plans and drafts your week of posts.' con Week Planner, Post Drafts y You Decide, junto a un calendario de contenido y un botón Approve week (datos de ejemplo)",
     },
     tags: ["Claude API","Next.js","Human-in-the-loop"],
     problemTypes: ["Ops & Sync"],
@@ -384,15 +448,23 @@ export const projects: Project[] = [
         es: "Cada borrador recibe un score de preparación a partir de revisiones visibles (longitud, hashtags, llamado a la acción, voz de marca, brief visual), y el score aclara que mide forma, no alcance ni ingresos. Las publicaciones avanzan por un embudo de borrador, en revisión y aprobado, y una persona aprueba cada una. El escritorio dice con claridad que no hay ninguna red conectada, así que aprobar no publica nada.",
       },
       result: {
-        en: "One view shows what is in review, what is ready to approve, and the planned mix by channel and pillar, with every number sourced to the desk's own post data. The demo runs on a sample workspace and labels it as sample data.",
-        es: "Una sola vista muestra qué está en revisión, qué está listo para aprobar y la mezcla planificada por canal y pilar, con cada número respaldado por los datos de publicaciones del propio escritorio. La demo corre sobre un espacio de trabajo de ejemplo y lo etiqueta como datos de ejemplo.",
+        en: "One view shows what is in review, what is ready to approve, and the planned mix by channel and pillar, with every number sourced to the desk's own post data. Ask Helix lays the week out as a calendar and will not publish anything until you confirm. The demo runs on a sample workspace and labels it as sample data.",
+        es: "Una sola vista muestra qué está en revisión, qué está listo para aprobar y la mezcla planificada por canal y pilar, con cada número respaldado por los datos de publicaciones del propio escritorio. Ask Helix arma la semana como calendario y no publica nada hasta que confirmas. La demo corre sobre un espacio de trabajo de ejemplo y lo etiqueta como datos de ejemplo.",
       },
     },
-    demoHref: "https://helix-for-social-media.vercel.app",
+    demoHref: "https://helix-social.vercel.app",
     gallery: [
       {
         type: "image",
-        src: "helix-for-social-media-v2.png",
+        src: "helix-ask-social-week.png",
+        alt: {
+          en: "Ask Helix on Social: a seven-day content calendar with posts marked approved, needs review, draft, or changes requested",
+          es: "Ask Helix en Social: calendario de contenido de siete días con publicaciones marcadas como aprobadas, por revisar, borrador o con cambios pedidos",
+        },
+      },
+      {
+        type: "image",
+        src: "helix-for-social-desk.png",
         alt: {
           en: "Helix for Social Media content desk showing posts in review, ready to approve, an approval funnel, a readiness score, and the mix of posts by channel and content pillar",
           es: "Escritorio de contenido de Helix for Social Media mostrando publicaciones en revisión, listas para aprobar, un embudo de aprobación, un score de preparación, y la mezcla de publicaciones por canal y pilar de contenido",
@@ -421,8 +493,8 @@ export const projects: Project[] = [
     },
     image: "helix-for-data-banner.webp",
     imageAlt: {
-      en: "Helix Data artwork: 'Clean the sheet. See every change.' with Sheet Cleaner, Cell Diff and Original Untouched, beside a data processing flow (read, profile, map, verify, cell diff, you approve, export a new file), a data sheet and an auto versus human-review chart (sample data)",
-      es: "Arte de Helix Data: 'Clean the sheet. See every change.' con Sheet Cleaner, Cell Diff y Original Untouched, junto a un flujo de procesamiento (leer, perfilar, mapear, verificar, diff de celdas, tú apruebas, exportar un archivo nuevo), una hoja de datos y un gráfico de automático frente a revisión humana (datos de ejemplo)",
+      en: "Helix Data artwork: 'AI that cleans and dedupes your spreadsheets.' with Clean Data, Remove Duplicates and Get Insights, beside an upload panel, a data quality score of 92% and a cleaned preview table (sample data)",
+      es: "Arte de Helix Data: 'AI that cleans and dedupes your spreadsheets.' con Clean Data, Remove Duplicates y Get Insights, junto a un panel de carga, un puntaje de calidad de datos de 92% y una tabla de vista previa limpia (datos de ejemplo)",
     },
     tags: ["Next.js","TypeScript","Human-in-the-loop"],
     problemTypes: ["Data Extraction"],
@@ -436,15 +508,31 @@ export const projects: Project[] = [
         es: "El pipeline lee, perfila, mapea, verifica, construye un diff a nivel de celda, espera la aprobación de una persona y solo entonces exporta. Cada carga conserva un original inmutable y la limpieza escribe una copia. Reglas determinísticas aprueban automáticamente las celdas seguras; todo lo ambiguo va a la cola humana. La demo corre en un modo limitado que no llama a ningún modelo y responde preguntas citando celdas del escritorio.",
       },
       result: {
-        en: "On the sample file, 23 cells are auto-approved and 4 wait for a human, and the desk shows why each one waits. The original file is never touched, so every change can be traced and undone by going back to it.",
-        es: "En el archivo de ejemplo, 23 celdas se aprueban automáticamente y 4 esperan a un humano, y el escritorio muestra por qué espera cada una. El archivo original nunca se toca, así que cada cambio se puede rastrear y deshacer volviendo a él.",
+        en: "Ask Helix lists the cells still waiting — ambiguous dates it will not guess, and values that are not emails — and an export stays labeled as the original table until you confirm the clean one. The original file is never overwritten.",
+        es: "Ask Helix lista las celdas que siguen esperando — fechas ambiguas que no adivina, y valores que no son correos — y una exportación sigue etiquetada como la tabla original hasta que confirmas la limpia. El archivo original nunca se sobrescribe.",
       },
     },
-    demoHref: "https://helix-for-data.vercel.app",
+    demoHref: "https://helix-data.vercel.app",
     gallery: [
       {
         type: "image",
-        src: "helix-for-data-v2.png",
+        src: "helix-ask-data-review.png",
+        alt: {
+          en: "Ask Helix on Data: four cells waiting for review, including dates it refuses to guess",
+          es: "Ask Helix en Data: cuatro celdas esperando revisión, incluidas fechas que se niega a adivinar",
+        },
+      },
+      {
+        type: "image",
+        src: "helix-ask-data-csv.png",
+        alt: {
+          en: "Ask Helix on Data: CSV and spreadsheet downloads still marked as the original table because nothing has been confirmed",
+          es: "Ask Helix en Data: descargas CSV y de hoja de cálculo todavía marcadas como la tabla original porque nada se ha confirmado",
+        },
+      },
+      {
+        type: "image",
+        src: "helix-for-data-desk.png",
         alt: {
           en: "Helix for Data dashboard showing dataset count, cells waiting for human review, auto-approved cells, and a chart splitting auto-approved from human-review cells",
           es: "Dashboard de Helix for Data mostrando la cantidad de datasets, celdas esperando revisión humana, celdas aprobadas automáticamente, y un gráfico que separa las celdas aprobadas automáticamente de las de revisión humana",
@@ -453,8 +541,93 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "confidence-extraction",
+    slug: "helix-for-video",
     index: "09",
+    title: {
+      en: "Helix for Video",
+      es: "Helix for Video",
+    },
+    description: {
+      en: "A video desk that turns a long recording into short clips and waits. Ask Helix shows which clips are ready and which still need a person. Rendering starts only after you approve, and nothing is sent to Social until you confirm.",
+      es: "Un escritorio de video que convierte una grabación larga en clips cortos y espera. Ask Helix muestra qué clips están listos y cuáles todavía necesitan a una persona. El render empieza solo después de que apruebas, y nada se envía a Social hasta que confirmas.",
+    },
+    image: "helix-for-video-banner.jpg",
+    imageAlt: {
+      en: "Helix Video artwork: 'AI that turns long videos into short clips.' with Find Highlights, Create Clips and You Decide, beside a video studio, a list of generated clips and a Download Clips button (sample data)",
+      es: "Arte de Helix Video: 'AI that turns long videos into short clips.' con Find Highlights, Create Clips y You Decide, junto a un estudio de video, una lista de clips generados y un botón Download Clips (datos de ejemplo)",
+    },
+    tags: ["Next.js", "Human-in-the-loop"],
+    problemTypes: ["Ops & Sync"],
+    caseStudy: {
+      problem: {
+        en: "A long webinar sits uncut because turning it into posts means someone has to watch it, pick the moments, and remember not to publish the rough cut.",
+        es: "Un webinar largo se queda sin cortar porque convertirlo en publicaciones implica que alguien lo vea, elija los momentos y recuerde no publicar el corte en bruto.",
+      },
+      approach: {
+        en: "Ask Helix lists the clips already on the desk, marks which ones are ready, and keeps the rest in review. Approving a clip is what starts rendering. Sending one to Social creates a draft, and the desk says plainly that nothing is published from here.",
+        es: "Ask Helix lista los clips que ya están en el escritorio, marca cuáles están listos y deja el resto en revisión. Aprobar un clip es lo que empieza el render. Enviar uno a Social crea un borrador, y el escritorio dice con claridad que desde aquí no se publica nada.",
+      },
+      result: {
+        en: "On the live demo, Ask Helix showed three clips from a sample webinar: one ready and two waiting. The next step is a confirm, not an automatic post.",
+        es: "En la demo en vivo, Ask Helix mostró tres clips de un webinar de ejemplo: uno listo y dos en espera. El siguiente paso es una confirmación, no una publicación automática.",
+      },
+    },
+    demoHref: "https://helix-video.vercel.app",
+    gallery: [
+      {
+        type: "image",
+        src: "helix-for-video-desk.png",
+        alt: {
+          en: "Helix for Video projects page: upload a long video, Helix proposes short clips, and a person approves each one before it is rendered",
+          es: "Página de proyectos de Helix for Video: sube un video largo, Helix propone clips cortos y una persona aprueba cada uno antes de renderizarlo",
+        },
+      },
+      {
+        type: "image",
+        src: "helix-ask-video-clips.png",
+        alt: {
+          en: "Ask Helix on Video: three vertical clips with ready and waiting-for-review labels",
+          es: "Ask Helix en Video: tres clips verticales con etiquetas de listo y esperando revisión",
+        },
+      },
+    ],
+  },
+  {
+    slug: "helix-hub",
+    index: "10",
+    title: {
+      en: "Helix Hub",
+      es: "Helix Hub",
+    },
+    description: {
+      en: "The front door of Helix. One morning briefing gathers what every desk found, a Needs-you list holds every approval in one place, and Ask Helix reads across the desks without changing anything. Nothing runs until a person approves it.",
+      es: "La puerta de entrada de Helix. Un resumen de la mañana reúne lo que encontró cada escritorio, una lista Needs you concentra todas las aprobaciones en un solo lugar, y Ask Helix lee a través de los escritorios sin cambiar nada. Nada se ejecuta hasta que una persona lo aprueba.",
+    },
+    image: "helix-hub-banner.webp",
+    imageAlt: {
+      en: "Helix Hub artwork: 'Every desk, one morning briefing.' with Morning Briefing, Needs You and You Approve, beside a good-morning briefing that lists what each desk is holding (leads, inbox, commerce, legal, social) and a Review all button (sample data)",
+      es: "Arte de Helix Hub: 'Every desk, one morning briefing.' con Morning Briefing, Needs You y You Approve, junto a un resumen de buenos días que lista lo que tiene cada escritorio (leads, inbox, commerce, legal, social) y un botón Review all (datos de ejemplo)",
+    },
+    tags: ["Next.js", "TypeScript", "Human-in-the-loop"],
+    problemTypes: ["Ops & Sync"],
+    caseStudy: {
+      problem: {
+        en: "Every desk has its own queue, so the person in charge has to open each app every morning just to find out what is waiting for them.",
+        es: "Cada escritorio tiene su propia cola, así que la persona a cargo tiene que abrir cada app cada mañana solo para saber qué la está esperando.",
+      },
+      approach: {
+        en: "Once a day the Hub asks each desk what it found and stores one briefing per organization per local day. Approvals from every desk land in one Needs-you list, and each one runs only after a person confirms it. Ask Helix in the Hub is read-only: it reports which desk owns a change instead of making the change.",
+        es: "Una vez al día el Hub le pregunta a cada escritorio qué encontró y guarda un resumen por organización y por día local. Las aprobaciones de todos los escritorios llegan a una sola lista Needs you, y cada una se ejecuta solo después de que una persona la confirma. Ask Helix en el Hub es de solo lectura: informa qué escritorio es dueño de un cambio en lugar de hacer el cambio.",
+      },
+      result: {
+        en: "One briefing and one approvals list replace a tour of every desk. Each item belongs to the desk that raised it, and an approval is recorded only when a person confirms it.",
+        es: "Un resumen y una lista de aprobaciones reemplazan un recorrido por cada escritorio. Cada elemento pertenece al escritorio que lo generó, y una aprobación se registra solo cuando una persona la confirma.",
+      },
+    },
+  },
+  {
+    slug: "confidence-extraction",
+    index: "11",
     title: {
       en: "Confidence-Scored Extraction Agent",
       es: "Agente de Extracción con Nivel de Confianza",
@@ -488,7 +661,7 @@ export const projects: Project[] = [
   },
   {
     slug: "rag-assistant",
-    index: "10",
+    index: "12",
     title: {
       en: "Internal Knowledge Assistant",
       es: "Asistente de Conocimiento Interno",
@@ -522,7 +695,7 @@ export const projects: Project[] = [
   },
   {
     slug: "sync-dashboard",
-    index: "11",
+    index: "13",
     title: {
       en: "Multi-System Sync Dashboard",
       es: "Dashboard de Sincronización Multi-Sistema",
@@ -668,7 +841,7 @@ export const projects: Project[] = [
   },
   {
     slug: "langgraph-rag",
-    index: "12",
+    index: "14",
     title: {
       en: "LangGraph RAG",
       es: "LangGraph RAG",
@@ -702,7 +875,7 @@ export const projects: Project[] = [
   },
   {
     slug: "multi-agent-research",
-    index: "13",
+    index: "15",
     title: {
       en: "Multi-Agent Research System",
       es: "Multi-Agent Research System",
@@ -736,7 +909,7 @@ export const projects: Project[] = [
   },
   {
     slug: "hermes-mini",
-    index: "14",
+    index: "16",
     title: {
       en: "Hermes Mini — Weekly Executive Report Agent",
       es: "Hermes Mini — Agente de Reporte Ejecutivo Semanal",
