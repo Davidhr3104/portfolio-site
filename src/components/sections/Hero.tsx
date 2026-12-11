@@ -1,11 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { Reveal } from "@/components/Reveal";
-import { RadialGlowButton } from "@/components/RadialGlowButton";
+import { AuroraRays } from "@/components/AuroraRays";
+import { EvidenceDemo } from "@/components/EvidenceDemo";
 import { useLocale } from "@/components/LocaleProvider";
+import { stackCategories } from "@/data/stack";
 
 type Intent = "hiring" | "partnership" | null;
+
+const marqueeItems = stackCategories.flatMap((c) => c.items).filter((i) => i.icon);
 
 export function Hero() {
   const { t } = useLocale();
@@ -26,24 +30,42 @@ export function Hero() {
 
   return (
     <section id="top" className="relative overflow-hidden">
-      <div className="relative mx-auto max-w-5xl px-6 pt-44 pb-32 sm:pt-56 sm:pb-40 lg:pb-48">
+      <AuroraRays />
+      <div data-hero-stage className="relative mx-auto flex max-w-4xl origin-top flex-col items-center px-6 pt-40 pb-20 text-center sm:pt-52 sm:pb-28">
         <Reveal>
-          <div className="relative">
-            <h1 className="font-serif text-[clamp(2.75rem,9vw,6.5rem)] leading-[1.02] tracking-tight text-foreground">
-              David Herrera
-            </h1>
-          </div>
+          <span className="section-eyebrow text-aurora">{t.hero.role} · David Herrera</span>
         </Reveal>
-        <Reveal delay={120}>
-          <p className="mt-5 font-serif italic text-2xl sm:text-3xl text-accent">
-            {t.hero.role}
+        <Reveal delay={100}>
+          <h1 className="mt-5 text-[clamp(2.5rem,7vw,5rem)] font-semibold leading-[1.05] tracking-tight text-foreground">
+            {/* word-by-word rise from behind a mask; pure CSS, so it also plays without JS and is
+                skipped with reduced motion (globals.css .rise-word) */}
+            {t.hero.headlineStart.split(" ").map((word, i) => (
+              <Fragment key={`${word}-${i}`}>
+                <span className="rise-mask">
+                  <span className="rise-word" style={{ animationDelay: `${150 + i * 70}ms` }}>
+                    {word}
+                  </span>
+                </span>{" "}
+              </Fragment>
+            ))}
+            <span className="rise-mask">
+              <span
+                className="rise-word"
+                style={{ animationDelay: `${150 + t.hero.headlineStart.split(" ").length * 70}ms` }}
+              >
+                <span className="text-aurora">{t.hero.headlineAccent}</span>
+                {t.hero.headlineEnd}
+              </span>
+            </span>
+          </h1>
+        </Reveal>
+        <Reveal delay={200}>
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+            {t.hero.subhead} <span className="text-foreground/70">{t.hero.audience}</span>
           </p>
         </Reveal>
-        <Reveal delay={240}>
-          <p className="mt-10 max-w-xl font-sans text-lg sm:text-xl leading-relaxed text-foreground/80">
-            {t.hero.pitch} <span className="text-muted">{t.hero.audience}</span>
-          </p>
-          <div className="mt-6 flex flex-wrap items-center gap-3">
+        <Reveal delay={300}>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
               onClick={() => toggle("hiring")}
@@ -61,25 +83,48 @@ export function Hero() {
               {t.hero.pillPartnership}
             </button>
           </div>
-          {subtext && (
-            <p className="mt-3 font-sans text-sm text-muted">{subtext}</p>
-          )}
+          {subtext && <p className="mt-3 text-sm text-muted">{subtext}</p>}
         </Reveal>
         <Reveal delay={400}>
-          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <RadialGlowButton href={ctaHref}>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+            <a href={ctaHref} data-magnetic className="btn-primary px-6 py-3">
               {ctaLabel}
               <span aria-hidden="true">↓</span>
-            </RadialGlowButton>
+            </a>
             <div className="inline-flex items-center gap-2.5">
               <span className="relative flex h-2 w-2" aria-hidden="true">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
               </span>
-              <span className="font-sans text-sm text-muted">{t.hero.availability}</span>
+              <span className="text-sm text-muted">{t.hero.availability}</span>
             </div>
           </div>
         </Reveal>
+      </div>
+
+      <div className="relative mx-auto max-w-4xl px-6 pb-20">
+        <Reveal delay={500}>
+          <EvidenceDemo />
+        </Reveal>
+      </div>
+
+      <div className="relative border-y border-border/60 bg-wash/50 py-6">
+        <div className="marquee-mask-x overflow-hidden" aria-hidden="true">
+          <div className="marquee-track-x flex w-max items-center gap-10 pr-10">
+            {[...marqueeItems, ...marqueeItems].map((item, i) => (
+              <span key={`${item.label}-${i}`} className="inline-flex items-center gap-2 text-sm text-muted">
+                {item.icon && (
+                  <item.icon
+                    size={18}
+                    className="shrink-0 text-foreground/50"
+                    style={item.color ? { color: item.color } : undefined}
+                  />
+                )}
+                {item.label}
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

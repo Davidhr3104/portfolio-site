@@ -31,20 +31,21 @@ export function About() {
       id="about"
       className="relative overflow-hidden border-t border-border bg-wash/55 backdrop-blur-[1px]"
     >
-      <div className="relative mx-auto max-w-5xl px-6 py-32 sm:py-40 lg:py-48">
+      <div className="relative mx-auto max-w-5xl px-6 py-24 sm:py-32">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-[200px_1fr] md:gap-16">
           <Reveal>
-            <h2 className="font-serif text-3xl leading-tight text-foreground sm:text-4xl">
+            <span className="section-eyebrow text-aurora">{t.about.whatIDo}</span>
+            <h2 data-reveal-title className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
               {t.about.label}
             </h2>
           </Reveal>
           <div>
             <Reveal>
-              <p className={labelClass}>{t.about.whatIDo}</p>
+              <span className="sr-only">{t.about.whatIDo}</span>
             </Reveal>
             <div className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-2">
               {focus.map((item, i) => (
-                <Reveal key={item.title} delay={60 + i * 80}>
+                <Reveal key={item.title} delay={60 + i * 80} className="glow-card p-6">
                   <item.icon aria-hidden="true" size={20} className="text-accent" />
                   <h3 className="mt-3 font-sans text-base font-medium text-foreground">
                     {item.title}
@@ -56,7 +57,7 @@ export function About() {
               ))}
             </div>
 
-            <div className="mt-12 max-w-2xl border-t border-border pt-10">
+            <div className="glow-card mt-10 max-w-2xl p-6 sm:p-8">
               <Reveal delay={220}>
                 <p className={labelClass}>{t.about.howIGotHere}</p>
               </Reveal>
@@ -92,7 +93,7 @@ export function About() {
                   <p className={labelClass}>{t.about.whyItMatters}</p>
                 </Reveal>
                 <Reveal delay={260 + stages.length * 80 + 40}>
-                  <p className="mt-3 font-serif text-xl leading-relaxed text-foreground/90 italic">
+                  <p className="mt-3 text-lg leading-relaxed text-foreground/90">
                     {t.about.quote}
                   </p>
                 </Reveal>
@@ -108,6 +109,7 @@ export function About() {
                   <Reveal
                     key={pillar.title}
                     delay={260 + stages.length * 80 + 120 + i * 60}
+                    className="glow-card p-5"
                   >
                     <pillar.icon
                       aria-hidden="true"

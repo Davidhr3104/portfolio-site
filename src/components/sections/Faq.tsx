@@ -13,7 +13,7 @@ export function Faq() {
     <section id="faq" className="relative overflow-hidden border-t border-border">
       <div className="relative mx-auto max-w-3xl px-6 py-24 sm:py-32 lg:py-36">
         <Reveal>
-          <h2 className="font-serif text-3xl leading-tight text-foreground sm:text-4xl">
+          <h2 data-reveal-title className="text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl">
             {t.faq.label}
           </h2>
         </Reveal>

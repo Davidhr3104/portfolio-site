@@ -1,25 +1,19 @@
+import { ScrollMotion } from "@/components/ScrollMotion";
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Fraunces, Outfit } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { ScheduleProvider } from "@/components/ScheduleProvider";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { LocaleProvider } from "@/components/LocaleProvider";
-import { LightLines } from "@/components/LightLines";
 import { BackToTop } from "@/components/BackToTop";
+import { World3D } from "@/components/world/World3D";
 import { StructuredData } from "@/components/StructuredData";
 import { SITE_URL } from "@/lib/site-config";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-display",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const outfit = Outfit({
+const inter = Inter({
   variable: "--font-body",
   subsets: ["latin"],
 });
@@ -66,8 +60,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#14171c",
-  colorScheme: "dark light",
+  themeColor: "#05060b",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -78,19 +72,20 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${outfit.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${inter.variable} ${fraunces.variable} h-full antialiased`}
     >
       <body
         suppressHydrationWarning
         className="min-h-full flex flex-col bg-background text-foreground font-sans"
       >
-        <LightLines />
-        <StructuredData />
+                <StructuredData />
         <ThemeProvider>
           <LocaleProvider>
             <ScheduleProvider>
+              <World3D />
+              <ScrollMotion />
               <Nav />
-              <main className="flex-1">{children}</main>
+              <main className="relative z-10 flex-1">{children}</main>
               <Footer />
               <BackToTop />
             </ScheduleProvider>

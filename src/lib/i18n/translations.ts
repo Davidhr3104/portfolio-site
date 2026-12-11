@@ -10,8 +10,12 @@ export type Dictionary = {
     toDarkMode: string;
   };
   hero: {
+    headlineStart: string;
+    headlineAccent: string;
+    headlineEnd: string;
     role: string;
     pitch: string;
+    subhead: string;
     audience: string;
     pillHiring: string;
     pillPartnership: string;
@@ -41,6 +45,7 @@ export type Dictionary = {
   };
   projects: {
     label: string;
+    headline: string;
     filterAll: string;
     problemTypeLabels: Record<string, string>;
     prevAria: string;
@@ -58,7 +63,19 @@ export type Dictionary = {
     goToMediaAria: (position: number) => string;
     sections: { problem: string; approach: string; result: string };
     carouselAria: string;
+    helixLabel: string;
+    helixVideoCaption: string;
+    helixVideoAria: string;
+    helixFilter: string;
+    helixTitle: string;
+    helixBody: string;
+    moreProjects: string;
     positionAnnouncement: (title: string, index: number, total: number) => string;
+  };
+  automations: {
+    label: string;
+    headline: string;
+    description: string;
   };
   impact: {
     label: string;
@@ -132,7 +149,12 @@ export const en: Dictionary = {
     toDarkMode: "Switch to dark mode",
   },
   hero: {
+    headlineStart: "I build AI agents you can actually",
+    headlineAccent: "audit",
+    headlineEnd: ".",
     role: "AI Systems Architect",
+    subhead:
+      "Evidence-backed extraction, automated systems, and full-stack products engineered for trust, not demos.",
     pitch:
       "I build AI agents you can actually audit: evidence-backed extraction, automated systems, and full-stack products engineered for trust, not demos.",
     audience:
@@ -208,6 +230,7 @@ export const en: Dictionary = {
   },
   projects: {
     label: "Selected Work",
+    headline: "AI agents, built to be trusted.",
     filterAll: "All",
     problemTypeLabels: {
       "Data Extraction": "Data Extraction",
@@ -230,7 +253,19 @@ export const en: Dictionary = {
     goToMediaAria: (position) => `Go to media ${position}`,
     sections: { problem: "Problem", approach: "Approach", result: "Result" },
     carouselAria: "Selected work carousel",
+    helixLabel: "Flagship",
+    helixVideoCaption: "Helix in 60 seconds",
+    helixVideoAria: "Helix presentation video, 60 seconds",
+    helixFilter: "Helix AI Agents",
+    helixTitle: "Helix: one engine, nine desks",
+    helixBody: "A family of AI agent desks built on the same pipeline: extract with evidence, cite or mark unverified, score, and hand risky calls to a person. Each desk is a live demo.",
+    moreProjects: "More projects",
     positionAnnouncement: (title, index, total) => `${title}, project ${index} of ${total}`,
+  },
+  automations: {
+    label: "Automations",
+    headline: "Workflows that show their work.",
+    description: "My automations follow the same rule as my agents: code decides, AI advises, a person approves the risky step, and every run leaves a record.",
   },
   impact: {
     label: "Impact",
@@ -374,7 +409,12 @@ export const es: Dictionary = {
     toDarkMode: "Cambiar a modo oscuro",
   },
   hero: {
+    headlineStart: "Construyo agentes de IA que realmente puedes",
+    headlineAccent: "auditar",
+    headlineEnd: ".",
     role: "Arquitecto de Sistemas de IA",
+    subhead:
+      "Extracción respaldada por evidencia, sistemas automatizados y productos full-stack diseñados para generar confianza, no solo demos.",
     pitch:
       "Construyo agentes de IA que realmente puedes auditar: extracción respaldada por evidencia, sistemas automatizados y productos full-stack diseñados para generar confianza, no solo demos.",
     audience:
@@ -450,6 +490,7 @@ export const es: Dictionary = {
   },
   projects: {
     label: "Trabajo Seleccionado",
+    headline: "Agentes de IA, hechos para confiar en ellos.",
     filterAll: "Todos",
     problemTypeLabels: {
       "Data Extraction": "Extracción de Datos",
@@ -472,7 +513,19 @@ export const es: Dictionary = {
     goToMediaAria: (position) => `Ir al contenido ${position}`,
     sections: { problem: "Problema", approach: "Enfoque", result: "Resultado" },
     carouselAria: "Carrusel de trabajo seleccionado",
+    helixLabel: "Proyecto estrella",
+    helixVideoCaption: "Helix en 60 segundos",
+    helixVideoAria: "Video de presentación de Helix, 60 segundos",
+    helixFilter: "Agentes de IA Helix",
+    helixTitle: "Helix: un motor, nueve escritorios",
+    helixBody: "Una familia de escritorios de agentes de IA sobre el mismo pipeline: extraer con evidencia, citar o marcar como no verificado, puntuar y pasar las decisiones de riesgo a una persona. Cada escritorio es una demo en vivo.",
+    moreProjects: "Más proyectos",
     positionAnnouncement: (title, index, total) => `${title}, proyecto ${index} de ${total}`,
+  },
+  automations: {
+    label: "Automatizaciones",
+    headline: "Flujos que muestran su trabajo.",
+    description: "Mis automatizaciones siguen la misma regla que mis agentes: el código decide, la IA aconseja, una persona aprueba el paso riesgoso y cada ejecución deja un registro.",
   },
   impact: {
     label: "Impacto",

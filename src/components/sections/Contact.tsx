@@ -13,7 +13,7 @@ import { useLocale } from "@/components/LocaleProvider";
 const UPWORK_URL = "https://www.upwork.com/freelancers/~01cbe720b774ffd4c6";
 const GITHUB_URL = "https://github.com/Davidhr3104";
 const LINKEDIN_URL = "https://www.linkedin.com/in/david-herrera-tech-ea/";
-const EMAIL = "andreshr4578@gmail.com";
+export const EMAIL = "andreshr4578@gmail.com";
 
 const iconBadgeClass =
   "contact-icon flex h-full w-full items-center justify-center rounded-full border border-muted bg-surface text-foreground/80 outline-hidden transition-colors duration-200 hover:border-accent hover:text-accent focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
@@ -23,7 +23,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="relative overflow-hidden border-t border-border">
-      <div className="relative mx-auto max-w-5xl px-6 py-32 sm:py-40 lg:py-48">
+      <div className="relative mx-auto max-w-5xl px-6 py-24 sm:py-32">
         <Reveal>
           <SectionLabel>{t.contact.label}</SectionLabel>
         </Reveal>
