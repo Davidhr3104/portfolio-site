@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { Reveal } from "@/components/Reveal";
 import { AuroraRays } from "@/components/AuroraRays";
 import { EvidenceDemo } from "@/components/EvidenceDemo";
@@ -31,14 +31,32 @@ export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden">
       <AuroraRays />
-      <div className="relative mx-auto flex max-w-4xl flex-col items-center px-6 pt-40 pb-20 text-center sm:pt-52 sm:pb-28">
+      <div data-hero-stage className="relative mx-auto flex max-w-4xl origin-top flex-col items-center px-6 pt-40 pb-20 text-center sm:pt-52 sm:pb-28">
         <Reveal>
           <span className="section-eyebrow text-aurora">{t.hero.role} · David Herrera</span>
         </Reveal>
         <Reveal delay={100}>
           <h1 className="mt-5 text-[clamp(2.5rem,7vw,5rem)] font-semibold leading-[1.05] tracking-tight text-foreground">
-            {t.hero.headlineStart} <span className="text-aurora">{t.hero.headlineAccent}</span>
-            {t.hero.headlineEnd}
+            {/* word-by-word rise from behind a mask; pure CSS, so it also plays without JS and is
+                skipped with reduced motion (globals.css .rise-word) */}
+            {t.hero.headlineStart.split(" ").map((word, i) => (
+              <Fragment key={`${word}-${i}`}>
+                <span className="rise-mask">
+                  <span className="rise-word" style={{ animationDelay: `${150 + i * 70}ms` }}>
+                    {word}
+                  </span>
+                </span>{" "}
+              </Fragment>
+            ))}
+            <span className="rise-mask">
+              <span
+                className="rise-word"
+                style={{ animationDelay: `${150 + t.hero.headlineStart.split(" ").length * 70}ms` }}
+              >
+                <span className="text-aurora">{t.hero.headlineAccent}</span>
+                {t.hero.headlineEnd}
+              </span>
+            </span>
           </h1>
         </Reveal>
         <Reveal delay={200}>
@@ -69,7 +87,7 @@ export function Hero() {
         </Reveal>
         <Reveal delay={400}>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-            <a href={ctaHref} className="btn-primary px-6 py-3">
+            <a href={ctaHref} data-magnetic className="btn-primary px-6 py-3">
               {ctaLabel}
               <span aria-hidden="true">↓</span>
             </a>

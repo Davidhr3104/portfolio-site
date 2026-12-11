@@ -49,6 +49,7 @@ export function World3D() {
   // The camera flight is built from the home page sections, so other pages stay 2D.
   const onHome = usePathname() === "/";
   const [decision, setDecision] = useState<Decision | null>(null);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     if (!onHome) return;
@@ -73,20 +74,45 @@ export function World3D() {
     };
   }, [decision, onHome]);
 
-  if (!onHome || !decision || decision.mode === "fallback") return null;
-  const { mode } = decision;
+  if (!onHome) return null;
+  // Rendered on the server too: a CSS planet shows instantly and stays until the 3D scene has
+  // drawn its first frame. Without 3D (fallback) it simply stays as the static background.
+  const live = decision && decision.mode !== "fallback";
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
+      <div className={`planet-placeholder ${live && ready ? "planet-placeholder--gone" : ""}`} />
+      {live && (
+        <WorldLayer
+          mode={decision.mode as Exclude<WorldMode, "fallback">}
+          onReady={() => setReady(true)}
+          onError={(next) => setDecision(next)}
+        />
+      )}
+    </div>
+  );
+}
+
+function WorldLayer({
+  mode,
+  onReady,
+  onError,
+}: {
+  mode: Exclude<WorldMode, "fallback">;
+  onReady: () => void;
+  onError: (d: Decision) => void;
+}) {
+  return (
+    <>
       <SceneBoundary
         onError={(error) => {
           console.error("[world] the 3D scene crashed, falling back to the 2D aurora", error);
-          setDecision({ mode: "fallback", reason: "render-error" });
+          onError({ mode: "fallback", reason: "render-error" });
         }}
       >
-        <WorldScene mode={mode} onLost={() => setDecision({ mode: "fallback", reason: "context-lost" })} />
+        <WorldScene mode={mode} onReady={onReady} onLost={() => onError({ mode: "fallback", reason: "context-lost" })} />
       </SceneBoundary>
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(5,6,11,0.55)_0%,rgba(5,6,11,0.25)_70%)]" />
-    </div>
+    </>
   );
 }

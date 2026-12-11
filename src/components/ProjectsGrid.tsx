@@ -22,7 +22,7 @@ export function ProjectsGrid({ projects }: { projects: Item[] }) {
   const [activeFilter, setActiveFilter] = useState<Filter | null>(null);
   const [openSlug, setOpenSlug] = useState<string | null>(null);
 
-  // The Helix family is the 8 desks (slugs starting with helix-).
+  // The Helix family is the desks (slugs starting with helix-).
   const isHelix = (p: Item) => p.slug.startsWith("helix-");
   // Automation cases (n8n, Make, Zapier) are the ones that name a tool.
   const isAuto = (p: Item) => Boolean(p.tool);
@@ -34,7 +34,8 @@ export function ProjectsGrid({ projects }: { projects: Item[] }) {
         ? projects.filter(isAuto)
         : projects.filter((p) => p.problemTypes.includes(activeFilter));
   // With no filter, the Helix desks lead as one flagship block and the grid below holds the rest.
-  const isDesk = (p: Item) => p.slug.startsWith("helix-for-");
+  // The Hub is not a desk but it leads the same block: it is the front door of the family.
+  const isDesk = (p: Item) => p.slug.startsWith("helix-for-") || p.slug === "helix-hub";
   const desks = activeFilter ? [] : projects.filter(isDesk);
   // With no filter or the Automations filter, automations get their own grouped block.
   const autos = !activeFilter || activeFilter === "automations" ? projects.filter(isAuto) : [];
@@ -49,7 +50,7 @@ export function ProjectsGrid({ projects }: { projects: Item[] }) {
     <div role="region" aria-label={t.projects.carouselAria}>
       <div className="mx-auto max-w-2xl text-center">
         <span className="section-eyebrow text-aurora">{t.projects.label}</span>
-        <h2 className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
+        <h2 data-reveal-title className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
           {t.projects.headline}
         </h2>
       </div>
@@ -93,7 +94,7 @@ export function ProjectsGrid({ projects }: { projects: Item[] }) {
       </div>
 
       {desks.length > 0 && (
-        <section aria-labelledby="helix-flagship" className="glow-card mt-12 p-6 sm:p-8">
+        <section data-tilt-in aria-labelledby="helix-flagship" className="glow-card mt-12 origin-bottom p-6 sm:p-8">
           <div className="grid items-center gap-6 lg:grid-cols-[1fr_1.1fr] lg:gap-10">
             <div>
               <span className="section-eyebrow text-aurora">{t.projects.helixLabel}</span>
@@ -155,7 +156,7 @@ export function ProjectsGrid({ projects }: { projects: Item[] }) {
         <h3 className="mt-12 text-center text-sm uppercase tracking-[0.15em] text-muted">{t.projects.moreProjects}</h3>
       )}
 
-      <ul className={`${listed.length === 0 ? "hidden" : desks.length > 0 ? "mt-6" : "mt-12"} grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3`}>
+      <ul data-depth-grid className={`${listed.length === 0 ? "hidden" : desks.length > 0 ? "mt-6" : "mt-12"} grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3`}>
         {listed.map((project) => (
           <li key={project.slug}>
             <button

@@ -18,7 +18,7 @@ export function Impact() {
     >
       <div className="relative mx-auto max-w-5xl px-6 py-24 sm:py-32">
         <Reveal>
-          <h2 className="text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl">
+          <h2 data-reveal-title className="text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl">
             {t.impact.label}
           </h2>
         </Reveal>

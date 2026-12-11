@@ -5,7 +5,7 @@ export type WorldNode = { stop: number; position: Vec3; size: number; tone: 0 | 
 const MAX_LINK = 10;
 const LINKS_PER_NODE = 2;
 
-function mulberry32(seed: number) {
+export function mulberry32(seed: number) {
   let a = seed >>> 0;
   return () => {
     a = (a + 0x6d2b79f5) >>> 0;
@@ -14,6 +14,13 @@ function mulberry32(seed: number) {
     t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
+}
+
+/** Tone weights from the reference art: mostly blue (55%), some violet (30%), a few orange sparks (15%). */
+export function pickTone(r: number): 0 | 1 | 2 {
+  if (r < 0.55) return 0;
+  if (r < 0.85) return 1;
+  return 2;
 }
 
 const dist = (a: Vec3, b: Vec3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
@@ -42,7 +49,7 @@ export function buildNodes(waypoints: Waypoint[], perStop: number, seed: number)
         stop,
         position: [s * (8 + rand() * 9), base[1] + (rand() - 0.5) * 12, base[2] + (rand() - 0.5) * 16],
         size: 0.18 + rand() * 0.34,
-        tone: (Math.floor(rand() * 3) % 3) as 0 | 1 | 2,
+        tone: pickTone(rand()),
       });
     }
   });

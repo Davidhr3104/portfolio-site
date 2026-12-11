@@ -1,3 +1,4 @@
+import { ScrollMotion } from "@/components/ScrollMotion";
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
@@ -82,6 +83,7 @@ export default function RootLayout({
           <LocaleProvider>
             <ScheduleProvider>
               <World3D />
+              <ScrollMotion />
               <Nav />
               <main className="relative z-10 flex-1">{children}</main>
               <Footer />

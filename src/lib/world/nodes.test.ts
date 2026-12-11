@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildNodes } from "./nodes";
+import { pickTone, buildNodes } from "./nodes";
 import type { Waypoint } from "./scroll-path";
 
 const wps: Waypoint[] = [
@@ -43,5 +43,26 @@ describe("buildNodes lays out the agent network, one cluster per camera stop", (
   it("rejects nonsense input loudly instead of returning an empty world", () => {
     expect(() => buildNodes([], 5, 1)).toThrow(/waypoint/i);
     expect(() => buildNodes(wps, 0, 1)).toThrow(/perStop/i);
+  });
+});
+
+describe("node tones follow the reference: mostly blue, some violet, a few orange sparks", () => {
+  it("pickTone maps the random draw to weighted tones", () => {
+    expect(pickTone(0)).toBe(0);
+    expect(pickTone(0.54)).toBe(0);
+    expect(pickTone(0.6)).toBe(1);
+    expect(pickTone(0.9)).toBe(2);
+    expect(pickTone(0.999)).toBe(2);
+  });
+  it("orange stays a minority across a whole generated network", () => {
+    const { nodes } = buildNodes(
+      Array.from({ length: 9 }, (_, i) => ({ position: [0, 0, -i * 20] as [number, number, number], look: [0, 0, -i * 20 - 10] as [number, number, number] })),
+      14,
+      20261010,
+    );
+    const share = (t: number) => nodes.filter((n) => n.tone === t).length / nodes.length;
+    expect(share(0)).toBeGreaterThan(0.4);
+    expect(share(2)).toBeLessThan(0.25);
+    expect(share(2)).toBeGreaterThan(0);
   });
 });

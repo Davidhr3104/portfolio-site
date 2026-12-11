@@ -13,7 +13,7 @@ export function Tools() {
       <div className="relative mx-auto max-w-5xl px-6 py-24 sm:py-32 lg:py-36">
         <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-8">
           <Reveal>
-            <h2 className="text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl">
+            <h2 data-reveal-title className="text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl">
               {t.tools.label}
             </h2>
             <p className="mt-4 max-w-lg font-sans text-lg leading-relaxed text-foreground/80">

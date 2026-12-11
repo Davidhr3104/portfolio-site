@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import { AdditiveBlending, BufferAttribute, BufferGeometry, PerspectiveCamera, ShaderMaterial } from "three";
+import { applyQuietZone } from "./QuietZone";
 
 const vertex = /* glsl */ `
   attribute float aSize;
@@ -59,14 +60,14 @@ export function GlowPoints({ data, twinkle, soft, maxSize }: { data: GlowData; t
 
   const material = useMemo(
     () =>
-      new ShaderMaterial({
+      applyQuietZone(new ShaderMaterial({
         uniforms: { uTime: { value: 0 }, uScale: { value: 600 }, uTwinkle: { value: twinkle }, uMax: { value: maxSize }, uSoft: { value: soft } },
         vertexShader: vertex,
         fragmentShader: fragment,
         transparent: true,
         depthWrite: false,
         blending: AdditiveBlending,
-      }),
+      })),
     [twinkle, maxSize, soft],
   );
 

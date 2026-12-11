@@ -42,6 +42,7 @@ export function Nav() {
           <button
             type="button"
             onClick={openSchedule}
+            data-magnetic
             className="btn-primary hidden sm:inline-flex"
           >
             {t.nav.schedule}

@@ -35,7 +35,7 @@ export function About() {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-[200px_1fr] md:gap-16">
           <Reveal>
             <span className="section-eyebrow text-aurora">{t.about.whatIDo}</span>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            <h2 data-reveal-title className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
               {t.about.label}
             </h2>
           </Reveal>

@@ -1,10 +1,23 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { stepAt } from "@/lib/world/planet-keyframes";
 import { Reveal } from "@/components/Reveal";
 import { useLocale } from "@/components/LocaleProvider";
 
 const stepNumbers = ["01", "02", "03", "04", "05"];
+
+// Pin the section (sticky, scroll drives the steps) only on screens big enough to hold it, without reduced motion.
+const PIN_QUERY = "(min-width: 768px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)";
+function subscribePin(onChange: () => void) {
+  const mq = window.matchMedia(PIN_QUERY);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}
+const pinSnapshot = () => window.matchMedia(PIN_QUERY).matches;
+const pinServerSnapshot = () => false;
+/** Scroll per step while pinned, in viewport heights. */
+const VH_PER_STEP = 0.75;
 
 function Sparkle({
   className = "",
@@ -35,7 +48,9 @@ export function HowIWork() {
   const listRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const hoveringRef = useRef(false);
+  const progressRef = useRef<HTMLDivElement>(null);
   const [sparkleY, setSparkleY] = useState(0);
+  const pinned = useSyncExternalStore(subscribePin, pinSnapshot, pinServerSnapshot);
 
   // Keep the sparkle glued to the vertical center of whichever row is active.
   useEffect(() => {
@@ -52,7 +67,7 @@ export function HowIWork() {
   // per-frame handler.
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) return;
+    if (reduceMotion || pinned) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -73,7 +88,48 @@ export function HowIWork() {
 
     itemRefs.current.forEach((el) => el && observer.observe(el));
     return () => observer.disconnect();
-  }, [steps.length]);
+  }, [steps.length, pinned]);
+
+  // Pinned: the scroll inside the section picks the step and fills the progress line.
+  // A passive scroll listener, only attached while the section is near the screen.
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!pinned || !section) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const rect = section.getBoundingClientRect();
+      const range = section.offsetHeight - window.innerHeight;
+      const s = stepAt(range > 0 ? -rect.top / range : 0, steps.length);
+      if (progressRef.current) progressRef.current.style.transform = `scaleY(${s.overall})`;
+      if (!hoveringRef.current) setActive(s.index);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    const near = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        window.addEventListener("scroll", onScroll, { passive: true });
+        update();
+      } else {
+        window.removeEventListener("scroll", onScroll);
+      }
+    });
+    near.observe(section);
+    return () => {
+      near.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [pinned, steps.length]);
+
+  function scrollToStep(i: number) {
+    const section = sectionRef.current;
+    if (!pinned || !section) return;
+    const range = section.offsetHeight - window.innerHeight;
+    const top = section.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: top + ((i + 0.5) / steps.length) * range, behavior: "smooth" });
+  }
 
   function lockTo(i: number) {
     hoveringRef.current = true;
@@ -84,12 +140,18 @@ export function HowIWork() {
     <section
       id="process"
       ref={sectionRef}
-      className="relative overflow-hidden border-t border-border"
+      // overflow-clip (not hidden) so the sticky stage below still sticks
+      className="relative overflow-clip border-t border-border"
+      style={pinned ? { height: `${100 + steps.length * VH_PER_STEP * 100}vh` } : undefined}
     >
-      <div className="relative mx-auto max-w-5xl px-6 py-24 sm:py-32 lg:py-36">
+      <div
+        className={`relative mx-auto max-w-5xl px-6 ${
+          pinned ? "sticky top-0 flex h-screen flex-col justify-center pt-16" : "py-24 sm:py-32 lg:py-36"
+        }`}
+      >
         <h2 className="sr-only">{t.howIWork.label}</h2>
 
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:gap-10 lg:gap-16">
+        <div className="grid w-full grid-cols-1 gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:gap-10 lg:gap-16">
           <Reveal delay={60}>
             <p className="text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl">
               {t.howIWork.heading}
@@ -113,6 +175,14 @@ export function HowIWork() {
               }}
               className="relative border-l border-border pl-8 sm:pl-10"
             >
+              {pinned && (
+                <div
+                  ref={progressRef}
+                  aria-hidden="true"
+                  style={{ transform: "scaleY(0)" }}
+                  className="pointer-events-none absolute -left-[1.5px] top-0 h-full w-[2px] origin-top rounded-full shadow-[0_0_10px_rgba(120,130,255,0.7)] bg-gradient-to-b from-[#5b7cfa] via-[#a07cf0] to-[#f39a5b]"
+                />
+              )}
               <Sparkle
                 className="pointer-events-none absolute -left-[13px] h-6 w-6 -translate-y-1/2 transition-[top] duration-500 ease-out sm:-left-[15px] sm:h-7 sm:w-7"
                 style={{ top: sparkleY }}
@@ -128,6 +198,7 @@ export function HowIWork() {
                     }}
                     onMouseEnter={() => lockTo(i)}
                     onFocus={() => lockTo(i)}
+                    onClick={() => scrollToStep(i)}
                     aria-current={isActive}
                     className="block w-full border-t border-border py-5 text-left outline-hidden first:border-t-0 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
                   >
