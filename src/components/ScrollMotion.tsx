@@ -251,7 +251,7 @@ export function ScrollMotion() {
       <div
         ref={veil}
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 opacity-0 bg-[radial-gradient(ellipse_at_center,rgba(5,6,11,0.75)_0%,rgba(5,6,11,0.35)_75%)]"
+        className="world-fallback-only pointer-events-none fixed inset-0 z-0 opacity-0 bg-[radial-gradient(ellipse_at_center,rgba(5,6,11,0.75)_0%,rgba(5,6,11,0.35)_75%)]"
       />
       {/* a very faint light following the cursor, behind the content (mouse only, see the loop) */}
       <div

@@ -21,7 +21,7 @@ export function Projects() {
   return (
     <section
       id="projects"
-      className="relative overflow-hidden border-t border-border"
+      className="relative overflow-x-clip border-t border-border"
     >
       <div className="relative mx-auto max-w-6xl px-6 py-24 sm:py-32">
         {/* No <Reveal> here: its 15% intersection threshold can never be met by a

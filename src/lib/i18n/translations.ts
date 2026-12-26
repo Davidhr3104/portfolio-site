@@ -1,6 +1,21 @@
 export type Locale = "en" | "es";
 
 export type Dictionary = {
+  helix: {
+    steps: { eyebrow: string; title: string; body: string }[];
+    watch: string;
+    closeVideo: string;
+    skip: string;
+    talk: string;
+    hubCase: string;
+    flagship: string;
+    frontDoor: string;
+    does: string;
+    video: string;
+    cover: string;
+    viewAll: string;
+    leads: { example: string; tags: string[]; reasons: string[] };
+  };
   nav: {
     links: { about: string; projects: string; impact: string; contact: string };
     schedule: string;
@@ -140,6 +155,31 @@ export type Dictionary = {
 };
 
 export const en: Dictionary = {
+  helix: {
+    steps: [
+      { eyebrow: "What is Helix", title: "One engine, nine desks", body: "A family of AI agent desks built on the same pipeline. Helix Hub is the front door: it gathers what every desk found." },
+      { eyebrow: "Step 1 of 4", title: "Extract", body: "Each desk pulls the facts out of its own work: a lead, an RFP, an inbox, an order." },
+      { eyebrow: "Step 2 of 4", title: "Check", body: "Every value cites where it came from, or is marked unverified. Nothing is invented." },
+      { eyebrow: "Step 3 of 4", title: "Recommend", body: "Helix scores it and suggests the next step, with the reason in plain words." },
+      { eyebrow: "Step 4 of 4", title: "You approve", body: "Nothing risky runs until a person says yes. Every approval waits in one morning briefing." },
+    ],
+    watch: "Watch Helix in 60 seconds",
+    closeVideo: "Close video",
+    skip: "Skip to work",
+    talk: "Let's talk",
+    hubCase: "See Helix Hub",
+    flagship: "Flagship system",
+    frontDoor: "The front door",
+    does: "What Helix does",
+    video: "Video",
+    cover: "Cover",
+    viewAll: "View all",
+    leads: {
+      example: "example",
+      tags: ["Hot", "Warm", "Noise"],
+      reasons: ["Budget $85,000, wants to start this month", "Good fit, no timeline yet", "Trying to sell us a service"],
+    },
+  },
   nav: {
     links: { about: "About", projects: "Projects", impact: "Impact", contact: "Contact" },
     schedule: "Schedule",
@@ -400,6 +440,31 @@ export const en: Dictionary = {
 };
 
 export const es: Dictionary = {
+  helix: {
+    steps: [
+      { eyebrow: "Qué es Helix", title: "Un motor, nueve escritorios", body: "Una familia de escritorios con agentes de IA sobre el mismo pipeline. Helix Hub es la puerta de entrada: reúne lo que encontró cada escritorio." },
+      { eyebrow: "Paso 1 de 4", title: "Extrae", body: "Cada escritorio saca los datos de su propio trabajo: un lead, una solicitud de propuesta, un correo, un pedido." },
+      { eyebrow: "Paso 2 de 4", title: "Comprueba", body: "Cada dato cita de dónde salió, o queda marcado como sin verificar. No se inventa nada." },
+      { eyebrow: "Paso 3 de 4", title: "Recomienda", body: "Helix lo puntúa y sugiere el siguiente paso, con la razón en palabras claras." },
+      { eyebrow: "Paso 4 de 4", title: "Tú apruebas", body: "Nada con riesgo se ejecuta hasta que una persona dice que sí. Cada aprobación espera en un resumen diario." },
+    ],
+    watch: "Ver Helix en 60 segundos",
+    closeVideo: "Cerrar video",
+    skip: "Ir al trabajo",
+    talk: "Hablemos",
+    hubCase: "Ver Helix Hub",
+    flagship: "Sistema insignia",
+    frontDoor: "La puerta de entrada",
+    does: "Qué hace Helix",
+    video: "Video",
+    cover: "Portada",
+    viewAll: "Ver todos",
+    leads: {
+      example: "ejemplo",
+      tags: ["Caliente", "Tibio", "Ruido"],
+      reasons: ["Presupuesto de $85,000, quiere empezar este mes", "Buen perfil, sin fecha todavía", "Quiere vendernos un servicio"],
+    },
+  },
   nav: {
     links: { about: "Sobre mí", projects: "Proyectos", impact: "Impacto", contact: "Contacto" },
     schedule: "Agendar",

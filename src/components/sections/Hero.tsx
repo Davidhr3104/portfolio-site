@@ -4,6 +4,7 @@ import { Fragment, useState } from "react";
 import { Reveal } from "@/components/Reveal";
 import { AuroraRays } from "@/components/AuroraRays";
 import { EvidenceDemo } from "@/components/EvidenceDemo";
+import { HelixVideo } from "@/components/HelixVideo";
 import { useLocale } from "@/components/LocaleProvider";
 import { stackCategories } from "@/data/stack";
 
@@ -91,6 +92,7 @@ export function Hero() {
               {ctaLabel}
               <span aria-hidden="true">↓</span>
             </a>
+            <HelixVideo />
             <div className="inline-flex items-center gap-2.5">
               <span className="relative flex h-2 w-2" aria-hidden="true">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60" />
