@@ -6,6 +6,9 @@ import { ArrowUpRight } from "@phosphor-icons/react";
 import { PROBLEM_TYPES, type Project, type ProblemType } from "@/data/projects";
 import { CaseModal } from "@/components/CaseModal";
 import { AutomationsBlock } from "@/components/AutomationsBlock";
+import { HelixShowcase } from "@/components/HelixShowcase";
+import { useWorldLive } from "@/components/helix-world";
+import { HELIX_WORK_SLUGS } from "@/lib/world/helix-stage";
 import { AUTOMATION_TOOLS } from "@/data/automation-tools";
 import { useLocale } from "@/components/LocaleProvider";
 import { PROJECT_IMAGE_BLUR_DATA_URL } from "@/lib/image-placeholder";
@@ -22,6 +25,13 @@ export function ProjectsGrid({ projects }: { projects: Item[] }) {
   const [activeFilter, setActiveFilter] = useState<Filter | null>(null);
   const [openSlug, setOpenSlug] = useState<string | null>(null);
 
+  const live = useWorldLive();
+  // With the avatars running, the desks show one at a time, in the avatars' order.
+  const showcase = HELIX_WORK_SLUGS.flatMap((slug) => projects.find((p) => p.slug === slug) ?? []);
+  const viewAll = () => {
+    setActiveFilter("helix");
+    document.getElementById("projects")?.scrollIntoView();
+  };
   // The Helix family is the desks (slugs starting with helix-).
   const isHelix = (p: Item) => p.slug.startsWith("helix-");
   // Automation cases (n8n, Make, Zapier) are the ones that name a tool.
@@ -93,7 +103,9 @@ export function ProjectsGrid({ projects }: { projects: Item[] }) {
         ))}
       </div>
 
-      {desks.length > 0 && (
+      {desks.length > 0 && live && <HelixShowcase desks={showcase} onViewAll={viewAll} />}
+
+      {desks.length > 0 && !live && (
         <section data-tilt-in aria-labelledby="helix-flagship" className="glow-card mt-12 origin-bottom p-6 sm:p-8">
           <div className="grid items-center gap-6 lg:grid-cols-[1fr_1.1fr] lg:gap-10">
             <div>

@@ -41,6 +41,8 @@ export function ContactForm() {
         throw new Error(data.error || t.contactForm.genericError);
       }
       setStatus("success");
+      // the Helix avatars celebrate (components/world/HelixScene)
+      window.dispatchEvent(new Event("helix:message-sent"));
       setName("");
       setEmail("");
       setMessage("");

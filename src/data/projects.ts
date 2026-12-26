@@ -25,6 +25,8 @@ export type Project = {
   index: string;
   title: LocalizedText;
   description: LocalizedText;
+  /** One line for the Helix showcase: what the desk does about the problem. */
+  does?: LocalizedText;
   image: string;
   imageAlt: LocalizedText;
   tags: string[];
@@ -54,6 +56,10 @@ export const projects: Project[] = [
     description: {
       en: "Helix for Leads is an AI assistant for sales teams. It doesn't just store names in a CRM — it looks at each new lead and decides if it's a real opportunity or a waste of time, scores it hot/warm/noise with a plain-language reason, and routes the best ones to the right rep automatically.",
       es: "Helix for Leads es un asistente de IA para equipos de ventas. No solo guarda nombres en un CRM — evalúa cada lead nuevo y decide si es una oportunidad real o una pérdida de tiempo, lo califica como caliente/tibio/ruido con una razón en lenguaje claro, y enruta los mejores automáticamente al vendedor correcto.",
+    },
+    does: {
+      en: "Scores each new lead hot, warm or noise, and says why.",
+      es: "Califica cada lead nuevo como caliente, tibio o ruido, y dice por qué.",
     },
     image: "helix-for-leads-banner.webp",
     imageAlt: {
@@ -106,8 +112,8 @@ export const projects: Project[] = [
         type: "video",
         src: "helix-for-leads-v2.mp4",
         alt: {
-          en: "Walkthrough of Helix for Leads: scoring an inbound lead, the battle card it builds when a competitor is mentioned, and the CRM/Slack handoff",
-          es: "Recorrido de Helix for Leads: calificando un lead entrante, la battle card que arma cuando se menciona un competidor, y el envío a CRM/Slack",
+          en: "Walkthrough of Helix for Leads (2 minutes 30): lead scoring, inbox triage, follow-up sequences that stop when someone replies, and booking a meeting",
+          es: "Recorrido de Helix for Leads (2 minutos 30): calificación de leads, triaje de bandeja, secuencias de seguimiento que se detienen cuando alguien responde y reserva de reuniones",
         },
       },
     ],
@@ -122,6 +128,10 @@ export const projects: Project[] = [
     description: {
       en: "Ad spend dashboards show cost-per-lead. They don't show how much of that spend went to leads that were never going to buy. Helix for Marketing joins live Meta Ads spend against Helix's own lead-quality scores to surface the real hero metric: dollars burned on spam, not just clicks.",
       es: "Los dashboards de gasto publicitario muestran costo por lead. No muestran cuánto de ese gasto fue a leads que nunca iban a comprar. Helix for Marketing cruza el gasto en vivo de Meta Ads contra los propios scores de calidad de lead de Helix para mostrar la métrica hero real: dólares quemados en spam, no solo clics.",
+    },
+    does: {
+      en: "Joins ad spend with lead quality to show what went to spam. Pausing a campaign needs your OK.",
+      es: "Cruza el gasto en anuncios con la calidad de los leads para ver cuánto se fue en spam. Pausar una campaña necesita tu OK.",
     },
     image: "helix-for-marketing-banner.webp",
     imageAlt: {
@@ -183,6 +193,10 @@ export const projects: Project[] = [
       en: "Helix for Legal reads incoming RFPs and legal opportunities the way a partner would — matching them against the firm's actual practice areas, flagging compliance gaps and incumbent risk, and scoring fit instead of leaving associates to skim every solicitation by hand.",
       es: "Helix for Legal lee las RFP y oportunidades legales entrantes como lo haría un socio — comparándolas contra las áreas de práctica reales de la firma, marcando vacíos de cumplimiento y riesgo de incumbente, y calificando el ajuste en vez de dejar que los asociados revisen cada solicitud a mano.",
     },
+    does: {
+      en: "Matches each RFP to the firm's practice areas and flags compliance gaps.",
+      es: "Compara cada solicitud de propuesta con las áreas de la firma y marca los vacíos de cumplimiento.",
+    },
     image: "helix-for-legal-banner.webp",
     imageAlt: {
       en: "Helix Legal artwork: 'AI that reviews contracts and drafts your RFP responses.' with Review Contracts, Draft RFPs and You Approve, beside a vendor agreement with flagged clauses (liability cap, auto-renewal) and a draft that needs your OK (sample data)",
@@ -243,6 +257,10 @@ export const projects: Project[] = [
       en: "An executive assistant's inbox is a triage problem, not a to-do list. Helix for Inbox ranks incoming threads by urgency, drafts a response for the routine ones, and blocks anything that looks like spam — with a human-review queue for anything the model isn't confident about.",
       es: "El inbox de un asistente ejecutivo es un problema de triaje, no una lista de pendientes. Helix for Inbox ordena los hilos entrantes por urgencia, redacta una respuesta para los casos rutinarios y bloquea lo que parece spam — con una cola de revisión humana para todo lo que el modelo no tiene claro.",
     },
+    does: {
+      en: "Ranks threads by urgency and drafts replies. You approve before anything is sent.",
+      es: "Ordena los correos por urgencia y redacta respuestas. Tú apruebas antes de que salga nada.",
+    },
     image: "helix-for-inbox-banner.webp",
     imageAlt: {
       en: "Helix Inbox artwork: 'AI that sorts your inbox and drafts the replies.' with Sort Emails, Draft Replies and You Approve, beside an inbox list and a drafted reply with an Approve button (sample data)",
@@ -294,8 +312,8 @@ export const projects: Project[] = [
         type: "video",
         src: "helix-for-inbox-v2.mp4",
         alt: {
-          en: "Helix for Inbox, extended walkthrough (V2, 86 seconds)",
-          es: "Helix for Inbox, recorrido extendido (V2, 86 segundos)",
+          en: "Helix for Inbox walkthrough (2 minutes 36)",
+          es: "Recorrido de Helix for Inbox (2 minutos 36)",
         },
       },
     ],
@@ -310,6 +328,10 @@ export const projects: Project[] = [
     description: {
       en: "A commerce operations dashboard that scores every order for fraud risk with a cited reason, predicts stockouts before they happen, and keeps the humans in charge: no order gets auto-approved or auto-cancelled without a person clicking the button.",
       es: "Un dashboard de operaciones de comercio que califica cada orden por riesgo de fraude con una razón citada, predice quiebres de stock antes de que ocurran, y mantiene a los humanos al mando: ninguna orden se aprueba o cancela automáticamente sin que una persona presione el botón.",
+    },
+    does: {
+      en: "Scores each order for fraud risk with the reason, and warns before stock runs out.",
+      es: "Puntúa el riesgo de fraude de cada pedido con su razón, y avisa antes de que se agote el inventario.",
     },
     image: "helix-for-commerce-banner.webp",
     imageAlt: {
@@ -371,6 +393,10 @@ export const projects: Project[] = [
       en: "An agent deal desk that matches every buyer to the right listing with a transparent score, flags the buyers who went cold, and drafts the follow-up. Helix proposes, the agent approves: nothing is published or sent without a click.",
       es: "Un escritorio de operaciones para agentes inmobiliarios que empareja cada comprador con la propiedad correcta con un score transparente, marca a los compradores que se enfriaron y redacta el seguimiento. Helix propone, el agente aprueba: nada se publica ni se envía sin un clic.",
     },
+    does: {
+      en: "Matches buyers to listings with a transparent score and drafts the follow-up.",
+      es: "Empareja compradores con propiedades con una puntuación transparente y redacta el seguimiento.",
+    },
     image: "helix-for-real-estate-banner.webp",
     imageAlt: {
       en: "Helix Real Estate artwork: 'AI that ranks buyers and plans showings. You approve every message.' with Hot Buyers, Showing Route and You Decide, beside a map of Saturday showings, a buyer match score and a Send confirmations button (sample data)",
@@ -430,6 +456,10 @@ export const projects: Project[] = [
     description: {
       en: "A content desk that plans a calendar across channels, drafts posts in a saved brand voice, and scores each draft on form before a person signs off. Approving a post records the sign-off — it never publishes on its own.",
       es: "Un escritorio de contenido que planifica un calendario entre canales, redacta publicaciones con una voz de marca guardada y califica cada borrador por su forma antes de que una persona lo apruebe. Aprobar una publicación registra la aprobación — nunca publica por su cuenta.",
+    },
+    does: {
+      en: "Plans the calendar and drafts posts in your brand voice. A person signs off.",
+      es: "Planifica el calendario y redacta publicaciones con la voz de tu marca. Una persona aprueba.",
     },
     image: "helix-for-social-media-banner.webp",
     imageAlt: {
@@ -491,6 +521,10 @@ export const projects: Project[] = [
       en: "A data-cleaning desk for messy files. Safe rules fix what is unambiguous, and ambiguous cells wait in a human review queue — Helix never guesses a date like 03/04 or invents an email. Every export is a new file; the original is never overwritten.",
       es: "Un escritorio de limpieza de datos para archivos desordenados. Reglas seguras corrigen lo que no es ambiguo, y las celdas ambiguas esperan en una cola de revisión humana — Helix nunca adivina una fecha como 03/04 ni inventa un correo. Cada exportación es un archivo nuevo; el original nunca se sobrescribe.",
     },
+    does: {
+      en: "Fixes what is unambiguous and leaves doubtful cells for you to decide.",
+      es: "Corrige lo que no admite dudas y deja las celdas dudosas para que decidas tú.",
+    },
     image: "helix-for-data-banner.webp",
     imageAlt: {
       en: "Helix Data artwork: 'AI that cleans and dedupes your spreadsheets.' with Clean Data, Remove Duplicates and Get Insights, beside an upload panel, a data quality score of 92% and a cleaned preview table (sample data)",
@@ -551,6 +585,10 @@ export const projects: Project[] = [
       en: "A video desk that turns a long recording into short clips and waits. Ask Helix shows which clips are ready and which still need a person. Rendering starts only after you approve, and nothing is sent to Social until you confirm.",
       es: "Un escritorio de video que convierte una grabación larga en clips cortos y espera. Ask Helix muestra qué clips están listos y cuáles todavía necesitan a una persona. El render empieza solo después de que apruebas, y nada se envía a Social hasta que confirmas.",
     },
+    does: {
+      en: "Turns a long recording into short clips. Rendering starts when you approve.",
+      es: "Convierte una grabación larga en clips cortos. El render empieza cuando apruebas.",
+    },
     image: "helix-for-video-banner.jpg",
     imageAlt: {
       en: "Helix Video artwork: 'AI that turns long videos into short clips.' with Find Highlights, Create Clips and You Decide, beside a video studio, a list of generated clips and a Download Clips button (sample data)",
@@ -604,6 +642,10 @@ export const projects: Project[] = [
       es: "La puerta de entrada de Helix. Un resumen de la mañana reúne lo que encontró cada escritorio, una lista Needs you concentra todas las aprobaciones en un solo lugar, y Ask Helix lee a través de los escritorios sin cambiar nada. Nada se ejecuta hasta que una persona lo aprueba.",
     },
     image: "helix-hub-banner.webp",
+    does: {
+      en: "Gathers what every desk found into one morning briefing. Each approval waits until you confirm it.",
+      es: "Reúne lo que encontró cada escritorio en un resumen de la mañana. Cada aprobación espera a que la confirmes.",
+    },
     imageAlt: {
       en: "Helix Hub artwork: 'Every desk, one morning briefing.' with Morning Briefing, Needs You and You Approve, beside a good-morning briefing that lists what each desk is holding (leads, inbox, commerce, legal, social) and a Review all button (sample data)",
       es: "Arte de Helix Hub: 'Every desk, one morning briefing.' con Morning Briefing, Needs You y You Approve, junto a un resumen de buenos días que lista lo que tiene cada escritorio (leads, inbox, commerce, legal, social) y un botón Review all (datos de ejemplo)",
